@@ -267,7 +267,7 @@ table.mine td, table.mine th { padding: 8px 12px; }
 .cl.dragging { opacity: 0.4; }
 td.slot.dropok .sl, button.cell.dropok { box-shadow: inset 0 0 0 3px var(--accent); background: var(--accent-soft); }
 td.slot.dropbad .sl, button.cell.dropbad { box-shadow: inset 0 0 0 3px var(--bad-fg); }
-#toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 50; max-width: min(92vw, 520px); background: var(--fg); color: var(--bg); padding: 10px 18px; border-radius: 24px; font-size: 0.9rem; box-shadow: 0 6px 24px rgba(0,0,0,.25); }
+#toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 50; max-width: min(92vw, 520px); background: var(--fg); color: var(--bg); padding: 10px 18px; border-radius: 24px; font-size: 0.9rem; box-shadow: 0 6px 24px rgba(0,0,0,.25); pointer-events: none; }
 .savestat { font-size: 0.82rem; color: var(--muted); }
 .savestat:empty { display: none; }
 .pubbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 12px 0 0; padding: 12px 16px; border-radius: 12px; background: var(--warn-bg); color: var(--warn-fg); }
@@ -418,6 +418,28 @@ dialog#planDlg::backdrop { background: rgba(16, 29, 79, 0.45); }
 .dprev.warn { background: var(--warn-bg); color: var(--warn-fg); }
 #planForm .actions { justify-content: flex-end; }
 @media (max-width: 520px) { .dgrid { grid-template-columns: 1fr; } }
+
+/* plusknop en verschuifbare grijze velden */
+#weekboard .sl { position: relative; }
+.addslot { position: absolute; top: 2px; right: 2px; width: 20px; height: 20px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); font: inherit; font-size: 0.85rem; font-weight: 700; line-height: 1; padding: 0; cursor: pointer; opacity: 0; }
+#weekboard .sl:hover .addslot, #weekboard .sl:focus-within .addslot, .addslot:focus-visible { opacity: 1; }
+@media (hover: none) { .addslot { opacity: 0.8; } }
+.addslot:hover { background: var(--fg); color: var(--surface); border-color: var(--fg); }
+.offl.gmove { cursor: grab; border-radius: 6px; padding: 2px 4px; }
+.offl.gmove:hover { background: var(--off-bg); outline: 1px dashed var(--off-fg); }
+.cl.ext[draggable] { cursor: grab; }
+.cl.fprj { border-style: dashed; }
+.dragging { opacity: 0.4; }
+.greybox { border: 1px dashed var(--line); border-radius: 10px; padding: 10px; }
+dialog#slotDlg { border: 0; border-radius: 16px; padding: 0; width: min(440px, calc(100vw - 32px)); color: var(--fg); background: var(--surface); box-shadow: 0 20px 60px rgba(16, 29, 79, 0.3); }
+dialog#slotDlg::backdrop { background: rgba(16, 29, 79, 0.45); }
+#slotForm { padding: 22px; display: grid; gap: 12px; }
+#slotForm h2 { font-size: 1.2rem; }
+.sdtypes { border: 0; padding: 0; margin: 0; display: grid; gap: 6px; }
+.sdtypes label { display: flex; gap: 8px; align-items: baseline; }
+.sdtypes small { color: var(--muted); }
+.sdlab { display: grid; gap: 4px; font-size: 0.85rem; font-weight: 600; }
+#slotForm .actions { justify-content: flex-end; }
 
 @media (prefers-reduced-motion: no-preference) {
   .chip, button.btn, .tab { transition: background-color .12s, color .12s, border-color .12s; }
@@ -771,6 +793,24 @@ Teamtotaal              = som van de medewerkers</div>
     </form>
   </dialog>
 
+  <dialog id="slotDlg" aria-labelledby="sdTitle">
+    <form id="slotForm" novalidate>
+      <h2 id="sdTitle">Toevoegen aan dagdeel</h2>
+      <p class="hint" id="sdWhere"></p>
+      <fieldset class="sdtypes"><legend class="status">Soort</legend>
+        <label><input type="radio" name="sdType" value="ext" checked> Externe inzet <small>telt als 4 uur gepland</small></label>
+        <label><input type="radio" name="sdType" value="prj"> Vrij project <small>telt als 4 uur gepland</small></label>
+        <label><input type="radio" name="sdType" value="vak"> Vakantie <small>niet beschikbaar</small></label>
+        <label><input type="radio" name="sdType" value="stu"> Studie <small>niet beschikbaar</small></label>
+        <label><input type="radio" name="sdType" value="ovr"> Overige werkzaamheden <small>niet beschikbaar</small></label>
+      </fieldset>
+      <label class="sdlab">Omschrijving<input type="text" class="tin" id="sdLabel" maxlength="40"></label>
+      <label class="inline"><input type="checkbox" id="sdDay"> Hele dag (ochtend en middag)</label>
+      <span class="status" id="sdMsg" role="status"></span>
+      <div class="actions"><button type="button" class="btn" id="sdCancel">Annuleren</button><button type="submit" class="btn primary">Toevoegen</button></div>
+    </form>
+  </dialog>
+
   <div id="tip" role="tooltip" hidden></div>
   <div id="toast" role="status" hidden></div>
   <footer class="foot"><b>Planbord eerste halfjaar 2027</b><span>Versie 2.1 voor GitHub &middot; Gepubliceerde planning staat in planning.json naast deze pagina.</span><span><em>Met oog voor elkaar samen verder, altijd vooruit.</em> &middot; Visser &amp; Visser, platform voor ondernemerschap</span></footer>
@@ -898,15 +938,24 @@ Teamtotaal              = som van de medewerkers</div>
         var sl = p.slots[w][s], m = p.man[w + '-' + s] || {};
         sl.abs = m.abs ? true : (pa || false);
         sl.blk = m.blk || (!pa && bs.indexOf(s) >= 0 ? 'btw' : '');
+        sl.set = m.set || null; sl.free = !!m.free;
       }
     }
   }
 
   /* capaciteit en planning, altijd in uren */
+  /* handmatige invulling per dagdeel (p.man['w-s'].set): ext = externe inzet, prj = vrij project (beide uren),
+     vak = vakantie, stu = studie, ovr = overige werkzaamheden, blk = geblokkeerd (alle drie niet beschikbaar).
+     p.man['w-s'].free maakt een grijs dagdeel voor die ene week planbaar. */
+  var SETT = { ext: 'Externe inzet', prj: 'Vrij project', vak: 'Vakantie', stu: 'Studie', ovr: 'Overige werkzaamheden', blk: 'Geblokkeerd' };
+  function setOff(t) { return t === 'vak' || t === 'stu' || t === 'ovr' || t === 'blk'; }
   function slotCap(p, w, s) {
-    if (p.excl || p.st[s] !== 0) return 0;
+    if (p.excl) return 0;
     if (hol(w, s >> 1)) return 0;
     var sl = p.slots[w][s];
+    if (sl.set && setOff(sl.set.t)) return 0;
+    if (sl.free) return 4;
+    if (p.st[s] !== 0) return 0;
     return (sl.abs || sl.blk) ? 0 : 4;
   }
   function slotPlan(p, w, s) { return p.slots[w][s].items.reduce(function (a, it) { return a + it.h; }, 0); }
@@ -915,9 +964,11 @@ Teamtotaal              = som van de medewerkers</div>
   function reasonOf(p, w, s) {
     var sl = p.slots[w][s], d = s >> 1;
     if (p.excl) return 'buiten planning';
+    if (hol(w, d)) return 'feestdag';
+    if (sl.set && setOff(sl.set.t)) return sl.set.l || SETT[sl.set.t].toLowerCase();
+    if (sl.free) return '';
     if (p.st[s] === 2) return p.offLabel || 'vrij';
     if (p.st[s] === 1) return 'overige werkzaamheden';
-    if (hol(w, d)) return 'feestdag';
     if (sl.blk) return sl.blk;
     if (sl.abs) return typeof sl.abs === 'string' ? sl.abs : 'afwezig';
     return '';
@@ -926,8 +977,10 @@ Teamtotaal              = som van de medewerkers</div>
     var npH = 0, holH = 0, blkH = 0, absH = 0, c = contractOf(p);
     if (p.excl) return { contract: c, np: 0, hol: 0, blk: 0, abs: 0, ex: c };
     for (var s = 0; s < 10; s++) {
-      if (p.st[s] === 2) continue;
       var sl = p.slots[w][s];
+      if (sl.set && setOff(sl.set.t) && !hol(w, s >> 1)) { if (sl.set.t === 'ovr') npH += 4; else if (sl.set.t === 'blk') blkH += 4; else absH += 4; continue; }
+      if (sl.free) continue;
+      if (p.st[s] === 2) continue;
       if (p.st[s] === 1) npH += 4;
       else if (hol(w, s >> 1)) holH += 4;
       else if (sl.blk) blkH += 4;
@@ -992,6 +1045,14 @@ Teamtotaal              = som van de medewerkers</div>
       x.hours = round4(x.raw); x.fixed = false; x.fixedFail = false; x.status = ''; x.person = ''; x.first = 0; x.last = 0; x.overH = 0; x.buffer = false;
       if (x.locked && !validLock(x)) { x.locked = false; x.place = null; }
     });
+    /* handmatige externe inzet en vrije projecten per dagdeel staan als eerste, zodat de planning eromheen past */
+    PEOPLE.forEach(function (p) {
+      Object.keys(p.man).forEach(function (k) {
+        var m = p.man[k], ws = k.split('-'), w = +ws[0], s = +ws[1];
+        if (!m || !m.set || (m.set.t !== 'ext' && m.set.t !== 'prj') || !(w >= 1 && w <= WEEKS) || !(s >= 0 && s < 10)) return;
+        p.slots[w][s].items.push({ c: m.set.l || SETT[m.set.t], h: 4, x: 1, m: m.set.t });
+      });
+    });
     /* handmatig vastgezette projecten staan eerst */
     PROJ.forEach(function (x) {
       if (!x.locked) return;
@@ -1055,7 +1116,13 @@ Teamtotaal              = som van de medewerkers</div>
       p.inzet.forEach(function (e) {
         for (var w = e.from; w <= Math.min(e.to, WEEKS); w++) {
           if (periodAbs(p, w)) continue;
-          inzetDays(e, w).forEach(function (d) { p.slots[w][d * 2].items.push({ c: e.label, h: 4, x: 1 }); p.slots[w][d * 2 + 1].items.push({ c: e.label, h: 4, x: 1 }); });
+          inzetDays(e, w).forEach(function (d) {
+            [d * 2, d * 2 + 1].forEach(function (s) {
+              var m = p.man[w + '-' + s] || {};
+              if (m.noext || (m.set && m.set.t === 'vak')) return;
+              p.slots[w][s].items.push({ c: e.label, h: 4, x: 1, m: 'inz' });
+            });
+          });
         }
       });
     });
@@ -1065,6 +1132,7 @@ Teamtotaal              = som van de medewerkers</div>
       for (var w = 1; w <= WEEKS; w++) for (var s = 0; s < 10; s++) {
         var k = slotCap(p, w, s) / 4;
         p.slots[w][s].items.forEach(function (it, i) {
+          if (it.x) return;
           var c = it.c;
           if (!firstW[c] || w < firstW[c]) firstW[c] = w;
           if (!lastW[c] || w > lastW[c]) lastW[c] = w;
@@ -1325,11 +1393,13 @@ Teamtotaal              = som van de medewerkers</div>
     var k = pl > c ? 'bad' : (c === 0 && pl === 0) ? 'off' : '';
     var inner = '';
     sl.items.forEach(function (it) {
-      if (it.x) { inner += '<span class="cl ext" style="--h:' + hueOf(it.c) + '" title="' + esc(it.c) + ', ' + it.h + ' uur (beheer via Medewerkers)"><span class="cn">' + esc(it.c) + '</span><b>' + it.h + 'u</b></span>'; return; }
+      if (it.x) { inner += '<span class="cl ext' + (it.m === 'prj' ? ' fprj' : '') + '" draggable="true" data-g="1" data-p="' + p.id + '" data-w="' + w + '" data-s="' + s + '" style="--h:' + hueOf(it.c) + '" title="' + esc(it.c) + ', ' + it.h + ' uur. Klik om te wijzigen, sleep om te verschuiven."><span class="cn">' + esc(it.c) + '</span><b>' + it.h + 'u</b></span>'; return; }
       inner += '<span class="cl" draggable="true" data-code="' + esc(it.c) + '" data-p="' + p.id + '" data-w="' + w + '" data-s="' + s + '" style="--h:' + hueOf(it.c) + '" title="' + esc(it.c) + ', ' + it.h + ' uur. Sleep om te verplaatsen."><span class="cn">' + esc(it.c) + '</span><b>' + it.h + 'u</b></span>';
     });
-    if (!sl.items.length) inner = c > 0 ? '<span class="free">' + c + ' u vrij</span>' : '<span class="offl">' + esc(reason) + '</span>';
-    else if (c === 0) inner += '<span class="offl">' + esc(reason) + '</span>';
+    var grey = '<span class="offl' + (hol(w, s >> 1) || p.excl ? '' : ' gmove') + '"' + (hol(w, s >> 1) || p.excl ? '' : ' draggable="true" data-g="1" data-p="' + p.id + '" data-w="' + w + '" data-s="' + s + '" title="Klik om te wijzigen of te verwijderen, sleep om te verschuiven"') + '>' + esc(reason) + '</span>';
+    if (!sl.items.length) inner = c > 0 ? '<span class="free">' + c + ' u vrij</span>' : grey;
+    else if (c === 0) inner += grey;
+    if (!p.excl && !hol(w, s >> 1)) inner += '<button type="button" class="addslot" data-p="' + p.id + '" data-s="' + s + '" aria-label="Toevoegen aan ' + esc(p.name) + ', ' + DAYFULL[s >> 1] + ' ' + PART[s & 1] + '" title="Externe inzet, vakantie, studie, overige werkzaamheden of vrij project toevoegen">+</button>';
     if (pl > c) inner += '<span class="flag">' + (pl - c) + ' u over</span>';
     var sel = (state.selP === p.id && state.selW === w && state.selS === s) ? ' sel' : '';
     var lbl = esc(p.name) + ', ' + DAYFULL[s >> 1] + ' ' + PART[s & 1] + ': ' +
@@ -1425,6 +1495,14 @@ Teamtotaal              = som van de medewerkers</div>
           '<button type="button" class="btn" data-act="rm" data-i="' + i + '" aria-label="Wis ' + esc(it.c) + ' uit dit dagdeel">Wis</button></span></div>';
       });
       if (!sl.items.length) h += '<p class="hint">Nog niets gepland op dit dagdeel.</p>';
+      var g = greyOf(p, w, s);
+      if (g) {
+        h += '<div class="addrow greybox"><span class="status">' + (g.kind === 'item' ? 'Ingevuld blok' : 'Grijs veld') + ': <b>' + esc(g.l) + '</b>' + (g.src === 'pattern' ? ' (vast weekpatroon, alleen deze week aanpassen)' : g.src === 'period' ? ' (periode van Medewerkers, alleen dit dagdeel)' : g.src === 'btw' ? ' (btw-blokkade, alleen dit dagdeel)' : g.src === 'inzet' ? ' (externe inzet uit Medewerkers, alleen dit dagdeel)' : '') + '</span>' +
+          '<div class="line"><select id="gType" aria-label="Soort">' + Object.keys(SETT).map(function (k) { return '<option value="' + k + '"' + (k === g.t ? ' selected' : '') + '>' + SETT[k] + '</option>'; }).join('') + '</select>' +
+          '<input type="text" id="gLabel" value="' + esc(g.l) + '" aria-label="Omschrijving"></div>' +
+          '<div class="line"><button type="button" class="btn" data-act="g-save">Wijzig</button><button type="button" class="btn" data-act="g-del">Verwijder (dagdeel vrij)</button></div>' +
+          '<p class="hint">Verschuiven: sleep het blok in het weekbord naar een ander dagdeel.</p></div>';
+      }
       var opts = PROJ.filter(function (x) { return x.tid === p.team && x.hours > 0; });
       h += '<div class="addrow"><div class="line"><select id="addClient" aria-label="Project">' +
         opts.map(function (x) { return '<option value="' + esc(x.code) + '">' + esc(x.code) + '</option>'; }).join('') +
@@ -1435,6 +1513,7 @@ Teamtotaal              = som van de medewerkers</div>
         '<button type="button" class="btn" data-act="blk-set"' + (canAbs ? '' : ' disabled') + '>' + (man.blk ? 'Wijzig' : 'Blokkeer') + '</button>' +
         (man.blk ? '<button type="button" class="btn" data-act="blk-clear">Wis blokkade</button>' : '') +
         '<span class="status" id="blkMsg" role="status"></span></div></div>';
+      if (sl.free) h += '<div class="line"><span class="status">Dit dagdeel is voor deze week vrijgemaakt.</span><button type="button" class="btn" data-act="g-restore">Herstel</button></div>';
       h += '<label class="inline" for="absChk"><input type="checkbox" id="absChk"' + (man.abs ? ' checked' : '') + (canAbs ? '' : ' disabled') + '> Afwezig (verlof, ziekte, opleiding)</label></div>';
     }
 
@@ -1653,6 +1732,8 @@ Teamtotaal              = som van de medewerkers</div>
     state.selP = d; state.selS = s; renderWeek(); renderBoard(); renderEditor();
   }
   weekEl.addEventListener('click', function (e) {
+    var ad = e.target.closest('.addslot');
+    if (ad) { e.stopPropagation(); openSlotDlg(ad.getAttribute('data-p'), state.selW, +ad.getAttribute('data-s')); return; }
     var b = e.target.closest('.sl');
     if (b) { pickSlot(b); return; }
     var who = e.target.closest('th.who[data-p]');
@@ -1660,6 +1741,7 @@ Teamtotaal              = som van de medewerkers</div>
   });
   weekEl.addEventListener('keydown', function (e) {
     if (e.key !== 'Enter' && e.key !== ' ') return;
+    if (e.target.closest('.addslot')) return;
     var b = e.target.closest('.sl'); if (!b || e.target !== b) return;
     e.preventDefault(); pickSlot(b);
   });
@@ -1733,6 +1815,14 @@ Teamtotaal              = som van de medewerkers</div>
     toast(pr.code + ' staat nu bij ' + dst.name + (dstPid === src.p ? '' : ' (hele project)') + ' en blijft vastgezet.');
   }
   document.addEventListener('dragstart', function (e) {
+    var gg = e.target.closest && e.target.closest('[data-g][draggable]');
+    if (gg) {
+      drag = { g: true, p: gg.getAttribute('data-p'), w: +gg.getAttribute('data-w'), s: +gg.getAttribute('data-s') };
+      e.dataTransfer.effectAllowed = 'move';
+      try { e.dataTransfer.setData('text/plain', 'dagdeel'); } catch (err) { /* geen probleem */ }
+      gg.classList.add('dragging');
+      return;
+    }
     var k = e.target.closest && e.target.closest('.kc[draggable]');
     if (k) {
       drag = { code: k.getAttribute('data-code'), pool: true };
@@ -1755,6 +1845,10 @@ Teamtotaal              = som van de medewerkers</div>
   });
   function dropTarget(e) {
     if (!drag) return null;
+    if (drag.g) {
+      var tg = e.target.closest('#weekboard td.slot');
+      return tg ? { el: tg, pid: tg.getAttribute('data-p'), w: state.selW, s: +tg.getAttribute('data-s'), g: true } : null;
+    }
     var kb = e.target.closest('#kbak');
     if (kb) return drag.pool ? null : { el: kb, kb: true };
     var td = e.target.closest('#weekboard td.slot');
@@ -1765,7 +1859,7 @@ Teamtotaal              = som van de medewerkers</div>
   }
   document.addEventListener('dragover', function (e) {
     var t = dropTarget(e); if (!t) return;
-    var ok = t.kb ? true : canDrop(t.pid);
+    var ok = t.kb ? true : t.g ? (!byId(t.pid).excl && !hol(t.w, t.s >> 1)) : canDrop(t.pid);
     clearDrop();
     t.el.classList.add(ok ? 'dropok' : 'dropbad');
     if (ok) { e.preventDefault(); e.dataTransfer.dropEffect = 'move'; }
@@ -1776,6 +1870,7 @@ Teamtotaal              = som van de medewerkers</div>
     var src = drag; drag = null;
     if (!src) return;
     document.body.classList.remove('bakdrag', 'blockdrag');
+    if (src.g) { moveGrey(src, t.pid, t.w, t.s); return; }
     if (t.kb) { toPool(projOf(src.code)); return; }
     if (!canDrop(t.pid, src)) { toast(src.pool ? 'Deze medewerker staat buiten de planning, of het project heeft nog geen uren.' : 'Dit project kan niet naar deze medewerker. Kies iemand uit hetzelfde team.'); return; }
     if (src.pool) {
@@ -2147,6 +2242,101 @@ Teamtotaal              = som van de medewerkers</div>
     x.raw = hrs;
     closePlan();
     placeProject(x, p, w0, 0, w1, w1);
+  });
+
+
+  /* ---------- Grijze velden en handmatige blokken per dagdeel ---------- */
+  function greyOf(p, w, s) {
+    if (p.excl || hol(w, s >> 1)) return null;
+    var sl = p.slots[w][s], m = p.man[w + '-' + s] || {};
+    if (m.set) return { t: m.set.t, l: m.set.l || SETT[m.set.t], src: 'set', kind: setOff(m.set.t) ? 'grey' : 'item' };
+    var ex = sl.items.filter(function (it) { return it.x && it.m === 'inz'; })[0];
+    if (ex) return { t: 'ext', l: ex.c, src: 'inzet', kind: 'item' };
+    if (sl.free) return null;
+    if (p.st[s] === 2) return { t: 'stu', l: p.offLabel || 'vrij', src: 'pattern', kind: 'grey' };
+    if (p.st[s] === 1) return { t: 'ovr', l: 'overige werkzaamheden', src: 'pattern', kind: 'grey' };
+    if (m.blk) return { t: 'blk', l: m.blk, src: 'blk', kind: 'grey' };
+    if (m.abs) return { t: 'vak', l: 'afwezig', src: 'abs', kind: 'grey' };
+    if (sl.blk) return { t: 'blk', l: sl.blk, src: 'btw', kind: 'grey' };
+    if (sl.abs) return { t: 'vak', l: typeof sl.abs === 'string' ? sl.abs : 'afwezig', src: 'period', kind: 'grey' };
+    return null;
+  }
+  function manOf(p, w, s) { return p.man[w + '-' + s] || (p.man[w + '-' + s] = {}); }
+  function tidyMan(p, w, s) { var k = w + '-' + s; if (p.man[k] && !Object.keys(p.man[k]).length) delete p.man[k]; }
+  /* maakt het dagdeel vrij van het grijze veld of blok dat er nu staat */
+  function clearGrey(p, w, s) {
+    var g = greyOf(p, w, s); if (!g) return;
+    var m = manOf(p, w, s);
+    if (g.src === 'set') delete m.set;
+    else if (g.src === 'inzet') m.noext = true;
+    else if (g.src === 'blk') delete m.blk;
+    else if (g.src === 'abs') delete m.abs;
+    else m.free = true;
+    if (greyOf(p, w, s) && greyOf(p, w, s).kind === 'grey' && g.src !== 'inzet') m.free = true;
+    tidyMan(p, w, s);
+  }
+  function setGrey(p, w, s, t, l) {
+    var m = manOf(p, w, s);
+    m.set = { t: t, l: String(l || '').trim().slice(0, 40) || SETT[t] };
+    if (setOff(t)) delete m.free;
+    else if (p.st[s] !== 0 || m.blk || m.abs || p.slots[w][s].blk || p.slots[w][s].abs) m.free = true;
+  }
+  function moveGrey(src, dstPid, dstW, dstS) {
+    var p = byId(src.p), q = byId(dstPid); if (!p || !q) return;
+    if (q.excl || hol(dstW, dstS >> 1)) { toast('Op dat dagdeel kan niets worden gezet.'); return; }
+    if (src.p === dstPid && src.w === dstW && src.s === dstS) return;
+    var g = greyOf(p, src.w, src.s); if (!g) return;
+    clearGrey(p, src.w, src.s);
+    setGrey(q, dstW, dstS, g.t, g.l);
+    state.selP = dstPid; state.selW = dstW; state.selS = dstS;
+    commit(); toast(g.l + ' staat nu op ' + DAYFULL[dstS >> 1] + ' ' + PART[dstS & 1] + ' (week ' + dstW + ') bij ' + q.name + '.');
+  }
+  editorEl.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-act^="g-"]'); if (!b) return;
+    var p = byId(state.selP), w = state.selW, s = state.selS; if (!p || s == null) return;
+    var act = b.getAttribute('data-act');
+    if (act === 'g-del') clearGrey(p, w, s);
+    else if (act === 'g-restore') { var m = manOf(p, w, s); delete m.free; delete m.noext; tidyMan(p, w, s); }
+    else if (act === 'g-save') {
+      var g = greyOf(p, w, s), t = document.getElementById('gType').value, l = document.getElementById('gLabel').value;
+      if (g && g.src === 'inzet') manOf(p, w, s).noext = true;
+      if (g && t !== g.t && l === g.l) l = '';
+      setGrey(p, w, s, t, l);
+    }
+    commit();
+  });
+
+  /* ---------- Plusknop: iets toevoegen aan een dagdeel ---------- */
+  var sdlg = document.getElementById('slotDlg'), sdTarget = null;
+  var SDEF = { ext: 'Externe inzet', prj: '', vak: 'vakantie', stu: 'studie', ovr: 'overige werkzaamheden' };
+  function openSlotDlg(pid, w, s) {
+    var p = byId(pid); if (!p) return;
+    sdTarget = { p: pid, w: w, s: s };
+    document.getElementById('sdWhere').textContent = p.name + ', ' + DAYFULL[s >> 1] + ' ' + dl(w, s >> 1) + ' ' + PART[s & 1] + ' (week ' + w + ')';
+    document.querySelector('#slotForm input[name="sdType"][value="ext"]').checked = true;
+    document.getElementById('sdLabel').value = SDEF.ext;
+    document.getElementById('sdDay').checked = false;
+    document.getElementById('sdMsg').textContent = '';
+    if (sdlg.showModal) { try { sdlg.showModal(); } catch (er) { sdlg.setAttribute('open', ''); } } else sdlg.setAttribute('open', '');
+  }
+  function closeSlotDlg() { if (sdlg.close) sdlg.close(); else sdlg.removeAttribute('open'); }
+  document.getElementById('slotForm').addEventListener('change', function (e) {
+    if (e.target.name !== 'sdType') return;
+    var t = e.target.value, lab = document.getElementById('sdLabel');
+    lab.value = SDEF[t]; lab.placeholder = t === 'prj' ? 'Naam van het project' : '';
+    if (t === 'prj') lab.focus();
+  });
+  document.getElementById('sdCancel').addEventListener('click', closeSlotDlg);
+  document.getElementById('slotForm').addEventListener('submit', function (e) {
+    e.preventDefault(); if (!sdTarget) return;
+    var t = document.querySelector('#slotForm input[name="sdType"]:checked').value, l = document.getElementById('sdLabel').value.trim();
+    if (t === 'prj' && !l) { document.getElementById('sdMsg').textContent = 'Geef het project een naam.'; return; }
+    var p = byId(sdTarget.p), w = sdTarget.w, ss = [sdTarget.s];
+    if (document.getElementById('sdDay').checked) ss = [sdTarget.s & ~1, (sdTarget.s & ~1) + 1];
+    ss.forEach(function (s) { setGrey(p, w, s, t, l); });
+    state.selP = p.id; state.selS = sdTarget.s;
+    closeSlotDlg(); commit();
+    toast((l || SETT[t]) + ' toegevoegd bij ' + p.name + '.');
   });
 
   /* ---------- Pop-up bij hover in het overzicht ---------- */
