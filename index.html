@@ -419,6 +419,20 @@ dialog#planDlg::backdrop { background: rgba(16, 29, 79, 0.45); }
 #planForm .actions { justify-content: flex-end; }
 @media (max-width: 520px) { .dgrid { grid-template-columns: 1fr; } }
 
+/* pincode-drempel en leesmodus */
+.pingate { position: fixed; inset: 0; z-index: 100; background: var(--bg); display: grid; place-items: center; padding: 24px; }
+.pingate[hidden] { display: none; }
+.pincard { display: grid; gap: 12px; width: min(360px, 100%); padding: 28px; border: 1px solid var(--line); border-top: 3px solid var(--turq); border-radius: 16px; background: var(--surface); }
+.pincard h1 { font-size: 1.4rem; }
+.pincard label { font-weight: 600; }
+.pincard .tin { font-size: 1.4rem; letter-spacing: 0.3em; text-align: center; }
+body.locked .wrap { visibility: hidden; }
+.rolepill { font-size: 0.8rem; font-weight: 600; border-radius: 999px; padding: 2px 12px; border: 1px solid var(--line); }
+.rolepill:empty { display: none; }
+#pinSwitch { min-height: 26px; padding: 1px 12px; font-size: 0.8rem; }
+body.ro .addslot, body.ro .importline, body.ro #pubBar, body.ro #oldBar, body.ro #bakNew, body.ro .kc .ka, body.ro #editor .addrow, body.ro #editor .greybox, body.ro #editor label.inline, body.ro #editor .line .btn { display: none !important; }
+body.ro .offl.gmove, body.ro .cl, body.ro .kc { cursor: default; }
+
 /* plusknop en verschuifbare grijze velden */
 #weekboard .sl { position: relative; }
 .addslot { position: absolute; top: 2px; right: 2px; width: 20px; height: 20px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); font: inherit; font-size: 0.85rem; font-weight: 700; line-height: 1; padding: 0; cursor: pointer; opacity: 0; }
@@ -454,13 +468,23 @@ dialog#slotDlg::backdrop { background: rgba(16, 29, 79, 0.45); }
 }
 </style>
 
+<div id="pinGate" class="pingate" hidden>
+  <form id="pinForm" class="pincard" novalidate>
+    <svg class="pilaren" viewBox="0 0 150 86" aria-hidden="true" focusable="false"><rect x="6" y="10" width="100" height="26" rx="13" fill="#ef174d"/><rect x="26" y="30" width="100" height="26" rx="13" fill="#00b49c"/><rect x="46" y="50" width="98" height="26" rx="13" fill="#28899f"/></svg>
+    <h1>Planbord eerste halfjaar 2027</h1>
+    <label for="pinIn">Vul je pincode in</label>
+    <input id="pinIn" type="password" inputmode="numeric" autocomplete="off" maxlength="12" class="tin">
+    <button type="submit" class="btn primary">Openen</button>
+    <span class="status" id="pinMsg" role="status"></span>
+  </form>
+</div>
 <div class="wrap">
   <header class="top">
     <div class="ht">
       <div class="eyebrow">Visser &amp; Visser &middot; Versie 2.1 &middot; Week 1 t/m 26 &middot; 4 januari t/m 4 juli 2027</div>
       <h1>Planbord eerste halfjaar 2027</h1>
       <p>Een weekbord voor drie teams. Per dagdeel zie je welk project er staat en hoeveel uur. Per week zie je waar ruimte is en waar het te vol zit, zodat we op tijd bijsturen.</p>
-      <div class="meta"><span class="tag">Altijd vooruit</span><div class="savestat" id="saveStat" role="status"></div></div>
+      <div class="meta"><span class="tag">Altijd vooruit</span><span class="rolepill" id="rolePill"></span><button type="button" class="btn" id="pinSwitch">Wissel rol</button><div class="savestat" id="saveStat" role="status"></div></div>
     </div>
     <svg class="pilaren" viewBox="0 0 150 86" aria-hidden="true" focusable="false">
       <rect x="6" y="10" width="100" height="26" rx="13" fill="#ef174d"/>
@@ -1202,6 +1226,7 @@ Teamtotaal              = som van de medewerkers</div>
   }
   var saveTimer = null;
   function scheduleSave() {
+    if (ROLE === 'lees') return;
     clearTimeout(saveTimer);
     saveTimer = setTimeout(function () {
       try { localStorage.setItem(LKEY, JSON.stringify({ base: serverStamp, data: { people: snapPeople(), projects: snapProjects() } })); setStat('Bewaard in deze browser, nog niet gepubliceerd'); }
@@ -1222,7 +1247,7 @@ Teamtotaal              = som van de medewerkers</div>
       if (!r.ok) throw new Error('niet gevonden'); return r.json();
     }).then(function (d) {
       serverData = d; serverStamp = String(d.bijgewerkt || '');
-      var loc = readLocal();
+      var loc = ROLE === 'bewerk' ? readLocal() : null;
       if (loc && loc.data && loc.base === serverStamp) {
         loadData(loc.data); showPublish(true);
         setStat('Planning van ' + serverStamp.replace('T', ' ').slice(0, 16) + ', met jouw wijzigingen die nog niet gepubliceerd zijn');
@@ -1232,7 +1257,7 @@ Teamtotaal              = som van de medewerkers</div>
         setStat('Gepubliceerde planning van ' + serverStamp.replace('T', ' ').slice(0, 16));
       }
     }).catch(function () {
-      var loc = readLocal();
+      var loc = ROLE === 'bewerk' ? readLocal() : null;
       if (loc && loc.data) { loadData(loc.data); showPublish(true); }
       setStat('planning.json niet gevonden: je ziet de planning uit de Excel-import' + (loc ? ' met je eigen wijzigingen' : ''));
     });
@@ -2339,6 +2364,63 @@ Teamtotaal              = som van de medewerkers</div>
     toast((l || SETT[t]) + ' toegevoegd bij ' + p.name + '.');
   });
 
+
+  /* ---------- Pincode-drempel: lezen of bewerken ----------
+     Let op: dit is een drempel tegen per ongeluk wijzigen, geen beveiliging. De pagina en planning.json zijn openbaar. */
+  var PINS = { '481bf82b9753281daa84e057a9a9d05c6a35205aacba345b421ee8abc6ed2ded': 'lees', 'e94ac0ed59206c9d682432565b73ad65c3ded8f473d3e8ada045aa420645e347': 'bewerk' };
+  var ROLE = '', RKEY = 'planbord-h1-2027-rol';
+  function sha(t) {
+    if (window.crypto && crypto.subtle && window.TextEncoder) {
+      return crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)).then(function (b) {
+        return Array.prototype.map.call(new Uint8Array(b), function (x) { return ('0' + x.toString(16)).slice(-2); }).join('');
+      });
+    }
+    return Promise.resolve('');
+  }
+  function readOnlyLock() {
+    if (ROLE !== 'lees') return;
+    document.querySelectorAll('#p-med input, #p-med select, #p-med button, #ptable input, #ptable select, #ptable button[data-act="plan"], #ptable button[data-act="pool"], #ptable button[data-act="unlock"], #ptable button[data-act="reset"], #editor input, #editor select, #kbak .ka input, #kbak .ka button, #bakNew, #pubImport').forEach(function (el) { el.disabled = true; });
+    document.querySelectorAll('[draggable="true"]').forEach(function (el) { el.setAttribute('draggable', 'false'); });
+  }
+  var roTimer = 0;
+  new MutationObserver(function () { if (ROLE === 'lees' && !roTimer) roTimer = requestAnimationFrame(function () { roTimer = 0; readOnlyLock(); }); }).observe(document.body, { childList: true, subtree: true });
+  document.addEventListener('dragstart', function (e) { if (ROLE === 'lees') { e.preventDefault(); e.stopPropagation(); } }, true);
+  document.addEventListener('click', function (e) {
+    if (ROLE !== 'lees') return;
+    var t = e.target.closest('.addslot, [data-kact], #bakNew, #editor button[data-act], #p-med button, #ptable button[data-act="plan"], #ptable button[data-act="pool"], #ptable button[data-act="unlock"], #ptable button[data-act="reset"], #dOk');
+    if (t) { e.preventDefault(); e.stopPropagation(); toast('Je kijkt met de leescode. Gebruik de bewerkcode om te wijzigen.'); }
+  }, true);
+  function setRole(r) {
+    ROLE = r;
+    document.body.classList.toggle('ro', r === 'lees');
+    document.body.classList.remove('locked');
+    document.getElementById('pinGate').hidden = true;
+    document.getElementById('rolePill').textContent = r === 'lees' ? 'Alleen lezen' : 'Bewerken';
+    try { sessionStorage.setItem(RKEY, r); } catch (e) { /* geen probleem */ }
+    renderAll(); readOnlyLock();
+  }
+  function pinGate(next) {
+    var saved = ''; try { saved = sessionStorage.getItem(RKEY) || ''; } catch (e) { saved = ''; }
+    if (saved === 'lees' || saved === 'bewerk') { setRole(saved); next(); return; }
+    document.body.classList.add('locked');
+    document.getElementById('pinGate').hidden = false;
+    setTimeout(function () { document.getElementById('pinIn').focus(); }, 50);
+    document.getElementById('pinForm').onsubmit = function (e) {
+      e.preventDefault();
+      var v = document.getElementById('pinIn').value.trim();
+      sha('planbord-vv:' + v).then(function (h) {
+        var r = PINS[h];
+        if (!r) { document.getElementById('pinMsg').textContent = h ? 'Onjuiste pincode.' : 'Deze browser kan de pincode niet controleren. Open de pagina via https.'; document.getElementById('pinIn').select(); return; }
+        document.getElementById('pinIn').value = '';
+        setRole(r); next();
+      });
+    };
+  }
+  document.getElementById('pinSwitch').addEventListener('click', function () {
+    try { sessionStorage.removeItem(RKEY); } catch (e) { /* geen probleem */ }
+    location.reload();
+  });
+
   /* ---------- Pop-up bij hover in het overzicht ---------- */
   var tipEl = document.getElementById('tip'), tipCell = null;
   function tipHtml(p, w) {
@@ -2624,7 +2706,7 @@ Teamtotaal              = som van de medewerkers</div>
   autoSelect();
   renderAll();
   setBakOpen(bak.open);
-  startStorage();
+  pinGate(startStorage);
 
   /* ---------- Vragen ---------- */
   var QS = [
