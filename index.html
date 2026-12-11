@@ -1,0 +1,2482 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Planbord H1 2027 Versie 2.1</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Huisstijl Visser & Visser (skill visser-visser-huisstijl): alleen IBM Plex Sans, koppen Bold, donkerblauw #101D4F voor tekst, wit als achtergrond, rood en turquoise als accent, petrolblauw ondersteunend, pilaren als beeldelement. Vorige notitie: Navy draagt (tekst, primaire knop), wit en lichte tinten als vlak, petrol voor volvlak-secties, V&V-rood alleen als accent: het kopvlak met de hoofdboodschap. Koppen in Blacker Pro Display (terugval Georgia Bold), body in IBM Plex Sans. Koppen en labels in zinsvorm, geen kapitalen. Pilvormige knoppen. */
+:root {
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --fg: #101d4f;
+  --muted: #4f5a80;
+  --line: #d6e3e8;
+  --accent: #28899f;
+  --accent-soft: #e8f3f6;
+  --brand: #ef174d;
+  --turq: #00b49c;
+  --turq-dark: #008f8e;
+  --teal: #156f7e;
+  --primary: #101d4f;
+  --on-primary: #ffffff;
+  --ok-bg: #dff5f1;
+  --ok-fg: #006b6a;
+  --warn-bg: #fbecc9;
+  --warn-fg: #7a4d05;
+  --bad-bg: #fde3ea;
+  --bad-fg: #ae3255;
+  --off-bg: #eef1f5;
+  --off-fg: #5c6787;
+  --cs: 55%;
+  --cl: 90%;
+  --ctl: 24%;
+  --cbl: 46%;
+  --font-display: "IBM Plex Sans", Arial, "Segoe UI", sans-serif;
+  --font-body: "IBM Plex Sans", Arial, "Segoe UI", sans-serif;
+  --font-num: "IBM Plex Sans", Arial, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0b1438; --surface: #101d4f; --fg: #eef2fa; --muted: #a9b3d3; --line: #2a3a72;
+    --accent: #5fc0d4; --accent-soft: #1a2b63; --teal: #156f7e; --primary: #eef2fa; --on-primary: #101d4f;
+    --ok-bg: #0f3b3d; --ok-fg: #7fe0cf; --warn-bg: #46361a; --warn-fg: #efc26b;
+    --bad-bg: #4a1b2e; --bad-fg: #ff9db5; --off-bg: #1c2858; --off-fg: #a3add0;
+    --cs: 38%; --cl: 25%; --ctl: 86%; --cbl: 60%;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0b1438; --surface: #101d4f; --fg: #eef2fa; --muted: #a9b3d3; --line: #2a3a72;
+  --accent: #5fc0d4; --accent-soft: #1a2b63; --teal: #156f7e; --primary: #eef2fa; --on-primary: #101d4f;
+  --ok-bg: #0f3b3d; --ok-fg: #7fe0cf; --warn-bg: #46361a; --warn-fg: #efc26b;
+  --bad-bg: #4a1b2e; --bad-fg: #ff9db5; --off-bg: #1c2858; --off-fg: #a3add0;
+  --cs: 38%; --cl: 25%; --ctl: 86%; --cbl: 60%;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+  padding-block: 0 48px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 1480px; margin: 0 auto; }
+.wrap.narrow, section.panel .block > p, .lead { max-width: 78ch; }
+h1, h2, h3 { text-wrap: balance; line-height: 1.2; margin: 0; }
+h1, h2 { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.01em; }
+h1 { font-size: clamp(1.6rem, 3vw, 2.25rem); line-height: 1.1; }
+h2 { font-size: 1.4rem; line-height: 1.2; }
+h3 { font-size: 1rem; font-weight: 600; }
+p { margin: 0; }
+.eyebrow { font-size: 0.85rem; color: var(--muted); font-weight: 600; }
+.num { font-family: var(--font-num); font-variant-numeric: tabular-nums; }
+
+header.top { margin-block: 12px 4px; padding: 20px 0 16px; display: grid; grid-template-columns: 1fr auto; gap: 16px 32px; align-items: center; border-bottom: 1px solid var(--line); }
+header.top .ht { display: grid; gap: 6px; min-width: 0; }
+header.top p { color: var(--muted); max-width: 70ch; }
+header.top .meta { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+header.top .tag { background: var(--brand); color: #fff; border-radius: 999px; padding: 2px 12px; font-weight: 600; font-size: 0.8rem; }
+header.top .eyebrow { color: var(--muted); }
+.pilaren { width: 150px; height: 86px; display: block; }
+.pilaren rect { mix-blend-mode: multiply; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .pilaren rect { mix-blend-mode: screen; } }
+:root[data-theme="dark"] .pilaren rect { mix-blend-mode: screen; }
+
+.tabs-bar {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20;
+  background: var(--bg); border-bottom: 1px solid var(--line);
+  display: flex; gap: 4px; overflow-x: auto;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--bg); }
+.tab {
+  appearance: none; border: 0; background: transparent; color: var(--muted);
+  font: inherit; font-weight: 500; padding: 12px 16px; cursor: pointer; white-space: nowrap;
+  border-bottom: 3px solid transparent; margin-bottom: -1px;
+}
+.tab:hover { color: var(--fg); }
+.tab[aria-selected="true"] { color: var(--fg); font-weight: 600; border-bottom-color: var(--turq); }
+.tab:first-child { padding-left: 0; }
+.tab.aside { margin-left: auto; }
+.tab.aside ~ .tab { margin-left: 0; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+section.panel { padding-block: 28px 0; display: grid; gap: 28px; }
+.block { display: grid; gap: 12px; min-width: 0; }
+.grid { display: grid; gap: 16px; }
+.g2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+.g3 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.card p, .block > p { color: var(--muted); }
+.lead { font-size: 1.05rem; max-width: 70ch; }
+ul.plain { margin: 0; padding-left: 1.1em; display: grid; gap: 6px; }
+ul.plain li { color: var(--fg); }
+.tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+table.simple { border-collapse: collapse; width: 100%; min-width: 520px; }
+table.simple th, table.simple td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.simple th { font-size: 0.82rem; color: var(--muted); font-weight: 600; }
+table.simple tr:last-child td { border-bottom: 0; }
+.formula { font-family: var(--font-mono); font-size: 0.85rem; background: var(--accent-soft); color: var(--fg); border-radius: 4px; padding: 10px 12px; overflow-x: auto; white-space: pre; }
+
+details.step { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+details.step summary { cursor: pointer; padding: 14px 16px; font-weight: 600; display: flex; gap: 12px; align-items: baseline; list-style: none; }
+details.step summary::-webkit-details-marker { display: none; }
+details.step summary::after { content: "+"; margin-left: auto; color: var(--muted); font-family: var(--font-num); }
+details.step[open] summary::after { content: "\2212"; }
+details.step .when { font-family: var(--font-num); font-size: 0.8rem; color: var(--muted); font-weight: 400; }
+details.step .body { padding: 0 16px 16px; display: grid; gap: 8px; color: var(--muted); }
+.steps { display: grid; gap: 8px; }
+
+/* Bord */
+.note { background: var(--accent-soft); border-radius: 12px; padding: 10px 14px; font-size: 0.9rem; }
+details.howto { background: var(--accent-soft); border-radius: 12px; font-size: 0.9rem; }
+details.howto summary { cursor: pointer; padding: 10px 14px; font-weight: 600; }
+details.howto ul { margin: 0; padding: 0 14px 12px 32px; display: grid; gap: 4px; max-width: 110ch; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.stat { border-top: 3px solid var(--accent) !important; align-content: start; }
+.stat.bad { border-top-color: var(--brand) !important; }
+#pstats { grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); }
+.stat { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; display: grid; gap: 2px; }
+.stat b { font-family: var(--font-num); font-size: 1.5rem; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.2; }
+.stat span { font-size: 0.8rem; color: var(--muted); }
+.stat.bad b { color: var(--bad-fg); }
+.controls { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { appearance: none; font: inherit; font-size: 0.85rem; font-weight: 500; border: 1px solid var(--line); background: var(--surface); color: var(--fg); border-radius: 999px; padding: 5px 12px; cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--fg); border-color: var(--fg); color: var(--surface); }
+select, input[type="text"], textarea { font: inherit; font-size: 0.9rem; color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 6px 8px; }
+label.inline { display: flex; gap: 6px; align-items: center; font-size: 0.9rem; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 0.8rem; color: var(--muted); }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+.i-ok { background: var(--ok-bg); border: 1px solid var(--ok-fg); }
+.i-warn { background: var(--warn-bg); border: 1px solid var(--warn-fg); }
+.i-bad { background: var(--bad-bg); border: 1px solid var(--bad-fg); }
+.i-off { background: var(--off-bg); border: 1px solid var(--off-fg); }
+.i-free { background: var(--surface); border: 1px dashed var(--muted); }
+.i-cl { background: hsl(210 var(--cs) var(--cl)); border: 1px solid hsl(210 55% var(--cbl)); }
+
+.board { overflow: auto; max-height: 68vh; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+table.b { border-collapse: separate; border-spacing: 0; font-size: 0.8rem; }
+table.b th, table.b td { padding: 0; border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); text-align: center; vertical-align: top; }
+table.b thead th { position: sticky; z-index: 3; background: var(--surface); font-weight: 500; color: var(--muted); }
+table.b th.who, table.b td.who { position: sticky; left: 0; z-index: 2; text-align: left; min-width: 140px; max-width: 140px; padding: 6px 10px; background: var(--surface); vertical-align: middle; }
+table.b thead th.who { z-index: 5; vertical-align: middle; }
+table.b td.who small, table.b th.who small { display: block; color: var(--muted); font-size: 0.7rem; font-weight: 400; }
+tr.team th, tr.team td { background: var(--accent-soft); font-weight: 600; vertical-align: middle; }
+tr.team th.who { background: var(--accent-soft); }
+tr.total th.who, tr.total td { background: var(--surface); font-weight: 600; vertical-align: middle; border-top: 2px solid var(--fg); position: sticky; bottom: 0; z-index: 2; }
+tr.total th.who { z-index: 4; }
+tr.sel th.who { box-shadow: inset 3px 0 0 var(--turq); }
+
+/* Overzicht per week */
+#board table.b thead tr:first-child th { top: 0; height: 26px; font-size: 0.78rem; font-weight: 600; }
+#board table.b thead tr:nth-child(2) th { top: 26px; }
+th.wk { min-width: 64px; padding: 4px 0; cursor: pointer; line-height: 1.2; }
+th.wk span { display: block; color: var(--fg); font-family: var(--font-num); }
+th.wk small { font-size: 0.68rem; font-weight: 400; }
+th.wk.sel { background: var(--accent-soft); }
+th.wk.hol small::after { content: " \25CF"; color: var(--warn-fg); }
+tr.team td.agg, tr.total td.agg { font-family: var(--font-num); font-variant-numeric: tabular-nums; padding: 6px 2px; line-height: 1.25; }
+td.agg small, button.cell small { display: block; font-size: 0.72rem; font-weight: 600; }
+td.agg.ok { color: var(--ok-fg); }
+td.agg.warn { color: var(--warn-fg); }
+td.agg.bad { color: var(--bad-fg); }
+button.cell {
+  appearance: none; border: 0; width: 100%; height: 100%; min-height: 44px; cursor: pointer; line-height: 1.25;
+  font-family: var(--font-num); font-size: 0.74rem; font-variant-numeric: tabular-nums; padding: 5px 0;
+}
+button.cell.ok { background: var(--ok-bg); color: var(--ok-fg); }
+button.cell.warn { background: var(--warn-bg); color: var(--warn-fg); }
+button.cell.bad { background: var(--bad-bg); color: var(--bad-fg); font-weight: 600; }
+button.cell.off { background: var(--off-bg); color: var(--off-fg); }
+button.cell.sel { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+/* Weekbord per dagdeel */
+.weekhead { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.weekhead h2 { flex: 0 1 auto; }
+.weekhead .pills { display: flex; gap: 6px; flex-wrap: wrap; margin-left: auto; }
+#weekboard table.b { min-width: 100%; }
+#weekboard table.b thead tr:first-child th { top: 0; height: 40px; font-size: 0.78rem; white-space: nowrap; vertical-align: middle; color: var(--fg); }
+#weekboard table.b thead tr:first-child th small { display: block; font-size: 0.68rem; font-weight: 400; color: var(--warn-fg); }
+#weekboard table.b thead tr:nth-child(2) th { top: 40px; height: 24px; font-size: 0.74rem; font-weight: 600; }
+#weekboard th.wkcol, #weekboard td.wkcol { position: sticky; right: 0; z-index: 2; min-width: 96px; background: var(--surface); border-left: 1px solid var(--line); padding: 6px 8px; text-align: center; }
+#weekboard thead th.wkcol { z-index: 5; vertical-align: middle; }
+#weekboard tr.team th.wkcol, #weekboard tr.team td.wkcol { background: var(--accent-soft); }
+#weekboard td.wkcol .num { display: block; font-size: 0.78rem; }
+#weekboard td.wkcol .pill { display: inline-block; margin-top: 3px; }
+#weekboard td.agg { min-width: 112px; font-size: 0.74rem; vertical-align: middle; }
+#weekboard td.slot { min-width: 112px; width: 112px; padding: 0; }
+.sl {
+  display: flex; flex-direction: column; gap: 3px; width: 100%; height: 100%; min-height: 58px;
+  padding: 4px; margin: 0; background: var(--surface); color: var(--fg); font-size: 0.74rem;
+  text-align: left; cursor: pointer; line-height: 1.2; box-sizing: border-box;
+}
+.sl:hover { background: var(--accent-soft); }
+.sl.off { background: var(--off-bg); }
+.sl.bad { background: var(--bad-bg); box-shadow: inset 0 0 0 2px var(--bad-fg); }
+.sl.sel { outline: 3px solid var(--accent); outline-offset: -3px; }
+.sl:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+.sl .cl[draggable] { cursor: grab; }
+.sl .cl { flex-shrink: 0; }
+#chatlog { display: grid; gap: 10px; align-content: start; max-height: 60vh; min-height: 240px; overflow-y: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+.msg { max-width: min(100%, 640px); padding: 10px 14px; border-radius: 16px; font-size: 0.92rem; min-width: 0; overflow-wrap: anywhere; }
+.msg p { margin: 0 0 6px; } .msg h4 { margin: 10px 0 4px; font-size: 0.85rem; font-weight: 600; color: var(--muted); } .msg ul { margin: 0 0 6px; padding-left: 18px; }
+.msg.me { justify-self: end; background: var(--primary); color: var(--on-primary); border-bottom-right-radius: 4px; }
+.msg.bot { justify-self: start; background: var(--accent-soft); border-bottom-left-radius: 4px; }
+.msg.wait { color: var(--muted); }
+.msg.prop.old { opacity: .55; } .msg.prop.done { box-shadow: inset 0 0 0 2px var(--ok-fg); }
+.msg ul.prob li { color: var(--bad-fg); }
+.chatform { display: flex; gap: 8px; align-items: flex-end; margin-top: 10px; flex-wrap: wrap; }
+.chatform textarea { flex: 1 1 260px; min-height: 48px; resize: vertical; }
+.minehead h2 { margin: 0; }
+#mineBody { display: grid; gap: 16px; }
+.mw .day { border-left: 1px solid var(--line); }
+.mw .day:first-child { border-left: 0; }
+.mw { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; margin-bottom: 12px; overflow: hidden; }
+.mw header { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 10px 14px; background: var(--accent-soft); }
+.mw header .sp { flex: 1; }
+.mw header span { color: var(--muted); font-size: 0.85rem; }
+.mw header .pill { color: inherit; }
+.mw .days { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+@media (max-width: 900px) { .mw .days { grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); } }
+.mw .day { padding: 10px 12px; display: grid; gap: 6px; align-content: start; border-top: 1px solid var(--line); min-width: 0; }
+.mw .day.hol { background: var(--off-bg); }
+.mw .dh { font-weight: 600; font-size: 0.82rem; }
+.mw .dh::first-letter { text-transform: uppercase; }
+.mw .part { display: grid; gap: 3px; }
+.mw .pn { font-size: 0.74rem; font-weight: 600; color: var(--muted); }
+.mw .pv { display: grid; gap: 3px; font-size: 0.82rem; }
+.mw .free, .mw .offl { margin: 0; text-align: left; padding: 3px 6px; }
+table.mine td, table.mine th { padding: 8px 12px; }
+#tip { position: fixed; z-index: 60; width: 290px; max-width: calc(100vw - 16px); background: var(--surface); color: var(--fg); border: 1px solid var(--line); border-radius: 12px; padding: 12px; box-shadow: 0 8px 28px rgba(16,29,78,.22); display: grid; gap: 8px; font-size: 0.82rem; pointer-events: none; }
+#tip .tt small { display: block; color: var(--muted); font-size: 0.74rem; }
+#tip .tk { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; }
+#tip .tk b { font-family: var(--font-num); font-weight: 500; text-align: right; }
+#tip .tn { color: var(--muted); font-size: 0.78rem; }
+#tip .tp { display: grid; gap: 4px; }
+#tip .td { display: grid; grid-template-columns: auto 1fr 1fr; gap: 2px 8px; font-size: 0.72rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 6px; }
+#tip .td span:nth-child(3n+1) { font-weight: 600; }
+#tip .td span { overflow-wrap: anywhere; }
+.cl.dragging { opacity: 0.4; }
+td.slot.dropok .sl, button.cell.dropok { box-shadow: inset 0 0 0 3px var(--accent); background: var(--accent-soft); }
+td.slot.dropbad .sl, button.cell.dropbad { box-shadow: inset 0 0 0 3px var(--bad-fg); }
+#toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 50; max-width: min(92vw, 520px); background: var(--fg); color: var(--bg); padding: 10px 18px; border-radius: 24px; font-size: 0.9rem; box-shadow: 0 6px 24px rgba(0,0,0,.25); }
+.savestat { font-size: 0.82rem; color: var(--muted); }
+.savestat:empty { display: none; }
+.pubbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 12px 0 0; padding: 12px 16px; border-radius: 12px; background: var(--warn-bg); color: var(--warn-fg); }
+.pubbar .btn { min-height: 32px; }
+.importline { display: flex; justify-content: flex-end; margin-top: 8px; }
+.importline .btn { min-height: 28px; font-size: 0.8rem; padding: 1px 12px; cursor: pointer; }
+.tin { font: inherit; font-size: 0.9rem; color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 5px 8px; min-height: 34px; min-width: 0; }
+.tin:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.tin.num2 { width: 5.2em; }
+.tin.wide { flex: 1 1 160px; font-weight: 600; }
+.emps { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); }
+.emp { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px; display: grid; gap: 10px; align-content: start; min-width: 0; }
+.emphead { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.patwrap { overflow-x: auto; }
+table.pat { border-collapse: separate; border-spacing: 4px; width: 100%; font-size: 0.78rem; }
+table.pat th { font-weight: 600; color: var(--muted); text-align: center; font-size: 0.74rem; }
+table.pat th[scope="row"] { text-align: left; text-transform: none; letter-spacing: 0; }
+button.pc { appearance: none; font: inherit; font-size: 0.72rem; width: 100%; min-height: 40px; border-radius: 8px; border: 1px solid var(--line); cursor: pointer; padding: 2px 4px; overflow-wrap: anywhere; }
+button.pc.p0 { background: var(--ok-bg); color: var(--ok-fg); }
+button.pc.p1 { background: var(--warn-bg); color: var(--warn-fg); }
+button.pc.p2 { background: var(--off-bg); color: var(--off-fg); }
+button.pc:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.line { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.absadd { align-items: center; }
+.absadd > input.tin[type="text"] { flex: 1 1 180px; }
+.absadd > input.tin.fullw { flex-basis: 100%; }
+.daypick { display: inline-flex; flex-wrap: nowrap; gap: 10px; align-items: center; }
+label.inline { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+#ptable { min-width: 0; width: 100%; font-size: 0.8rem; }
+#ptable th, #ptable td { padding: 6px 7px; }
+#ptable .tin { width: 100%; font-size: 0.8rem; padding: 3px 6px; min-height: 30px; box-sizing: border-box; }
+#ptable .tin.num2 { width: 4.6em; }
+#ptable input[type="date"] { min-width: 8.6em; }
+#ptable .status { font-size: 0.72rem; }
+#ptable td.acts { white-space: nowrap; }
+#ptable td.acts .btn { display: block; width: 100%; padding: 1px 10px; min-height: 28px; font-size: 0.78rem; }
+#ptable td.acts .btn + .btn { margin-top: 4px; }
+#ptable .pill { white-space: normal; display: inline-block; }
+.sortb { appearance: none; font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-transform: inherit; letter-spacing: inherit; font-weight: 600; display: inline-flex; gap: 4px; align-items: center; text-align: left; }
+.sortb:hover { color: var(--accent); }
+.sortb:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sortb .arr { font-size: 0.7em; opacity: .7; }
+th[aria-sort="ascending"] .arr, th[aria-sort="descending"] .arr { opacity: 1; color: var(--accent); }
+.tablewrap:has(#ptable) { overflow-x: auto; }
+.cl {
+  --h: 210;
+  display: flex; justify-content: space-between; gap: 6px; align-items: baseline;
+  background: hsl(var(--h) var(--cs) var(--cl)); color: hsl(var(--h) var(--cs) var(--ctl));
+  border-left: 3px solid hsl(var(--h) 55% var(--cbl)); border-radius: 3px; padding: 3px 5px;
+}
+.cl .cn { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 500; }
+.mw .cl .cn, #tip .cl .cn, .itemrow .cl .cn { white-space: normal; overflow-wrap: anywhere; }
+.cl b { font-family: var(--font-num); font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.free { margin: auto 0; text-align: center; color: var(--muted); border: 1px dashed var(--line); border-radius: 3px; padding: 6px 2px; font-family: var(--font-num); font-size: 0.72rem; }
+.offl { margin: auto 0; text-align: center; color: var(--off-fg); font-size: 0.72rem; }
+.flag { color: var(--bad-fg); font-weight: 600; font-family: var(--font-num); font-size: 0.72rem; }
+
+.detail { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+.detail > div { display: grid; gap: 10px; align-content: start; min-width: 0; }
+.detail .pill { justify-self: start; }
+.kv { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; font-size: 0.9rem; margin: 0; }
+.kv dt { color: var(--muted); }
+.kv dd { margin: 0; font-family: var(--font-num); text-align: right; font-variant-numeric: tabular-nums; }
+.itemrow { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; }
+.itemctl { display: flex; align-items: center; gap: 4px; }
+.itemctl b { font-family: var(--font-num); min-width: 3ch; text-align: center; font-weight: 500; }
+.addrow { display: grid; gap: 8px; }
+.addrow .line { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.addrow select, .addrow input[type="text"] { min-width: 0; flex: 1 1 140px; }
+button.btn { appearance: none; font: inherit; border: 1px solid var(--line); background: var(--surface); color: var(--fg); border-radius: 24px; padding: 4px 16px; font-weight: 600; cursor: pointer; min-height: 34px; }
+button.btn:hover { border-color: var(--fg); color: var(--fg); }
+button.btn:disabled { opacity: 0.4; cursor: default; }
+button.btn.primary { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+button.btn.primary:hover { color: var(--on-primary); border-color: var(--primary); filter: brightness(1.25); }
+.weekteams { display: grid; gap: 6px; font-size: 0.9rem; }
+.weekteams div { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; }
+.pill { font-family: var(--font-num); font-size: 0.78rem; padding: 1px 8px; border-radius: 999px; white-space: nowrap; }
+.pill.ok { background: var(--ok-bg); color: var(--ok-fg); }
+.pill.warn { background: var(--warn-bg); color: var(--warn-fg); }
+.pill.bad { background: var(--bad-bg); color: var(--bad-fg); }
+.pill.off { background: var(--off-bg); color: var(--off-fg); }
+.hint { color: var(--muted); font-size: 0.88rem; }
+
+.qs { display: grid; gap: 18px; max-width: 900px; }
+.q { display: grid; gap: 6px; }
+.q label { font-weight: 500; }
+.q textarea { width: 100%; min-height: 64px; resize: vertical; }
+.q small { color: var(--muted); }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.status { color: var(--muted); font-size: 0.85rem; }
+footer.foot { margin-top: 40px; background: #101d4f; color: #fff; border-radius: 16px; padding: 20px 24px; display: grid; gap: 4px; }
+footer.foot b { font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; }
+footer.foot span { opacity: 0.9; font-size: 0.9rem; }
+footer.foot em { font-style: normal; font-weight: 600; }
+.why { border-left: 4px solid var(--turq); }
+.why .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.why .tags span { font-size: 0.78rem; font-weight: 600; color: var(--ok-fg); border: 1px solid var(--turq-dark); border-radius: 999px; padding: 1px 10px; }
+
+
+/* Kaartenbak */
+#p-bord.withbak { grid-template-columns: minmax(0, 1fr) 300px; align-items: start; column-gap: 24px; }
+#p-bord.withbak.bakdicht { grid-template-columns: minmax(0, 1fr); }
+#p-bord.bakdicht #kbak { display: none; }
+.bordmain { display: grid; gap: 28px; min-width: 0; }
+#bakToggle { margin-left: auto; display: inline-flex; gap: 8px; align-items: center; }
+#bakToggle[aria-expanded="true"] { border-color: var(--fg); }
+#kbak { position: sticky; top: 64px; max-height: calc(100vh - 80px); display: flex; flex-direction: column; gap: 10px; background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--turq); border-radius: 12px; padding: 14px; min-width: 0; }
+#kbak .kbh { display: flex; align-items: center; gap: 8px; }
+#kbak .kbh h2 { font-size: 1.05rem; flex: 1; display: flex; align-items: center; gap: 8px; }
+#kbak .kbh .btn { min-height: 28px; padding: 1px 12px; font-size: 0.8rem; }
+#kbak .hint { font-size: 0.8rem; }
+.bakn { font-weight: 700; background: var(--brand); color: #fff; border-radius: 999px; padding: 0 8px; font-size: 0.78rem; line-height: 1.5; font-variant-numeric: tabular-nums; }
+.kbtools { display: grid; gap: 8px; }
+.kbtools .tin { width: 100%; }
+#bakTeams .chip { font-size: 0.78rem; padding: 3px 10px; }
+#bakList { list-style: none; margin: 0; padding: 2px; display: grid; gap: 8px; overflow-y: auto; min-height: 64px; align-content: start; flex: 1 1 auto; }
+.kc { border: 1px solid var(--line); border-left: 4px solid hsl(var(--h) 55% var(--cbl)); border-radius: 8px; padding: 8px 10px; display: grid; gap: 4px; background: var(--surface); cursor: grab; }
+.kc:hover { background: var(--accent-soft); }
+.kc.nodrag { cursor: default; }
+.kc.dragging { opacity: 0.4; }
+.kc .kh { display: flex; justify-content: space-between; gap: 6px; align-items: center; }
+.kc .kh b { overflow-wrap: anywhere; font-size: 0.9rem; }
+.kc .kh .pill { font-family: var(--font-body); font-size: 0.72rem; }
+.kc .km { font-size: 0.8rem; color: var(--muted); }
+.kc .ka { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 2px; }
+.kc .ka .btn { min-height: 28px; padding: 1px 12px; font-size: 0.8rem; }
+.kc .ka label.inline { font-size: 0.8rem; }
+.kempty { color: var(--muted); font-size: 0.85rem; padding: 6px 2px; }
+.kbdrop { display: none; border: 2px dashed var(--accent); border-radius: 10px; padding: 14px; text-align: center; font-size: 0.85rem; font-weight: 600; color: var(--accent); }
+body.blockdrag .kbdrop { display: block; }
+#kbak.dropok { box-shadow: inset 0 0 0 3px var(--accent); background: var(--accent-soft); }
+body.bakdrag #board button.cell:not(.off), body.bakdrag #weekboard td.slot .sl:not(.off) { cursor: copy; }
+@media (max-width: 1000px) {
+  #p-bord.withbak { grid-template-columns: minmax(0, 1fr); }
+  #kbak { position: static; max-height: none; order: -1; }
+  #bakList { max-height: 50vh; }
+}
+dialog#planDlg { border: 0; border-radius: 16px; padding: 0; width: min(560px, calc(100vw - 32px)); color: var(--fg); background: var(--surface); box-shadow: 0 20px 60px rgba(16, 29, 79, 0.3); }
+dialog#planDlg::backdrop { background: rgba(16, 29, 79, 0.45); }
+#planForm { padding: 22px; display: grid; gap: 14px; }
+#planForm h2 { font-size: 1.25rem; }
+.dgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; }
+.dgrid label { display: grid; gap: 4px; font-size: 0.85rem; font-weight: 600; }
+.dgrid .tin { width: 100%; font-weight: 400; }
+.dgrid .full { grid-column: 1 / -1; }
+.dprev { background: var(--ok-bg); color: var(--fg); border-radius: 10px; padding: 10px 12px; font-size: 0.9rem; min-height: 44px; }
+.dprev.bad { background: var(--bad-bg); color: var(--bad-fg); }
+.dprev.warn { background: var(--warn-bg); color: var(--warn-fg); }
+#planForm .actions { justify-content: flex-end; }
+@media (max-width: 520px) { .dgrid { grid-template-columns: 1fr; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .chip, button.btn, .tab { transition: background-color .12s, color .12s, border-color .12s; }
+}
+@media (max-width: 560px) {
+  h1 { font-size: 1.5rem; }
+  header.top { grid-template-columns: 1fr; }
+  .pilaren { display: none; }
+  .tab.aside { margin-left: 0; }
+  table.b th.who, table.b td.who { min-width: 100px; max-width: 100px; }
+  .weekhead .pills { margin-left: 0; }
+}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="ht">
+      <div class="eyebrow">Visser &amp; Visser &middot; Versie 2.1 &middot; Week 1 t/m 26 &middot; 4 januari t/m 4 juli 2027</div>
+      <h1>Planbord eerste halfjaar 2027</h1>
+      <p>Een weekbord voor drie teams. Per dagdeel zie je welk project er staat en hoeveel uur. Per week zie je waar ruimte is en waar het te vol zit, zodat we op tijd bijsturen.</p>
+      <div class="meta"><span class="tag">Altijd vooruit</span><div class="savestat" id="saveStat" role="status"></div></div>
+    </div>
+    <svg class="pilaren" viewBox="0 0 150 86" aria-hidden="true" focusable="false">
+      <rect x="6" y="10" width="100" height="26" rx="13" fill="#ef174d"/>
+      <rect x="26" y="30" width="100" height="26" rx="13" fill="#00b49c"/>
+      <rect x="46" y="50" width="98" height="26" rx="13" fill="#28899f"/>
+    </svg>
+  </header>
+  <div class="pubbar" id="pubBar" hidden>
+    <span><b>Je hebt wijzigingen die alleen in deze browser staan.</b> Download planning.json en upload het naar GitHub, dan ziet iedereen ze.</span>
+    <button type="button" class="btn primary" id="pubDownload">Download planning.json</button>
+    <button type="button" class="btn" id="pubUndo">Mijn wijzigingen weggooien</button>
+    <span class="status" id="pubMsg" role="status"></span>
+  </div>
+  <div class="pubbar" id="oldBar" hidden>
+    <span>Er is een nieuwere planning gepubliceerd. Je eerdere wijzigingen in deze browser zijn opzijgezet.</span>
+    <button type="button" class="btn" id="oldUse">Toch mijn eerdere wijzigingen gebruiken</button>
+    <button type="button" class="btn" id="oldHide">Sluiten</button>
+  </div>
+  <div class="importline"><label class="btn" for="pubImport">Planning inlezen uit bestand</label><input type="file" id="pubImport" accept=".json,application/json" hidden></div>
+
+  <div class="tabs-bar" role="tablist" aria-label="Onderdelen">
+    <button class="tab" role="tab" id="t-bord" aria-controls="p-bord" data-tab="planbord">Planbord</button>
+    <button class="tab" role="tab" id="t-mine" aria-controls="p-mine" data-tab="mijnplanning">Mijn planning</button>
+    <button class="tab" role="tab" id="t-projecten" aria-controls="p-projecten" data-tab="projecten">Projecten</button>
+    <button class="tab" role="tab" id="t-med" aria-controls="p-med" data-tab="medewerkers">Medewerkers</button>
+    <button class="tab" role="tab" id="t-chat" aria-controls="p-chat" data-tab="assistent" hidden>Assistent</button>
+    <button class="tab aside" role="tab" id="t-plan" aria-controls="p-plan" data-tab="plan">Uitleg</button>
+    <button class="tab" role="tab" id="t-vragen" aria-controls="p-vragen" data-tab="vragen">Wat ik nodig heb</button>
+  </div>
+
+  <!-- PLAN -->
+  <section class="panel" id="p-plan" role="tabpanel" aria-labelledby="t-plan" hidden>
+    <div class="block">
+      <h2>Waarom dit bord</h2>
+      <div class="card why">
+        <p class="lead">Een klant kan blind vertrouwen op onze kerndienstverlening als het werk op tijd en zonder gedoe klaar is. Dit bord laat vooraf zien waar het knelt, zodat we deadlines halen, niemand structureel overplannen en tijd overhouden om met de klant een jaar lang in gesprek te zijn.</p>
+        <ul class="plain">
+          <li><b>Operational excellence in de basis:</b> een planning die werkt, met 1 week uitloop voor de deadline.</li>
+          <li><b>Toonaangevend &eacute;n gezond:</b> rendement via slimme tijdsbesteding, niet via langer doorwerken.</li>
+          <li><b>Werkgeluk en ontwikkeling vanuit OOG:</b> overplanning is direct zichtbaar, en vaste studie- en vrije dagen blijven staan.</li>
+        </ul>
+        <div class="tags"><span>Oprecht</span><span>Oplossingsgericht</span><span>Gedreven</span></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <h2>Uitgangspunten</h2>
+      <p class="lead">Het bord werkt per week en per medewerker. Gepland wordt per dagdeel: een ochtend of een middag is één blok van 4 uur, dus een fulltimer heeft 10 blokken (40 uur) per week.</p>
+      <div class="grid g3">
+        <div class="card"><h3>Periode</h3><p>Week 1 t/m 26 van 2027, van maandag 4 januari tot en met vrijdag 2 juli (week 26 loopt tot zondag 4 juli).</p></div>
+        <div class="card"><h3>Eenheid</h3><p>Blokken van 4 uur. Bij elk geplande blok staat de projectcode en het aantal uur, bijvoorbeeld &ldquo;46450-2026, 4u&rdquo;.</p></div>
+        <div class="card"><h3>Teams</h3><p>Doetinchem (3 medewerkers), Dordrecht (4) en Externe inzet (1). Iedereen werkt 5 dagen, Ernis 4 dagen (vrijdag studie). Niet alle uren zijn planbaar: Stefan 40%, Anja, Elena en Ernis 60%, Brendan, Marizaan en Marysa 80%.</p></div>
+      </div>
+      <div class="card">
+        <h3>Per week zichtbaar</h3>
+        <ul class="plain">
+          <li>Beschikbaarheid in uren, na aftrek van vrije dagen, afwezigheid en feestdagen</li>
+          <li>Geplande uren, met per dagdeel het project</li>
+          <li>Planningsruimte (plus) of overplanning (min), per medewerker en per team</li>
+          <li>Vaste blokkades met omschrijving, zoals btw, die de beschikbaarheid verlagen</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="block">
+      <h2>Gegevens die het bord nodig heeft</h2>
+      <div class="tablewrap">
+        <table class="simple">
+          <thead><tr><th>Tabel</th><th>Inhoud</th></tr></thead>
+          <tbody>
+            <tr><td><b>Medewerkers</b></td><td>Naam, team, werkdagen, planbaar percentage en de dagdelen voor overige werkzaamheden</td></tr>
+            <tr><td><b>Projecten</b></td><td>Projectcode, team, deadlineweek en benodigde uren (uit de Excel-import)</td></tr>
+            <tr><td><b>Afwezigheid en blokkades</b></td><td>Medewerker, week, dag en dagdeel (verlof, ziekte, opleiding, of een vaste blokkade zoals btw)</td></tr>
+            <tr><td><b>Feestdagen</b></td><td>Vooraf ingevuld, zie hieronder</td></tr>
+            <tr><td><b>Planning</b></td><td>Medewerker, week, dag, dagdeel, projectcode en aantal uur (4, 8, &hellip;)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="block">
+      <h2>Feestdagen in H1 2027</h2>
+      <p>Op een feestdag zijn beide dagdelen niet beschikbaar. Een feestdag op een werkdag kost dus 8 uur.</p>
+      <div class="tablewrap">
+        <table class="simple">
+          <thead><tr><th>Datum</th><th>Feestdag</th><th>Week</th></tr></thead>
+          <tbody>
+            <tr><td class="num">vr 1 jan</td><td>Nieuwjaarsdag</td><td class="num">53 (2026)</td></tr>
+            <tr><td class="num">vr 26 mrt</td><td>Goede Vrijdag (alleen indien van toepassing)</td><td class="num">12</td></tr>
+            <tr><td class="num">zo 28 en ma 29 mrt</td><td>Pasen</td><td class="num">12 en 13</td></tr>
+            <tr><td class="num">di 27 apr</td><td>Koningsdag</td><td class="num">17</td></tr>
+            <tr><td class="num">do 6 mei</td><td>Hemelvaartsdag</td><td class="num">18</td></tr>
+            <tr><td class="num">zo 16 en ma 17 mei</td><td>Pinksteren</td><td class="num">19 en 20</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="block">
+      <h2>Rekenregels</h2>
+      <div class="formula">Beschikbaar per dagdeel = 4 u, of 0 u bij vrije dag, studie, overige werkzaamheden,
+                          feestdag of afwezigheid
+Beschikbaar per week    = som van de dagdelen
+Gepland                 = som van de uren per project in die week
+Saldo                   = beschikbaar − gepland
+                          plus = planningsruimte, min = overplanning
+Bezetting               = gepland / beschikbaar
+Teamtotaal              = som van de medewerkers</div>
+      <p>Plannen kan alleen in hele blokken van 4 uur, dus geen halve blokken. Een dagdeel met meer dan 4 uur gepland, of met planning op een niet-beschikbaar dagdeel, telt als overplanning.</p>
+    </div>
+
+    <div class="block">
+      <h2>Regels voor de Excel-import</h2>
+      <ul class="plain">
+        <li>Kolom A is de projectcode die op het bord staat, kolom B het team, kolom C de deadline en kolom D de benodigde uren.</li>
+        <li>Uren worden afgerond op een viertal: minder dan 1,5 uur boven een viertal gaat naar beneden, meer dan 1,5 naar boven.</li>
+        <li>Het bord rekent terug vanaf de deadline en vult de laatste vrije dagdelen eerst. Waar mogelijk is het werk klaar in de week vóór de deadlineweek, zodat er 1 week uitloop is. Past dat niet, dan wordt de deadlineweek zelf gebruikt.</li>
+        <li>Een project staat bij één medewerker van het team. Het bord kiest de medewerker bij wie het project in de laatste week kan beginnen en, bij gelijke start, de medewerker met de laagste bezetting.</li>
+        <li>Bij een bereik zoals Week 5-10 geldt de laatste week als deadline.</li>
+        <li>Past een project niet vóór de deadline, dan gebruikt het bord eerst de vrije dagdelen en zet het de rest bovenop bestaande planning. Dat toont als overplanning en staat op het tabblad Projecten.</li>
+        <li>Projecten zonder uren staan op het tabblad Projecten, maar niet op het bord. Hetzelfde geldt voor een deadline na week 26.</li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <h2>Opzet van het bord</h2>
+      <div class="grid g2">
+        <div class="card"><h3>Weekoverzicht</h3><p>Rijen zijn medewerkers, gegroepeerd per team. Kolommen zijn de weken 1 t/m 26. Elke cel toont gepland/beschikbaar in uren, met daaronder de planningsruimte (+) of overplanning (&minus;).</p></div>
+        <div class="card"><h3>Weekbord per dagdeel</h3><p>Na een klik op een week zie je maandag t/m vrijdag, met per ochtend en middag de projectcode en het aantal uur. Rechts staat het weeksaldo per medewerker.</p></div>
+        <div class="card"><h3>Kleurcodering</h3><p>Groen is ruimte over. Oranje is bijna vol (90% of meer). Rood is overplanning. Grijs is niet beschikbaar. Elk project heeft een eigen kleur.</p></div>
+        <div class="card"><h3>Teamregel en filters</h3><p>Boven elk team staan de totalen per week en per dagdeel. Filter op team, op maand en op alleen overplande weken.</p></div>
+      </div>
+      <p>Op het tabblad Planbord staat de planning die is berekend uit de Excel-import. Op het tabblad Projecten zie je per project waar het is ingepland.</p>
+    </div>
+
+    <div class="block">
+      <h2>Aanpak in stappen</h2>
+      <div class="steps">
+        <details class="step"><summary>Afstemmen <span class="when">stap 1</span></summary><div class="body"><p>Leg vast welke teams en medewerkers er zijn, hun contracturen en vaste vrije dagen, welke projecten er zijn en wie er mag plannen.</p></div></details>
+        <details class="step"><summary>Datamodel bouwen <span class="when">stap 2</span></summary><div class="body"><p>Maak de vijf tabellen met weeknummers, dagen en vooraf gevulde feestdagen.</p></div></details>
+        <details class="step"><summary>Formules en regels <span class="when">stap 3</span></summary><div class="body"><p>Bouw capaciteit, saldo en bezettingsgraad, plus validatie op blokken van 4 uur.</p></div></details>
+        <details class="step"><summary>Bord inrichten <span class="when">stap 4</span></summary><div class="body"><p>Weekoverzicht, weekbord per dagdeel, groepering per team, kleuren per project en filters.</p></div></details>
+        <details class="step"><summary>Testen <span class="when">stap 5</span></summary><div class="body"><p>Test met een of twee weken waarin je bewust overplant en afwezigheid invoert.</p></div></details>
+        <details class="step"><summary>Vulling en gebruik <span class="when">stap 6</span></summary><div class="body"><p>Vul eerst de vaste afwezigheid in en daarna de eerste planning. Maak afspraken over wie wat wijzigt en wanneer.</p></div></details>
+      </div>
+    </div>
+
+    <div class="block">
+      <h2>Keuze van tooling</h2>
+      <div class="grid g3">
+        <div class="card"><h3>Spreadsheet <span class="pill ok">aanbevolen om mee te starten</span></h3><p>Snel te bouwen, iedereen kan het bewerken en de formules voor capaciteit en kleuren zijn eenvoudig.</p></div>
+        <div class="card"><h3>Interactief dashboard</h3><p>Prettiger om te bekijken en te filteren, maar lastiger voor meerdere mensen die tegelijk invoeren.</p></div>
+        <div class="card"><h3>Planningstool</h3><p>Bijvoorbeeld Planner, Jira of Float. Het best ingericht op meerdere gebruikers, maar het kost geld en vraagt inwerktijd.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLANBORD -->
+  <section class="panel withbak" id="p-bord" role="tabpanel" aria-labelledby="t-bord" hidden>
+    <div class="bordmain">
+    <details class="howto">
+      <summary>Zo werkt het bord</summary>
+      <ul>
+        <li>De planning is berekend uit de Excel-import: elk project staat bij één medewerker van het juiste team en is teruggerekend vanaf de deadline, waar mogelijk met 1 week uitloop.</li>
+        <li>Past een project niet vóór de deadline, dan staat de rest als overplanning (rood) op het bord. De uitzonderingen zie je op het tabblad Projecten.</li>
+        <li>Marysa staat buiten de planning, omdat nog niet zeker is of ze komt. Elena is in week 1 t/m 3 op vakantie. De btw-blokkades, planbaarheid en studie zijn zoals eerder doorgegeven.</li>
+        <li>Klik op een week in het overzicht en daarna op een dagdeel om te plannen of af te wijken.</li>
+        <li>Je kunt een projectblok ook oppakken en slepen: naar een ander dagdeel, een andere week (sleep op een cel in het overzicht) of een andere medewerker van hetzelfde team.</li>
+        <li>Een versleept project blijft vastgezet. Met Herplan op het tabblad Projecten laat je het weer automatisch plannen. Wijzigingen worden bewaard.</li>
+      </ul>
+    </details>
+    <div class="stats" id="stats"></div>
+    <div class="controls">
+      <div class="chips" id="teamChips" role="group" aria-label="Team"></div>
+      <label class="inline" for="monthSel">Maand
+        <select id="monthSel">
+          <option value="all">Alle weken</option>
+          <option value="0">Januari</option><option value="1">Februari</option><option value="2">Maart</option>
+          <option value="3">April</option><option value="4">Mei</option><option value="5">Juni</option>
+        </select>
+      </label>
+      <label class="inline" for="overOnly"><input type="checkbox" id="overOnly"> Alleen overplanning</label>
+      <button type="button" class="btn" id="bakToggle" aria-controls="kbak" aria-expanded="true">Kaartenbak <span class="bakn" id="bakToggleN">0</span></button>
+    </div>
+
+    <div class="block">
+      <h2>Overzicht per week</h2>
+      <p>Elke cel toont gepland/beschikbaar in uren. Daaronder staat de planningsruimte (+) of overplanning (&minus;) van die week.</p>
+      <div class="legend">
+        <span><i class="i-ok"></i>Ruimte over</span>
+        <span><i class="i-warn"></i>Bijna vol (90% of meer)</span>
+        <span><i class="i-bad"></i>Overplanning</span>
+        <span><i class="i-off"></i>Niet beschikbaar</span>
+        <span>&#9679; = feestdag in die week</span>
+      </div>
+      <div class="board" id="board"></div>
+    </div>
+
+    <div class="block" id="weekblock">
+      <div class="weekhead">
+        <button type="button" class="btn" id="prevWeek" aria-label="Vorige week">&larr;</button>
+        <h2 id="weekTitle"></h2>
+        <button type="button" class="btn" id="nextWeek" aria-label="Volgende week">&rarr;</button>
+        <div class="pills" id="weekPills"></div>
+      </div>
+      <div class="legend">
+        <span><i class="i-cl"></i>Project en uren</span>
+        <span><i class="i-free"></i>Vrij dagdeel</span>
+        <span><i class="i-bad"></i>Overplanning</span>
+        <span><i class="i-off"></i>Vrije dag, studie, overige werkzaamheden, geblokkeerd, feestdag of afwezig</span>
+      </div>
+      <div class="board" id="weekboard"></div>
+    </div>
+
+    <div class="detail" id="editor"></div>
+    </div>
+
+    <aside id="kbak" aria-labelledby="bakTitle">
+      <div class="kbh">
+        <h2 id="bakTitle">Nog te plannen <span class="bakn" id="bakCount">0</span></h2>
+        <button type="button" class="btn" id="bakHide" aria-label="Kaartenbak verbergen">Verberg</button>
+      </div>
+      <p class="hint">Sleep een kaart naar een week of dagdeel, of kies Inplannen. Sleep een projectblok van het bord hierheen om het terug te zetten.</p>
+      <div class="kbtools">
+        <input type="text" class="tin" id="bakSearch" placeholder="Zoek projectcode" aria-label="Zoek in de kaartenbak">
+        <div class="chips" id="bakTeams" role="group" aria-label="Team"></div>
+      </div>
+      <ul id="bakList"></ul>
+      <button type="button" class="btn primary" id="bakNew">Nieuw project</button>
+      <div class="kbdrop" aria-hidden="true">Loslaten om terug te zetten in de kaartenbak</div>
+    </aside>
+  </section>
+
+  <!-- MEDEWERKERS -->
+  <section class="panel" id="p-med" role="tabpanel" aria-labelledby="t-med" hidden>
+    <div class="block">
+      <h2>Medewerkers beheren</h2>
+      <p>Voeg medewerkers toe en pas hun beschikbaarheid aan. Elke wijziging plant de projecten opnieuw in, behalve projecten die je handmatig hebt vastgezet.</p>
+      <div class="line">
+        <label class="inline" for="newName">Naam <input type="text" class="tin" id="newName" placeholder="Voornaam"></label>
+        <label class="inline" for="newTeam">Team <select class="tin" id="newTeam"><option value="a">Doetinchem</option><option value="b">Dordrecht</option><option value="c">Externe inzet</option></select></label>
+        <button type="button" class="btn primary" id="addEmp">Medewerker toevoegen</button>
+        <span class="status" id="newMsg" role="status"></span>
+      </div>
+    </div>
+    <div id="medlist"></div>
+  </section>
+
+  <!-- PROJECTEN -->
+  <section class="panel" id="p-projecten" role="tabpanel" aria-labelledby="t-projecten" hidden>
+    <div class="block">
+      <h2>Projecten uit de Excel-import</h2>
+      <p>Alle projecten uit het bestand, met de afgeronde uren en de medewerker bij wie het project is ingepland. Pas de deadline (week), de uren of het team aan; het project wordt dan opnieuw ingepland. Klik op Toon om de eerste week op het planbord te openen.</p>
+    </div>
+    <div class="stats" id="pstats"></div>
+    <div class="controls">
+      <div class="chips" id="pChips" role="group" aria-label="Status"></div>
+      <label class="inline" for="pSearch">Zoek <input type="text" id="pSearch" placeholder="Projectcode"></label>
+      <button type="button" class="btn" id="exportXlsx">Exporteer naar Excel</button><span class="status" id="exMsg" role="status"></span>
+    </div>
+    <div class="tablewrap"><table class="simple" id="ptable"></table></div>
+  </section>
+
+  <!-- ASSISTENT -->
+  <section class="panel" id="p-chat" role="tabpanel" aria-labelledby="t-chat" hidden>
+    <div class="block">
+      <h2>Planningsassistent</h2>
+      <p>Beschrijf een wijziging in gewone taal. De assistent doet een voorstel, laat de gevolgen en probleempunten zien en vraagt om akkoord. Pas daarna wordt het doorgevoerd en bewaard.</p>
+      <div class="chips" id="chatEx">
+        <button type="button" class="chip" data-q="Verschuif de deadline van 912282-2026 naar week 12">Deadline verschuiven</button>
+        <button type="button" class="chip" data-q="Zet 912323-2026 bij Stefan">Project naar collega</button>
+        <button type="button" class="chip" data-q="Anja is in week 10 en 11 op vakantie">Vakantie invullen</button>
+      </div>
+    </div>
+    <div id="chatlog" aria-live="polite"></div>
+    <div class="chatform">
+      <textarea id="chatIn" class="tin" rows="2" aria-label="Je bericht aan de assistent" placeholder="Bijvoorbeeld: Brendan is in week 8 niet beschikbaar"></textarea>
+      <button type="button" class="btn primary" id="chatSend">Versturen</button>
+    </div>
+  </section>
+
+  <!-- MIJN PLANNING -->
+  <section class="panel" id="p-mine" role="tabpanel" aria-labelledby="t-mine" hidden>
+    <div class="block">
+      <h2>Mijn planning</h2>
+      <p>Kies een medewerker om te zien wat er in zijn of haar planning staat: week voor week per dag en dagdeel. Dit overzicht is alleen om te lezen.</p>
+      <div class="controls">
+        <label class="inline" for="minePerson">Medewerker <select class="tin" id="minePerson"></select></label>
+        <label class="inline" for="mineMonth">Maand
+          <select class="tin" id="mineMonth"><option value="all">Alle weken</option><option value="0">Januari</option><option value="1">Februari</option><option value="2">Maart</option><option value="3">April</option><option value="4">Mei</option><option value="5">Juni</option></select>
+        </label>
+        <label class="inline" for="mineHide"><input type="checkbox" id="mineHide" checked> Alleen weken met werk</label>
+      </div>
+    </div>
+    <div id="mineBody"></div>
+  </section>
+
+  <!-- VRAGEN -->
+  <section class="panel" id="p-vragen" role="tabpanel" aria-labelledby="t-vragen" hidden>
+    <div class="block">
+      <h2>Wat ik nog van je nodig heb</h2>
+      <p>Vul in wat je weet. Je antwoorden blijven in deze browser staan. Met de knop onderaan kopieer je ze om ze in het gesprek te plakken.</p>
+    </div>
+    <div class="qs" id="qs"></div>
+    <div class="actions">
+      <button class="btn primary" id="copyAns" type="button">Kopieer antwoorden</button>
+      <span class="status" id="copyStatus" role="status"></span>
+    </div>
+  </section>
+
+  <dialog id="planDlg" aria-labelledby="dlgTitle">
+    <form id="planForm" novalidate>
+      <h2 id="dlgTitle">Project inplannen</h2>
+      <p class="hint">Kies medewerker, startweek en deadline. Het bord zoekt de eerste vrije dagdelen vanaf de startweek en zet het project vast.</p>
+      <div class="dgrid">
+        <label class="full">Project<select class="tin" id="dProj"></select></label>
+        <label class="full" id="dNewWrap" hidden>Projectcode<input type="text" class="tin" id="dCode" placeholder="Bijvoorbeeld 915900-2027" autocomplete="off"></label>
+        <label>Team<select class="tin" id="dTeam"><option value="a">Doetinchem</option><option value="b">Dordrecht</option><option value="c">Externe inzet</option></select></label>
+        <label>Uren<input type="number" class="tin" id="dHours" min="0" step="0.5" inputmode="decimal"></label>
+        <label class="full">Medewerker<select class="tin" id="dWho"></select></label>
+        <label>Vanaf week<input type="number" class="tin" id="dWeek" min="1" max="26"></label>
+        <label>Deadline (week)<input type="number" class="tin" id="dDl" min="1" max="26"></label>
+      </div>
+      <div class="dprev" id="dPrev" role="status" aria-live="polite"></div>
+      <div class="actions">
+        <button type="button" class="btn" id="dCancel">Annuleren</button>
+        <button type="button" class="btn" id="dPool" hidden>Alleen in kaartenbak zetten</button>
+        <button type="submit" class="btn primary" id="dOk">Inplannen</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="tip" role="tooltip" hidden></div>
+  <div id="toast" role="status" hidden></div>
+  <footer class="foot"><b>Planbord eerste halfjaar 2027</b><span>Versie 2.1 voor GitHub &middot; Gepubliceerde planning staat in planning.json naast deze pagina.</span><span><em>Met oog voor elkaar samen verder, altijd vooruit.</em> &middot; Visser &amp; Visser, platform voor ondernemerschap</span></footer>
+</div>
+
+<script>
+(function () {
+  /* ---------- Tabs ---------- */
+  var TABS = { plan: 'p-plan', planbord: 'p-bord', medewerkers: 'p-med', projecten: 'p-projecten', assistent: 'p-chat', mijnplanning: 'p-mine', vragen: 'p-vragen' };
+  function showTab(name) {
+    if (!TABS[name]) name = 'planbord';
+    document.querySelectorAll('.tab').forEach(function (b) {
+      b.setAttribute('aria-selected', b.getAttribute('data-tab') === name ? 'true' : 'false');
+    });
+    Object.keys(TABS).forEach(function (k) { document.getElementById(TABS[k]).hidden = (k !== name); });
+  }
+  document.querySelector('.tabs-bar').addEventListener('click', function (e) {
+    var b = e.target.closest('.tab'); if (!b) return;
+    var n = b.getAttribute('data-tab');
+    if (location.hash !== '#' + n) location.hash = n; else showTab(n);
+  });
+  window.addEventListener('hashchange', function () { showTab(location.hash.slice(1)); });
+  showTab(location.hash.slice(1));
+
+  /* ---------- Kalender ---------- */
+  var WEEKS = 26;
+  var MON = ['jan', 'feb', 'mrt', 'apr', 'mei', 'jun', 'jul'];
+  var DAYS = ['ma', 'di', 'wo', 'do', 'vr'];
+  var DAYFULL = ['maandag', 'dinsdag', 'woensdag', 'donderdag', 'vrijdag'];
+  var PART = ['ochtend', 'middag'];
+  var HOL = { 13: { 0: 'Tweede paasdag' }, 17: { 1: 'Koningsdag' }, 18: { 3: 'Hemelvaartsdag' }, 20: { 0: 'Tweede pinksterdag' } };
+  function dateOf(w, d) { return new Date(Date.UTC(2027, 0, 4 + 7 * (w - 1) + d)); }
+  function dl(w, d) { var x = dateOf(w, d); return x.getUTCDate() + ' ' + MON[x.getUTCMonth()]; }
+  function hol(w, d) { return (HOL[w] && HOL[w][d]) || ''; }
+  var weekMonth = [];
+  for (var wi = 1; wi <= WEEKS; wi++) weekMonth[wi] = dateOf(wi, 0).getUTCMonth();
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function sgn(n) { return n > 0 ? '+' + n : n < 0 ? '−' + Math.abs(n) : '0'; }
+  function hueOf(n) { var x = 0; for (var i = 0; i < n.length; i++) x = (x * 31 + n.charCodeAt(i)) % 360; return x; }
+  function stable(o) {
+    if (Array.isArray(o)) return '[' + o.map(stable).join(',') + ']';
+    if (o && typeof o === 'object') return '{' + Object.keys(o).sort().map(function (k) { return JSON.stringify(k) + ':' + stable(o[k]); }).join(',') + '}';
+    return JSON.stringify(o);
+  }
+  var toastTimer = null;
+  function toast(msg) {
+    var t = document.getElementById('toast');
+    t.textContent = msg; t.hidden = false;
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.hidden = true; }, 3500);
+  }
+
+  /* ---------- Teams en medewerkers ---------- */
+  var TEAMS = [{ id: 'a', name: 'Doetinchem' }, { id: 'b', name: 'Dordrecht' }, { id: 'c', name: 'Externe inzet' }];
+  var TEAMX = { Doetinchem: 'a', Dordrecht: 'b', Extern: 'c' };
+  var TEAMN = { a: 'Doetinchem', b: 'Dordrecht', c: 'Extern' };
+  function teamName(id) { return TEAMS.filter(function (t) { return t.id === id; })[0].name; }
+
+  /* Patroon per week: 10 dagdelen (dag * 2 + 0 ochtend, 1 middag).
+     0 = planbaar, 1 = overige werkzaamheden, 2 = vrij (geen werktijd) */
+  function pat(np, off) {
+    var a = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+    (np || []).forEach(function (i) { a[i] = 1; });
+    (off || []).forEach(function (i) { a[i] = 2; });
+    return a;
+  }
+  var FRI = [8, 9], WED = [4, 5], WED_FRI = [4, 5, 8, 9], TUE_THU = [2, 3, 6, 7];
+  function person(id, name, team, st, o) {
+    o = o || {};
+    return { id: id, name: name, team: team, st: st, offLabel: o.off || '', excl: !!o.excl, btw: !!o.btw, abs: o.abs || [], man: {}, inzet: o.inzet || [] };
+  }
+  function defaults() {
+    return [
+      person('a0', 'Brendan', 'a', pat(FRI), { inzet: [{ label: 'Externe inzet', from: 1, to: 13, days: [0, 1] }] }),
+      person('a1', 'Ernis', 'a', pat([5, 6, 7], [8, 9]), { off: 'studie', btw: true }),
+      person('a2', 'Stefan', 'a', pat([4, 5, 6, 7, 8, 9]), { btw: true }),
+      person('a3', 'Burak', 'a', pat()),
+      person('b0', 'Anja', 'b', pat(WED_FRI)),
+      person('b1', 'Elena', 'b', pat(TUE_THU), { btw: true, abs: [{ from: 1, to: 3, label: 'vakantie' }] }),
+      person('b2', 'Marizaan', 'b', pat(FRI)),
+      person('b3', 'Marysa', 'b', pat(WED), { excl: true, btw: true }),
+      person('c0', 'Dingena', 'c', pat())
+    ];
+  }
+  var PEOPLE = defaults();
+  var seq = 100;
+  function byId(id) { return PEOPLE.filter(function (p) { return p.id === id; })[0]; }
+  function membersOf(tid) { return PEOPLE.filter(function (p) { return p.team === tid; }); }
+
+  function contractOf(p) { var n = 0; for (var s = 0; s < 10; s++) if (p.st[s] !== 2) n++; return n * 4; }
+  function baseCap(p) { var n = 0; for (var s = 0; s < 10; s++) if (p.st[s] === 0) n++; return Math.max(4, n * 4); }
+  function planLabel(p) {
+    if (p.excl) return 'Buiten planning';
+    var b = 0, c = contractOf(p);
+    for (var s = 0; s < 10; s++) if (p.st[s] === 0) b += 4;
+    return b + ' u planbaar' + (b < c && c ? ' (' + Math.round(100 * b / c) + '%)' : '');
+  }
+  function periodAbs(p, w) {
+    for (var i = 0; i < p.abs.length; i++) if (w >= p.abs[i].from && w <= p.abs[i].to) return p.abs[i].label || 'afwezig';
+    return '';
+  }
+  /* btw-blokkades: in de maanden na afloop van een kwartaal (januari en april) de eerste week 1 dag,
+     de tweede week 2 dagen en de laatste twee weken alle dagen. Dagen zonder planbaar dagdeel of met feestdag tellen niet mee. */
+  var BTW_MONTHS = [0, 3];
+  function btwSlots(p, w) {
+    if (!p.btw || BTW_MONTHS.indexOf(weekMonth[w]) < 0) return [];
+    var ws = [];
+    for (var v = 1; v <= WEEKS; v++) if (weekMonth[v] === weekMonth[w]) ws.push(v);
+    var i = ws.indexOf(w), n = i >= ws.length - 2 ? 5 : i === 0 ? 1 : i === 1 ? 2 : 0;
+    var days = [0, 1, 2, 3, 4].filter(function (d) { return !hol(w, d) && (p.st[d * 2] === 0 || p.st[d * 2 + 1] === 0); }).slice(0, n);
+    var out = [];
+    days.forEach(function (d) { for (var k = 0; k < 2; k++) if (p.st[d * 2 + k] === 0) out.push(d * 2 + k); });
+    return out;
+  }
+  function ensureSlots(p) {
+    p.slots = [];
+    for (var w = 1; w <= WEEKS; w++) {
+      p.slots[w] = [];
+      for (var s = 0; s < 10; s++) p.slots[w][s] = { abs: false, blk: '', items: [] };
+    }
+  }
+  function applyFlags(p) {
+    for (var w = 1; w <= WEEKS; w++) {
+      var pa = periodAbs(p, w), bs = btwSlots(p, w);
+      for (var s = 0; s < 10; s++) {
+        var sl = p.slots[w][s], m = p.man[w + '-' + s] || {};
+        sl.abs = m.abs ? true : (pa || false);
+        sl.blk = m.blk || (!pa && bs.indexOf(s) >= 0 ? 'btw' : '');
+      }
+    }
+  }
+
+  /* capaciteit en planning, altijd in uren */
+  function slotCap(p, w, s) {
+    if (p.excl || p.st[s] !== 0) return 0;
+    if (hol(w, s >> 1)) return 0;
+    var sl = p.slots[w][s];
+    return (sl.abs || sl.blk) ? 0 : 4;
+  }
+  function slotPlan(p, w, s) { return p.slots[w][s].items.reduce(function (a, it) { return a + it.h; }, 0); }
+  function weekCap(p, w) { var a = 0; for (var s = 0; s < 10; s++) a += slotCap(p, w, s); return a; }
+  function weekPlan(p, w) { var a = 0; for (var s = 0; s < 10; s++) a += slotPlan(p, w, s); return a; }
+  function reasonOf(p, w, s) {
+    var sl = p.slots[w][s], d = s >> 1;
+    if (p.excl) return 'buiten planning';
+    if (p.st[s] === 2) return p.offLabel || 'vrij';
+    if (p.st[s] === 1) return 'overige werkzaamheden';
+    if (hol(w, d)) return 'feestdag';
+    if (sl.blk) return sl.blk;
+    if (sl.abs) return typeof sl.abs === 'string' ? sl.abs : 'afwezig';
+    return '';
+  }
+  function breakdown(p, w) {
+    var npH = 0, holH = 0, blkH = 0, absH = 0, c = contractOf(p);
+    if (p.excl) return { contract: c, np: 0, hol: 0, blk: 0, abs: 0, ex: c };
+    for (var s = 0; s < 10; s++) {
+      if (p.st[s] === 2) continue;
+      var sl = p.slots[w][s];
+      if (p.st[s] === 1) npH += 4;
+      else if (hol(w, s >> 1)) holH += 4;
+      else if (sl.blk) blkH += 4;
+      else if (sl.abs) absH += 4;
+    }
+    return { contract: c, np: npH, hol: holH, blk: blkH, abs: absH, ex: 0 };
+  }
+
+  /* ---------- Projecten uit de Excel-import ---------- */
+  /* [projectcode, team, deadlineweek (bij een bereik de laatste week), deadline zoals in de Excel, uren] */
+  var PROJECTS = [["123030-2026", "Extern", 22, "Week 22", 18.783], ["123031-2026", "Extern", 18, "Week 18", 18.783], ["123032-2026", "Extern", 20, "Week 20", 18.783], ["123721-2026", "Dordrecht", 13, "Week 13", 16.435], ["142880-2026", "Extern", 16, "Week 16", 0], ["37490-2026", "Extern", 9, "Week 9", 18.783], ["37493-2026", "Extern", 9, "Week 9", 18.783], ["46450-2026", "Dordrecht", 13, "Week 13", 31.555], ["46541-2026", "Extern", 9, "Week 9", 26.296], ["46542-2026", "Extern", 10, "Week 10", 10.957], ["47360-2026", "Doetinchem", 7, "Week 7", 19.722], ["47360KSI-2026", "Doetinchem", 19, "Week 19", 19.722], ["47361-2026", "Doetinchem", 7, "Week 7", 34.513], ["47960-2026", "Doetinchem", 12, "Week 12", 26.48], ["48710-2026", "Doetinchem", 13, "Week 13", 19.722], ["48711-2026", "Doetinchem", 13, "Week 13", 39.443], ["48712-2026", "Doetinchem", 13, "Week 13", 19.722], ["50730-2026", "Dordrecht", 13, "Week 13", 16.437], ["63930-2026", "Extern", 29, "Week 29", 8.765], ["63931-2026", "Extern", 10, "Week 10", 23.228], ["63932-2026", "Extern", 15, "Week 15", 8.765], ["64280-2026", "Extern", 15, "Week 15", 43.826], ["64281-2026", "Extern", 16, "Week 16", 26.296], ["80322-2026", "Dordrecht", 8, "Week 8", 35.478], ["80380-2026", "Extern", 21, "Week 21", 35.061], ["908244-2026-2026", "Doetinchem", 12, "Week 12", 19.722], ["908363-2026", "Extern", 24, "Week 24", 24.104], ["908546-2026", "Dordrecht", 19, "Week 19", 28.487], ["908664-2026", "Dordrecht", 25, "Week 25", 41.416], ["908846-2026", "Dordrecht", 25, "Week 25", 20.87], ["908846-Cijfers Q1", "Dordrecht", 17, "Week 17", 20.87], ["908851-2026", "Dordrecht", 8, "Week 8", 23.374], ["908851-TTC Q1", "Dordrecht", 16, "Week 16", 13.357], ["909128-2026", "Dordrecht", 10, "Week 10", 26.077], ["909887-2026-2027", "Dordrecht", 23, "Week 23", 32.87], ["909889-2026", "Doetinchem", 23, "Week 23", 52.174], ["909965-2026", "Dordrecht", 24, "Week 24", 19.283], ["910085-2026", "Dordrecht", 16, "Week 16", 17.53], ["910471-2026", "Doetinchem", 7, "Week 7", 19.722], ["910480-2026", "Extern", 12, "Week 12", 18.783], ["910755-2026", "Dordrecht", 9, "Week 9", 30.678], ["910761-2026", "Extern", 19, "Week 19", 14.024], ["910855-2026", "Doetinchem", 10, "Week 10", 43.826], ["910856-2026", "Doetinchem", 10, "Week 5-10", 28.487], ["911426-2026", "Extern", 15, "Week 15", 3.287], ["911521-2026", "Doetinchem", 23, "Week 23", 0], ["912085-2026", "Doetinchem", 19, "Week 19", 19.722], ["912118-2026", "Doetinchem", 13, "Week 13", 43.826], ["912119-2026", "Doetinchem", 17, "Week 17", 43.826], ["912164-2026", "Doetinchem", 7, "Week 7", 19.722], ["912170-2026-2026", "Doetinchem", 12, "Week 12", 19.722], ["912203-2026", "Doetinchem", 9, "Week 9", 19.722], ["912262-2026", "Doetinchem", 5, "Week 5", 24.981], ["912264-2026", "Doetinchem", 5, "Week 5", 28.268], ["912265-2026", "Doetinchem", 4, "Week 4", 22.351], ["912266-2026", "Doetinchem", 4, "Week 4", 23.009], ["912267-2026", "Doetinchem", 4, "Week 4", 16.216], ["912268-2026", "Doetinchem", 5, "Week 5", 24.104], ["912281-2026", "Doetinchem", 10, "Week 5-10", 20.0], ["912282-2026", "Doetinchem", 10, "Week 5-10", 20.0], ["912283-2026", "Doetinchem", 10, "Week 5-10", 20.0], ["912284-2026", "Doetinchem", 10, "Week 5-10", 20.0], ["912285-2026", "Doetinchem", 10, "Week 5-10", 20.0], ["912303-2026", "Doetinchem", 10, "Week 5-10", 20.0], ["912305-2026", "Doetinchem", 10, "Week 5-10", 20.0], ["912306-2026", "Doetinchem", 10, "Week 5-10", 20.0], ["912307-2026", "Doetinchem", 10, "Week 5-10", 20.0], ["912308-2026", "Doetinchem", 10, "Week 5-10", 20.0], ["912309-2026", "Doetinchem", 10, "Week 5-10", 20.0], ["912314-2026", "Doetinchem", 10, "Week 5-10", 20.0], ["912315-2026", "Doetinchem", 10, "Week 5-10", 20.0], ["912316-2026", "Doetinchem", 10, "Week 5-10", 20.0], ["912321-2026", "Doetinchem", 10, "Week 5-10", 20.0], ["912322-2026", "Doetinchem", 10, "Week 5-10", 20.0], ["912323-2026", "Doetinchem", 10, "Week 5-10", 12.052], ["912328-2026", "Doetinchem", 10, "Week 5-10", 20.0], ["912329-2026", "Doetinchem", 10, "Week 5-10", 20.0], ["912330-2026", "Doetinchem", 10, "Week 5-10", 20.0], ["912380-2026", "Doetinchem", 12, "Week 12", 19.722], ["913210-2026", "Doetinchem", 12, "Week 12", 19.722], ["913264-2026", "Dordrecht", 24, "Week 24", 46.017], ["913265-2026", "Dordrecht", 24, "Week 24", 42.95], ["913406-2026", "Extern", 22, "Week 22", 50.0], ["913669-2026", "Doetinchem", 7, "Week 7", 19.722], ["913749-2026", "Dordrecht", 20, "Week 20", 26.296], ["913759-2026", "Doetinchem", 10, "Week 5-10", 20.0], ["913773-2026", "Doetinchem", 10, "Week 5-10", 20.0], ["913870-2026", "Doetinchem", 5, "Week 5", 9.203], ["913878-2026", "Dordrecht", 4, "Week 4", 51.757], ["914019-2026", "Dordrecht", 13, "Week 13", 28.487], ["914324-2026", "Doetinchem", 10, "Week 5-10", 20.0], ["914351-2026", "Doetinchem", 10, "Week 5-10", 20.0], ["914634-2026", "Doetinchem", 10, "Week 5-10", 20.0], ["914882-2026", "Dordrecht", 26, "Week 26", 10.957], ["914883-2026", "Dordrecht", 17, "Week 17", 17.53], ["914908-2026", "Doetinchem", 26, "Week 26", 19.722], ["914945-2026", "Extern", 3, "Week 3", 24.104], ["915084-2026", "Dordrecht", 8, "Week 8", 17.53], ["915485-2026", "Dordrecht", 4, "Week 4", 19.087], ["915513-2026", "Doetinchem", 10, "Week 5-10", 20.0], ["915720-2026", "Dordrecht", 4, "Week 4", 41.731], ["STextra1-2026", "Doetinchem", 8, "Week 8", 19.722], ["STextra2-2026", "Doetinchem", 20, "Week 20", 19.722], ["STextra5-2026", "Doetinchem", 21, "Week 21", 19.722]];
+  /* afronden op 4 uur: minder dan 1,5 uur boven een viertal naar beneden, anders naar boven */
+  function round4(h) { var base = Math.floor(h / 4) * 4; return base + (h - base >= 1.5 ? 4 : 0); }
+  var PROJ = PROJECTS.map(function (r) {
+    return { code: r[0], tid: TEAMX[r[1]], dlWeek: r[2], dlText: r[3], raw: r[4],
+      o: { tid: TEAMX[r[1]], dl: r[2], dlText: r[3], raw: r[4], start: '' }, start: '',
+      hours: 0, status: '', person: '', first: 0, last: 0, overH: 0, buffer: false, locked: false, place: null, pool: false, isNew: false };
+  });
+  /* een nieuw project dat in de kaartenbak begint */
+  function newProj(code, tid, dlw, raw) {
+    return { code: code, tid: tid, dlWeek: dlw, dlText: 'Week ' + dlw, raw: raw, o: { tid: tid, dl: dlw, dlText: 'Week ' + dlw, raw: raw, start: '' }, start: '',
+      hours: 0, status: '', person: '', first: 0, last: 0, overH: 0, buffer: false, locked: false, place: null, pool: true, isNew: true };
+  }
+  function projOf(code) { return PROJ.filter(function (x) { return x.code === code; })[0]; }
+  function isEdited(x) { return x.tid !== x.o.tid || x.dlWeek !== x.o.dl || x.raw !== x.o.raw || x.start !== x.o.start; }
+  /* vaste startdatum (jjjj-mm-dd) naar week en dagdeel; een weekenddag schuift naar maandag */
+  function dateToStart(str) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(str || ''); if (!m) return null;
+    var diff = Math.round((Date.UTC(+m[1], +m[2] - 1, +m[3]) - Date.UTC(2027, 0, 4)) / 86400000);
+    if (diff < 0) return null;
+    var w = Math.floor(diff / 7) + 1, d = diff % 7;
+    if (d > 4) { w++; d = 0; }
+    return w <= WEEKS ? { w: w, s: d * 2 } : null;
+  }
+  function startText(x) { var t = dateToStart(x.start); return t ? 'week ' + t.w + ', ' + DAYS[t.s >> 1] + ' ' + dl(t.w, t.s >> 1) : ''; }
+
+  /* de eerste n vrije dagdelen, teruggerekend vanaf het einde van week dl */
+  function backSlots(p, dlw, n) {
+    var out = [];
+    for (var w = Math.min(dlw, WEEKS); w >= 1 && out.length < n; w--)
+      for (var s = 9; s >= 0 && out.length < n; s--)
+        if (slotCap(p, w, s) > 0 && p.slots[w][s].items.length === 0) out.push([w, s]);
+    return out;
+  }
+  function loadOf(p) { var a = 0; for (var w = 1; w <= WEEKS; w++) a += weekPlan(p, w); return a; }
+
+  function validLock(x) {
+    if (!x.locked || !x.place || !x.place.length || x.hours === 0) return false;
+    /* een vastgezet project mag over meer medewerkers van hetzelfde team verdeeld zijn */
+    return x.place.every(function (pl) { var p = byId(pl[0]); return p && p.team === x.tid && !p.excl && pl[1] >= 1 && pl[1] <= WEEKS && pl[2] >= 0 && pl[2] < 10; });
+  }
+
+  /* de dagen van een week waarop externe inzet valt: gekozen dagen, een feestdag schuift naar de eerstvolgende werkdag */
+  function inzetDays(e, w) {
+    var out = (e.days || []).filter(function (d) { return !hol(w, d); }), n = (e.days || []).length;
+    for (var d = 0; d < 5 && out.length < n; d++) if (!hol(w, d) && out.indexOf(d) < 0) out.push(d);
+    return out.sort();
+  }
+  function rebuild() {
+    PEOPLE.forEach(function (p) { ensureSlots(p); applyFlags(p); });
+    PROJ.forEach(function (x) {
+      x.hours = round4(x.raw); x.fixed = false; x.fixedFail = false; x.status = ''; x.person = ''; x.first = 0; x.last = 0; x.overH = 0; x.buffer = false;
+      if (x.locked && !validLock(x)) { x.locked = false; x.place = null; }
+    });
+    /* handmatig vastgezette projecten staan eerst */
+    PROJ.forEach(function (x) {
+      if (!x.locked) return;
+      x.place.forEach(function (pl) { byId(pl[0]).slots[pl[1]][pl[2]].items.push({ c: x.code, h: 4 }); });
+      x.person = x.place[0][0];
+    });
+    /* projecten met een vaste startdatum worden vooruit ingepland vanaf die dag */
+    PROJ.filter(function (x) { return !x.locked && !x.pool && x.start && x.hours > 0 && dateToStart(x.start); }).sort(function (a, b) { return a.start < b.start ? -1 : a.start > b.start ? 1 : b.hours - a.hours; }).forEach(function (pr) {
+      var st = dateToStart(pr.start), n = pr.hours / 4, best = null;
+      PEOPLE.filter(function (p) { return p.team === pr.tid && !p.excl; }).forEach(function (p) {
+        var sl = [];
+        for (var w = st.w; w <= WEEKS && sl.length < n; w++)
+          for (var s = (w === st.w ? st.s : 0); s < 10 && sl.length < n; s++)
+            if (slotCap(p, w, s) > 0 && !p.slots[w][s].items.length) sl.push([w, s]);
+        if (sl.length < n) return;
+        var end = sl[n - 1][0] * 10 + sl[n - 1][1], ld = loadOf(p) / baseCap(p);
+        if (!best || end < best.end || (end === best.end && ld < best.ld)) best = { p: p, sl: sl, end: end, ld: ld };
+      });
+      if (!best) { pr.status = 'nofit'; pr.fixedFail = true; return; }
+      best.sl.forEach(function (x) { best.p.slots[x[0]][x[1]].items.push({ c: pr.code, h: 4 }); });
+      pr.person = best.p.id; pr.fixed = true;
+    });
+    /* de rest wordt teruggerekend vanaf de deadline */
+    PROJ.filter(function (x) { return !x.locked && !x.fixed && !x.fixedFail; }).sort(function (a, b) { return a.dlWeek - b.dlWeek || b.hours - a.hours; }).forEach(function (pr) {
+      if (pr.pool) { pr.status = 'pool'; return; }
+      if (pr.hours === 0) { pr.status = 'nohours'; return; }
+      if (pr.dlWeek > WEEKS) { pr.status = 'outside'; return; }
+      var n = pr.hours / 4, best = null;
+      var cands = PEOPLE.filter(function (p) { return p.team === pr.tid && !p.excl; });
+      /* eerst met 1 week uitloop (klaar in de week vóór de deadlineweek), anders tot en met de deadlineweek */
+      [pr.dlWeek - 1, pr.dlWeek].forEach(function (dlw) {
+        if (best || dlw < 1) return;
+        cands.forEach(function (p) {
+          var sl = backSlots(p, dlw, n);
+          if (sl.length < n) return;
+          var start = sl[n - 1][0], ld = loadOf(p) / baseCap(p);
+          if (!best || start > best.start || (start === best.start && ld < best.ld)) best = { p: p, sl: sl, start: start, ld: ld };
+        });
+      });
+      var over = 0;
+      if (!best) {
+        /* past niet vóór de deadline: eerst de vrije dagdelen, de rest bovenop bestaande planning (overplanning) */
+        cands.forEach(function (p) {
+          var free = backSlots(p, pr.dlWeek, n), r = n - free.length, extra = [], used = {}, lim;
+          free.forEach(function (x) { used[x[0] * 10 + x[1]] = 1; });
+          for (lim = 8; extra.length < r && lim <= 80; lim += 4)
+            for (var w = Math.min(pr.dlWeek, WEEKS); w >= 1 && extra.length < r; w--)
+              for (var s = 9; s >= 0 && extra.length < r; s--)
+                if (slotCap(p, w, s) > 0 && slotPlan(p, w, s) < lim && !used[w * 10 + s]) { extra.push([w, s]); used[w * 10 + s] = 1; }
+          if (extra.length < r) return;
+          var ld = loadOf(p) / baseCap(p);
+          if (!best || r < over || (r === over && ld < best.ld)) { best = { p: p, sl: free.concat(extra), ld: ld }; over = r; }
+        });
+        if (!best) { pr.status = 'nofit'; return; }
+      }
+      best.sl.forEach(function (x) { best.p.slots[x[0]][x[1]].items.push({ c: pr.code, h: 4 }); });
+      pr.person = best.p.id;
+    });
+    /* externe inzet komt bovenop de projectplanning en verschuift niets: wat boven de beschikbaarheid uitkomt, is overplanning */
+    PEOPLE.forEach(function (p) {
+      p.inzet.forEach(function (e) {
+        for (var w = e.from; w <= Math.min(e.to, WEEKS); w++) {
+          if (periodAbs(p, w)) continue;
+          inzetDays(e, w).forEach(function (d) { p.slots[w][d * 2].items.push({ c: e.label, h: 4, x: 1 }); p.slots[w][d * 2 + 1].items.push({ c: e.label, h: 4, x: 1 }); });
+        }
+      });
+    });
+    /* status, uitloop en overplanning per project, uit de dagdelen zelf */
+    var firstW = {}, lastW = {}, ov = {};
+    PEOPLE.forEach(function (p) {
+      for (var w = 1; w <= WEEKS; w++) for (var s = 0; s < 10; s++) {
+        var k = slotCap(p, w, s) / 4;
+        p.slots[w][s].items.forEach(function (it, i) {
+          var c = it.c;
+          if (!firstW[c] || w < firstW[c]) firstW[c] = w;
+          if (!lastW[c] || w > lastW[c]) lastW[c] = w;
+          if (i >= k) ov[c] = (ov[c] || 0) + 4;
+        });
+      }
+    });
+    PROJ.forEach(function (x) {
+      if (!x.person) return;
+      x.first = firstW[x.code]; x.last = lastW[x.code]; x.overH = ov[x.code] || 0;
+      x.status = x.overH ? 'over' : (x.last > x.dlWeek ? 'late' : 'planned');
+      x.buffer = !x.overH && x.last < x.dlWeek;
+    });
+  }
+
+  /* ---------- Opslaan: planning.json op de server, eigen wijzigingen in deze browser ---------- */
+  var LKEY = 'planbord-h1-2027-lokaal', serverStamp = '', serverData = null, localDirty = false;
+  function setStat(t) { document.getElementById('saveStat').textContent = t; }
+  function snapPeople() {
+    return { v: 1, seq: seq, list: PEOPLE.map(function (p) { return { id: p.id, name: p.name, team: p.team, st: p.st, offLabel: p.offLabel, excl: p.excl, btw: p.btw, abs: p.abs, man: p.man, inzet: p.inzet }; }) };
+  }
+  function snapProjects() {
+    var over = {}, locks = {};
+    PROJ.forEach(function (x) {
+      if (isEdited(x)) over[x.code] = { t: x.tid, d: x.dlWeek, r: x.raw, s: x.start || '' };
+      if (x.locked) locks[x.code] = x.place;
+    });
+    var pool = PROJ.filter(function (x) { return x.pool; }).map(function (x) { return x.code; });
+    var added = PROJ.filter(function (x) { return x.isNew; }).map(function (x) { return { c: x.code, t: x.o.tid, d: x.o.dl, r: x.o.raw }; });
+    return { v: 1, over: over, locks: locks, pool: pool, added: added };
+  }
+  function applyPeople(d) {
+    if (!d || !Array.isArray(d.list) || !d.list.length) return;
+    PEOPLE = d.list.map(function (x) {
+      var st = Array.isArray(x.st) && x.st.length === 10 ? x.st.map(function (v) { return v === 1 || v === 2 ? v : 0; }) : pat();
+      return { id: String(x.id), name: String(x.name || ''), team: TEAMX[TEAMN[x.team]] ? x.team : 'a', st: st, offLabel: String(x.offLabel || ''), excl: !!x.excl, btw: !!x.btw,
+        abs: Array.isArray(x.abs) ? x.abs.filter(function (a) { return a && a.from >= 1 && a.to >= a.from; }) : [], man: x.man && typeof x.man === 'object' ? x.man : {},
+        inzet: Array.isArray(x.inzet) ? x.inzet.filter(function (e) { return e && e.from >= 1 && e.to >= e.from && Array.isArray(e.days) && e.days.length; }).map(function (e) { return { label: String(e.label || 'Externe inzet'), from: e.from, to: Math.min(e.to, WEEKS), days: e.days.filter(function (d) { return d >= 0 && d <= 4; }) }; }) : [] };
+    });
+    if (d.seq > seq) seq = d.seq;
+  }
+  function applyProjects(d) {
+    PROJ = PROJ.filter(function (x) { return !x.isNew; });
+    PROJ.forEach(function (x) { x.tid = x.o.tid; x.dlWeek = x.o.dl; x.dlText = x.o.dlText; x.raw = x.o.raw; x.start = ''; x.locked = false; x.place = null; x.pool = false; });
+    if (!d) return;
+    (Array.isArray(d.added) ? d.added : []).forEach(function (a) {
+      if (!a || typeof a.c !== 'string' || !a.c.trim() || projOf(a.c) || !TEAMN[a.t] || !(a.d >= 1 && a.d <= 52) || !(a.r >= 0)) return;
+      PROJ.push(newProj(a.c, a.t, a.d, a.r));
+    });
+    Object.keys(d.over || {}).forEach(function (c) {
+      var x = projOf(c), v = d.over[c]; if (!x || !v) return;
+      if (TEAMN[v.t]) x.tid = v.t;
+      if (v.d >= 1) { x.dlWeek = v.d; x.dlText = v.d === x.o.dl ? x.o.dlText : 'Week ' + v.d; }
+      if (v.r >= 0) x.raw = v.r;
+      if (typeof v.s === 'string' && (v.s === '' || dateToStart(v.s))) x.start = v.s;
+    });
+    Object.keys(d.locks || {}).forEach(function (c) {
+      var x = projOf(c); if (!x || !Array.isArray(d.locks[c])) return;
+      x.locked = true; x.place = d.locks[c];
+    });
+    (Array.isArray(d.pool) ? d.pool : []).forEach(function (c) { var x = projOf(c); if (x && !x.locked) x.pool = true; });
+  }
+  function currentData() { var n = new Date(), z = function (v) { return (v < 10 ? '0' : '') + v; }; return { bijgewerkt: n.getFullYear() + '-' + z(n.getMonth() + 1) + '-' + z(n.getDate()) + 'T' + z(n.getHours()) + ':' + z(n.getMinutes()) + ':' + z(n.getSeconds()), people: snapPeople(), projects: snapProjects() }; }
+  function showPublish(on) {
+    localDirty = on;
+    document.getElementById('pubBar').hidden = !on;
+  }
+  var saveTimer = null;
+  function scheduleSave() {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(function () {
+      try { localStorage.setItem(LKEY, JSON.stringify({ base: serverStamp, data: { people: snapPeople(), projects: snapProjects() } })); setStat('Bewaard in deze browser, nog niet gepubliceerd'); }
+      catch (e) { setStat('Bewaren in deze browser lukt niet'); }
+      showPublish(true);
+    }, 400);
+  }
+  function loadData(d) { applyPeople(d.people); applyProjects(d.projects); fixSelection(); rebuild(); renderAll(); }
+  function readLocal() { try { return JSON.parse(localStorage.getItem(LKEY) || 'null'); } catch (e) { return null; } }
+  function dropLocal() { try { localStorage.removeItem(LKEY); } catch (e) { /* geen probleem */ } }
+  function downloadBlob(blob, name) {
+    var url = URL.createObjectURL(blob), a = document.createElement('a');
+    a.href = url; a.download = name; document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 1000);
+  }
+  function startStorage() {
+    fetch('planning.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) {
+      if (!r.ok) throw new Error('niet gevonden'); return r.json();
+    }).then(function (d) {
+      serverData = d; serverStamp = String(d.bijgewerkt || '');
+      var loc = readLocal();
+      if (loc && loc.data && loc.base === serverStamp) {
+        loadData(loc.data); showPublish(true);
+        setStat('Planning van ' + serverStamp.replace('T', ' ').slice(0, 16) + ', met jouw wijzigingen die nog niet gepubliceerd zijn');
+      } else {
+        if (loc && loc.data) { try { localStorage.setItem(LKEY + '-oud', JSON.stringify(loc)); } catch (e) { /* geen probleem */ } document.getElementById('oldBar').hidden = false; dropLocal(); }
+        loadData(d); showPublish(false);
+        setStat('Gepubliceerde planning van ' + serverStamp.replace('T', ' ').slice(0, 16));
+      }
+    }).catch(function () {
+      var loc = readLocal();
+      if (loc && loc.data) { loadData(loc.data); showPublish(true); }
+      setStat('planning.json niet gevonden: je ziet de planning uit de Excel-import' + (loc ? ' met je eigen wijzigingen' : ''));
+    });
+  }
+  document.getElementById('pubDownload').addEventListener('click', function () {
+    downloadBlob(new Blob([JSON.stringify(currentData(), null, 1)], { type: 'application/json' }), 'planning.json');
+    document.getElementById('pubMsg').textContent = 'Upload planning.json naar GitHub (Add file, Upload files) om je wijzigingen voor iedereen te publiceren.';
+  });
+  document.getElementById('pubUndo').addEventListener('click', function () {
+    var b = document.getElementById('pubUndo');
+    if (b.getAttribute('data-arm') !== '1') { b.setAttribute('data-arm', '1'); b.textContent = 'Echt weggooien'; return; }
+    b.removeAttribute('data-arm'); b.textContent = 'Mijn wijzigingen weggooien';
+    dropLocal(); if (serverData) loadData(serverData); showPublish(false);
+    setStat('Gepubliceerde planning van ' + serverStamp.replace('T', ' ').slice(0, 16));
+  });
+  document.getElementById('oldUse').addEventListener('click', function () {
+    var o = null; try { o = JSON.parse(localStorage.getItem(LKEY + '-oud') || 'null'); } catch (e) { o = null; }
+    if (o && o.data) { loadData(o.data); scheduleSave(); }
+    document.getElementById('oldBar').hidden = true;
+  });
+  document.getElementById('oldHide').addEventListener('click', function () { document.getElementById('oldBar').hidden = true; });
+  document.getElementById('pubImport').addEventListener('change', function (e) {
+    var f = e.target.files && e.target.files[0]; if (!f) return;
+    f.text().then(function (t) { var d = JSON.parse(t); if (!d.people || !d.projects) throw new Error(); loadData(d); scheduleSave(); document.getElementById('pubMsg').textContent = 'Planning ingelezen uit ' + f.name + '.'; },
+      function () {}).catch(function () { document.getElementById('pubMsg').textContent = 'Dit bestand is geen planning van het planbord.'; });
+    e.target.value = '';
+  });
+
+  /* ---------- Staat ---------- */
+  var state = { team: 'all', month: 'all', over: false, selP: '', selW: 1, selS: null };
+  var pState = { f: 'all', q: '' }, pList = [], dlCap = null;
+  var delArm = '';
+  function fixSelection() { if (!byId(state.selP)) state.selP = PEOPLE.length ? PEOPLE[0].id : ''; }
+  function autoSelect() {
+    var best = -1;
+    PEOPLE.forEach(function (p) {
+      for (var w = 1; w <= WEEKS; w++) {
+        var a = Math.max(0, weekPlan(p, w) - weekCap(p, w)) * 1000 + weekPlan(p, w);
+        if (a > best) { best = a; state.selP = p.id; state.selW = w; }
+      }
+    });
+  }
+  function commit() { rebuild(); fixSelection(); renderAll(); scheduleSave(); }
+
+  function cls(pl, c) {
+    if (c === 0 && pl === 0) return 'off';
+    if (pl > c) return 'bad';
+    if (pl >= c * 0.9) return 'warn';
+    return 'ok';
+  }
+  function visibleWeeks() {
+    var out = [];
+    for (var w = 1; w <= WEEKS; w++) if (state.month === 'all' || weekMonth[w] === +state.month) out.push(w);
+    return out;
+  }
+  function hasOver(p, weeks) { return weeks.some(function (w) { return weekPlan(p, w) > weekCap(p, w); }); }
+  function saldoPill(pl, c) {
+    var s = c - pl;
+    if (c === 0 && pl === 0) return '<span class="pill off">niet beschikbaar</span>';
+    if (s < 0) return '<span class="pill bad">' + Math.abs(s) + ' u over</span>';
+    if (s === 0) return '<span class="pill warn">vol</span>';
+    return '<span class="pill ' + (pl >= c * 0.9 ? 'warn' : 'ok') + '">' + s + ' u ruimte</span>';
+  }
+
+  var boardEl = document.getElementById('board');
+  var weekEl = document.getElementById('weekboard');
+  var editorEl = document.getElementById('editor');
+  var statsEl = document.getElementById('stats');
+  var medEl = document.getElementById('medlist');
+
+  /* ---------- Render: filters ---------- */
+  function renderChips() {
+    var items = [['all', 'Alle teams']].concat(TEAMS.map(function (t) { return [t.id, t.name]; }));
+    document.getElementById('teamChips').innerHTML = items.map(function (it) {
+      return '<button type="button" class="chip" data-team="' + it[0] + '" aria-pressed="' + (state.team === it[0]) + '">' + it[1] + '</button>';
+    }).join('');
+  }
+
+  /* ---------- Render: overzicht per week ---------- */
+  function renderBoard() {
+    var weeks = visibleWeeks();
+    var prevL = boardEl.scrollLeft, prevT = boardEl.scrollTop;
+    var h = '<table class="b"><thead><tr><th class="who" rowspan="2" scope="col">Medewerker</th>';
+    var i = 0;
+    while (i < weeks.length) {
+      var m = weekMonth[weeks[i]], n = 0;
+      while (i + n < weeks.length && weekMonth[weeks[i + n]] === m) n++;
+      h += '<th colspan="' + n + '" scope="colgroup">' + MON[m] + '</th>';
+      i += n;
+    }
+    h += '</tr><tr>';
+    weeks.forEach(function (w) {
+      var hn = []; for (var d = 0; d < 5; d++) if (hol(w, d)) hn.push(hol(w, d));
+      h += '<th class="wk' + (hn.length ? ' hol' : '') + (state.selW === w ? ' sel' : '') + '" data-w="' + w + '" scope="col" title="' + (hn.length ? esc(hn.join(', ')) : 'Week ' + w) + '"><span>wk ' + w + '</span><small>' + dl(w, 0) + '</small></th>';
+    });
+    h += '</tr></thead><tbody>';
+
+    var shown = 0;
+    var tot = weeks.map(function () { return [0, 0]; });
+    TEAMS.forEach(function (t) {
+      if (state.team !== 'all' && state.team !== t.id) return;
+      var members = membersOf(t.id).filter(function (p) { return !state.over || hasOver(p, weeks); });
+      if (!members.length) return;
+      h += '<tr class="team"><th class="who" scope="row">' + t.name + '</th>';
+      weeks.forEach(function (w, wi2) {
+        var pl = 0, ca = 0;
+        members.forEach(function (p) { pl += weekPlan(p, w); ca += weekCap(p, w); });
+        tot[wi2][0] += pl; tot[wi2][1] += ca;
+        h += '<td class="agg ' + cls(pl, ca) + '">' + pl + '/' + ca + 'u<small>' + sgn(ca - pl) + '</small></td>';
+      });
+      h += '</tr>';
+      members.forEach(function (p) {
+        shown++;
+        h += '<tr class="' + (state.selP === p.id ? 'sel' : '') + '"><th class="who" scope="row">' + esc(p.name) + '<small>' + planLabel(p) + '</small></th>';
+        weeks.forEach(function (w) {
+          var c = weekCap(p, w), pl = weekPlan(p, w), k = cls(pl, c);
+          var sel = (state.selP === p.id && state.selW === w) ? ' sel' : '';
+          var lbl = esc(p.name) + ', week ' + w + ', ' + pl + ' uur gepland van ' + c + ' beschikbaar, ' + (c - pl < 0 ? Math.abs(c - pl) + ' uur overplanning' : (c - pl) + ' uur ruimte');
+          h += '<td><button type="button" class="cell ' + k + sel + '" data-p="' + p.id + '" data-w="' + w + '" aria-label="' + lbl + '">' +
+            (k === 'off' ? '&ndash;' : pl + '/' + c + 'u<small>' + sgn(c - pl) + '</small>') + '</button></td>';
+        });
+        h += '</tr>';
+      });
+    });
+    if (!shown) {
+      h += '<tr><td class="who" colspan="' + (weeks.length + 1) + '" style="padding:16px;text-align:left">' + (state.over ? 'Geen overplanning in deze selectie.' : 'Geen medewerkers in deze selectie.') + '</td></tr>';
+    } else {
+      h += '<tr class="total"><th class="who" scope="row">Totaal</th>';
+      tot.forEach(function (t) { h += '<td class="agg ' + cls(t[0], t[1]) + '">' + t[0] + '/' + t[1] + 'u<small>' + sgn(t[1] - t[0]) + '</small></td>'; });
+      h += '</tr>';
+    }
+    h += '</tbody></table>';
+    hideTip();
+    boardEl.innerHTML = h;
+    boardEl.scrollLeft = prevL; boardEl.scrollTop = prevT;
+
+    var pl2 = 0, ca2 = 0, over = 0, overH = 0;
+    PEOPLE.forEach(function (p) {
+      if (state.team !== 'all' && state.team !== p.team) return;
+      if (state.over && !hasOver(p, weeks)) return;
+      weeks.forEach(function (w) {
+        var a = weekPlan(p, w), b = weekCap(p, w);
+        pl2 += a; ca2 += b;
+        if (a > b) { over++; overH += a - b; }
+      });
+    });
+    statsEl.innerHTML =
+      '<div class="stat"><b>' + ca2 + ' u</b><span>Beschikbaar</span></div>' +
+      '<div class="stat"><b>' + pl2 + ' u</b><span>Gepland</span></div>' +
+      '<div class="stat"><b>' + (ca2 ? Math.round(100 * pl2 / ca2) : 0) + '%</b><span>Bezettingsgraad</span></div>' +
+      '<div class="stat' + (over ? ' bad' : '') + '"><b>' + over + '</b><span>Overplande weken per medewerker (' + overH + ' u over)</span></div>';
+  }
+
+  /* ---------- Render: weekbord per dagdeel ---------- */
+  function slotCell(p, w, s) {
+    var sl = p.slots[w][s], c = slotCap(p, w, s), pl = slotPlan(p, w, s);
+    var reason = reasonOf(p, w, s);
+    var k = pl > c ? 'bad' : (c === 0 && pl === 0) ? 'off' : '';
+    var inner = '';
+    sl.items.forEach(function (it) {
+      if (it.x) { inner += '<span class="cl ext" style="--h:' + hueOf(it.c) + '" title="' + esc(it.c) + ', ' + it.h + ' uur (beheer via Medewerkers)"><span class="cn">' + esc(it.c) + '</span><b>' + it.h + 'u</b></span>'; return; }
+      inner += '<span class="cl" draggable="true" data-code="' + esc(it.c) + '" data-p="' + p.id + '" data-w="' + w + '" data-s="' + s + '" style="--h:' + hueOf(it.c) + '" title="' + esc(it.c) + ', ' + it.h + ' uur. Sleep om te verplaatsen."><span class="cn">' + esc(it.c) + '</span><b>' + it.h + 'u</b></span>';
+    });
+    if (!sl.items.length) inner = c > 0 ? '<span class="free">' + c + ' u vrij</span>' : '<span class="offl">' + esc(reason) + '</span>';
+    else if (c === 0) inner += '<span class="offl">' + esc(reason) + '</span>';
+    if (pl > c) inner += '<span class="flag">' + (pl - c) + ' u over</span>';
+    var sel = (state.selP === p.id && state.selW === w && state.selS === s) ? ' sel' : '';
+    var lbl = esc(p.name) + ', ' + DAYFULL[s >> 1] + ' ' + PART[s & 1] + ': ' +
+      (sl.items.length ? sl.items.map(function (it) { return esc(it.c) + ' ' + it.h + ' uur'; }).join(', ') : (c > 0 ? 'vrij' : esc(reason)));
+    return '<td class="slot" data-p="' + p.id + '" data-s="' + s + '"><div class="sl ' + k + sel + '" role="button" tabindex="0" data-p="' + p.id + '" data-s="' + s + '" aria-label="' + lbl + '">' + inner + '</div></td>';
+  }
+
+  function renderWeek() {
+    var w = state.selW;
+    document.getElementById('weekTitle').textContent = 'Week ' + w + ' · ' + dl(w, 0) + ' t/m ' + dl(w, 4);
+    document.getElementById('prevWeek').disabled = w <= 1;
+    document.getElementById('nextWeek').disabled = w >= WEEKS;
+    var prevL = weekEl.scrollLeft, prevT = weekEl.scrollTop;
+
+    var h = '<table class="b"><thead><tr><th class="who" rowspan="2" scope="col">Medewerker</th>';
+    for (var d = 0; d < 5; d++) {
+      h += '<th colspan="2" scope="colgroup">' + DAYS[d] + ' ' + dl(w, d) + (hol(w, d) ? '<small>' + esc(hol(w, d)) + '</small>' : '') + '</th>';
+    }
+    h += '<th class="wkcol" rowspan="2" scope="col">Week</th></tr><tr>';
+    for (var s0 = 0; s0 < 10; s0++) h += '<th scope="col">' + (s0 & 1 ? 'middag' : 'ochtend') + '</th>';
+    h += '</tr></thead><tbody>';
+
+    var gP = 0, gC = 0, shown = 0;
+    TEAMS.forEach(function (t) {
+      if (state.team !== 'all' && state.team !== t.id) return;
+      var members = membersOf(t.id).filter(function (p) { return !state.over || weekPlan(p, w) > weekCap(p, w); });
+      if (!members.length) return;
+      var tp = 0, tc = 0, cells = '';
+      for (var s = 0; s < 10; s++) {
+        var a = 0, b = 0;
+        members.forEach(function (p) { a += slotPlan(p, w, s); b += slotCap(p, w, s); });
+        tp += a; tc += b;
+        cells += '<td class="agg ' + cls(a, b) + '">' + a + '/' + b + 'u</td>';
+      }
+      gP += tp; gC += tc;
+      h += '<tr class="team"><th class="who" scope="row">' + t.name + '</th>' + cells +
+        '<td class="wkcol"><span class="num">' + tp + '/' + tc + 'u</span>' + saldoPill(tp, tc) + '</td></tr>';
+      members.forEach(function (p) {
+        shown++;
+        var wp = weekPlan(p, w), wc = weekCap(p, w);
+        h += '<tr class="' + (state.selP === p.id ? 'sel' : '') + '"><th class="who" scope="row" data-p="' + p.id + '" style="cursor:pointer">' + esc(p.name) + '<small>' + planLabel(p) + '</small></th>';
+        for (var s2 = 0; s2 < 10; s2++) h += slotCell(p, w, s2);
+        h += '<td class="wkcol"><span class="num">' + wp + '/' + wc + 'u</span>' + saldoPill(wp, wc) + '</td></tr>';
+      });
+    });
+    if (!shown) h += '<tr><td class="who" colspan="12" style="padding:16px;text-align:left">Geen medewerkers in deze selectie.</td></tr>';
+    h += '</tbody></table>';
+    weekEl.innerHTML = h;
+    weekEl.scrollLeft = prevL; weekEl.scrollTop = prevT;
+
+    var sd = gC - gP;
+    document.getElementById('weekPills').innerHTML =
+      '<span class="pill off">Beschikbaar ' + gC + ' u</span><span class="pill off">Gepland ' + gP + ' u</span>' +
+      '<span class="pill ' + (sd < 0 ? 'bad' : 'ok') + '">' + (sd < 0 ? 'Overplanning ' + Math.abs(sd) + ' u' : 'Planningsruimte ' + sd + ' u') + '</span>';
+  }
+
+  /* ---------- Render: bewerken van een dagdeel ---------- */
+  function renderEditor() {
+    var p = byId(state.selP), w = state.selW, s = state.selS;
+    if (!p) { editorEl.innerHTML = '<p class="hint">Klik op een medewerker of dagdeel.</p>'; return; }
+    var c = weekCap(p, w), pl = weekPlan(p, w), b = breakdown(p, w);
+    var h = '<div><h3>' + esc(p.name) + ' · week ' + w + '</h3>' +
+      '<div class="eyebrow">' + dl(w, 0) + ' t/m ' + dl(w, 4) + '</div>' +
+      '<dl class="kv">' +
+      '<dt>Contract</dt><dd>' + b.contract + ' u</dd>' +
+      (p.excl ? '<dt>Buiten planning</dt><dd>' + b.ex + ' u</dd>' : '') +
+      '<dt>Overige werkzaamheden</dt><dd>' + b.np + ' u</dd>' +
+      '<dt>Feestdag</dt><dd>' + b.hol + ' u</dd>' +
+      '<dt>Geblokkeerd</dt><dd>' + b.blk + ' u</dd>' +
+      '<dt>Afwezig</dt><dd>' + b.abs + ' u</dd>' +
+      '<dt>Beschikbaar</dt><dd>' + c + ' u</dd>' +
+      '<dt>Gepland</dt><dd>' + pl + ' u</dd>' +
+      '<dt>' + (c - pl < 0 ? 'Overplanning' : 'Planningsruimte') + '</dt><dd>' + Math.abs(c - pl) + ' u</dd>' +
+      '</dl>' + saldoPill(pl, c) + '</div>';
+
+    if (s == null) {
+      h += '<div><h3>Dagdeel kiezen</h3><p class="hint">Klik in het weekbord op een dagdeel om een project te plannen, te wissen of een blokkade of afwezigheid in te vullen. Je kunt een projectblok ook slepen.</p></div>';
+    } else {
+      var d = s >> 1, sl = p.slots[w][s], sc = slotCap(p, w, s), sp = slotPlan(p, w, s);
+      var canAbs = !p.excl && p.st[s] === 0 && !hol(w, d);
+      var man = p.man[w + '-' + s] || {};
+      h += '<div><h3>' + DAYFULL[d].charAt(0).toUpperCase() + DAYFULL[d].slice(1) + ' ' + dl(w, d) + ', ' + PART[s & 1] + '</h3>';
+      h += '<div>' + (sp > sc ? '<span class="pill bad">' + (sp - sc) + ' u over</span>' : sc > sp ? '<span class="pill ok">' + (sc - sp) + ' u vrij</span>' : sc === 0 ? '<span class="pill off">niet beschikbaar</span>' : '<span class="pill warn">vol</span>') + '</div>';
+      if (p.excl) h += '<p class="hint">Buiten de planning, omdat nog niet zeker is of ze komt.</p>';
+      else if (p.st[s] === 2) h += '<p class="hint">' + esc(p.offLabel ? p.offLabel.charAt(0).toUpperCase() + p.offLabel.slice(1) : 'Vrij') + '. Planning hier telt als overplanning.</p>';
+      else if (p.st[s] === 1) h += '<p class="hint">Overige werkzaamheden (bijvoorbeeld intern werk). Planning hier telt als overplanning.</p>';
+      else if (hol(w, d)) h += '<p class="hint">' + esc(hol(w, d)) + '. Planning hier telt als overplanning.</p>';
+      sl.items.forEach(function (it, i) {
+        var pr = projOf(it.c);
+        if (it.x) { h += '<div class="itemrow"><span class="cl ext" style="--h:' + hueOf(it.c) + '"><span class="cn">' + esc(it.c) + '</span><b>' + it.h + 'u</b></span><span class="status">beheer via Medewerkers</span></div>'; return; }
+        h += '<div class="itemrow"><span class="cl" style="--h:' + hueOf(it.c) + '"><span class="cn">' + esc(it.c) + '</span><b>' + it.h + 'u</b></span>' +
+          '<span class="itemctl">' + (pr && pr.locked ? '<span class="pill off" title="Handmatig vastgezet">handmatig</span>' : '') +
+          '<button type="button" class="btn" data-act="rm" data-i="' + i + '" aria-label="Wis ' + esc(it.c) + ' uit dit dagdeel">Wis</button></span></div>';
+      });
+      if (!sl.items.length) h += '<p class="hint">Nog niets gepland op dit dagdeel.</p>';
+      var opts = PROJ.filter(function (x) { return x.tid === p.team && x.hours > 0; });
+      h += '<div class="addrow"><div class="line"><select id="addClient" aria-label="Project">' +
+        opts.map(function (x) { return '<option value="' + esc(x.code) + '">' + esc(x.code) + '</option>'; }).join('') +
+        '</select><select id="addHours" aria-label="Uren"><option value="4">4 uur</option><option value="8">8 uur</option></select></div>' +
+        '<div class="line"><button type="button" class="btn primary" data-act="add"' + (opts.length ? '' : ' disabled') + '>Plan project</button><span class="status" id="addMsg" role="status"></span></div></div>';
+      h += '<div class="addrow"><label for="blkTxt" class="status">Blokkade met omschrijving</label><div class="line">' +
+        '<input type="text" id="blkTxt" value="' + esc(man.blk || '') + '" placeholder="Bijvoorbeeld btw"' + (canAbs ? '' : ' disabled') + '>' +
+        '<button type="button" class="btn" data-act="blk-set"' + (canAbs ? '' : ' disabled') + '>' + (man.blk ? 'Wijzig' : 'Blokkeer') + '</button>' +
+        (man.blk ? '<button type="button" class="btn" data-act="blk-clear">Wis blokkade</button>' : '') +
+        '<span class="status" id="blkMsg" role="status"></span></div></div>';
+      h += '<label class="inline" for="absChk"><input type="checkbox" id="absChk"' + (man.abs ? ' checked' : '') + (canAbs ? '' : ' disabled') + '> Afwezig (verlof, ziekte, opleiding)</label></div>';
+    }
+
+    var rows = TEAMS.map(function (t) {
+      var a = 0, bb = 0;
+      membersOf(t.id).forEach(function (m) { a += weekPlan(m, w); bb += weekCap(m, w); });
+      return '<div><span>' + t.name + ' <span class="num">' + a + '/' + bb + 'u</span></span>' + saldoPill(a, bb) + '</div>';
+    }).join('');
+    h += '<div><h3>Week ' + w + ' per team</h3><div class="weekteams">' + rows + '</div></div>';
+    editorEl.innerHTML = h;
+  }
+
+  /* ---------- Render: medewerkers ---------- */
+  function empCard(p) {
+    var st = p.st, h = '<div class="emp" data-p="' + p.id + '">';
+    h += '<div class="emphead"><input type="text" class="tin wide" data-f="name" id="n-' + p.id + '" value="' + esc(p.name) + '" aria-label="Naam van de medewerker">' +
+      '<select class="tin" data-f="team" id="t-' + p.id + '" aria-label="Team van ' + esc(p.name) + '">' +
+      TEAMS.map(function (t) { return '<option value="' + t.id + '"' + (t.id === p.team ? ' selected' : '') + '>' + t.name + '</option>'; }).join('') + '</select>' +
+      '<button type="button" class="btn" data-act="del">' + (delArm === p.id ? 'Zeker weten? Verwijder' : 'Verwijder') + '</button></div>';
+    h += '<div class="status">Klik op een dagdeel om te wisselen tussen planbaar, overige werkzaamheden en vrij.</div>';
+    h += '<div class="patwrap"><table class="pat"><thead><tr><th></th>' + DAYS.map(function (d) { return '<th scope="col">' + d + '</th>'; }).join('') + '</tr></thead><tbody>';
+    for (var k = 0; k < 2; k++) {
+      h += '<tr><th scope="row">' + PART[k] + '</th>';
+      for (var d = 0; d < 5; d++) {
+        var s = d * 2 + k, v = st[s];
+        var lab = v === 0 ? 'Planbaar' : v === 1 ? 'Overig' : (p.offLabel || 'Vrij');
+        h += '<td><button type="button" class="pc p' + v + '" data-act="pat" data-s="' + s + '" aria-label="' + esc(p.name) + ', ' + DAYFULL[d] + ' ' + PART[k] + ': ' + esc(lab) + '">' + esc(lab) + '</button></td>';
+      }
+      h += '</tr>';
+    }
+    h += '</tbody></table></div>';
+    h += '<div class="status">' + esc(planLabel(p)) + ' van ' + contractOf(p) + ' u contract</div>';
+    h += '<div class="line"><label class="inline" for="o-' + p.id + '">Omschrijving vrije dagdelen <input type="text" class="tin" data-f="off" id="o-' + p.id + '" value="' + esc(p.offLabel) + '" placeholder="Bijvoorbeeld studie"></label></div>';
+    h += '<label class="inline" for="x-' + p.id + '"><input type="checkbox" data-f="excl" id="x-' + p.id + '"' + (p.excl ? ' checked' : '') + '> Buiten de planning (nog niet zeker)</label>';
+    h += '<label class="inline" for="b-' + p.id + '"><input type="checkbox" data-f="btw" id="b-' + p.id + '"' + (p.btw ? ' checked' : '') + '> Btw-weken blokkeren in januari en april</label>';
+    h += '<h3>Externe inzet</h3>';
+    if (!p.inzet.length) h += '<p class="hint">Geen externe inzet ingevuld. Externe inzet komt bovenop de planning en telt als overplanning voor zover het boven de beschikbaarheid uitkomt.</p>';
+    p.inzet.forEach(function (e, i) {
+      h += '<div class="itemrow"><span>' + esc(e.label) + ' \u00B7 week ' + (e.from === e.to ? e.from : e.from + ' t/m ' + e.to) + ' \u00B7 ' + e.days.slice().sort().map(function (d) { return DAYS[d]; }).join(' + ') + '</span>' +
+        '<button type="button" class="btn" data-act="inz-del" data-i="' + i + '" aria-label="Verwijder externe inzet ' + esc(e.label) + '">Wis</button></div>';
+    });
+    h += '<div class="line absadd"><label class="inline" for="if-' + p.id + '">Van week <input type="number" class="tin num2" id="if-' + p.id + '" min="1" max="' + WEEKS + '" value="1"></label>' +
+      '<label class="inline" for="it-' + p.id + '">t/m week <input type="number" class="tin num2" id="it-' + p.id + '" min="1" max="' + WEEKS + '" value="1"></label>' +
+      '<input type="text" class="tin fullw" id="il-' + p.id + '" value="Externe inzet" aria-label="Omschrijving van de externe inzet">' +
+      '<span class="daypick">' + DAYS.map(function (d, k) { return '<label class="inline"><input type="checkbox" data-iz="' + k + '"' + (k < 2 ? ' checked' : '') + '> ' + d + '</label>'; }).join('') + '</span>' +
+      '<button type="button" class="btn" data-act="inz-add">Voeg toe</button><span class="status" data-msg="1" role="status"></span></div>';
+    h += '<h3>Afwezigheid</h3>';
+    if (!p.abs.length) h += '<p class="hint">Geen afwezigheid ingevuld.</p>';
+    p.abs.forEach(function (a, i) {
+      h += '<div class="itemrow"><span>Week ' + (a.from === a.to ? a.from : a.from + ' t/m ' + a.to) + ' · ' + esc(a.label || 'afwezig') + '</span>' +
+        '<button type="button" class="btn" data-act="abs-del" data-i="' + i + '" aria-label="Verwijder afwezigheid week ' + a.from + ' t/m ' + a.to + '">Wis</button></div>';
+    });
+    h += '<div class="line absadd"><label class="inline" for="af-' + p.id + '">Van week <input type="number" class="tin num2" id="af-' + p.id + '" min="1" max="' + WEEKS + '" value="1"></label>' +
+      '<label class="inline" for="at-' + p.id + '">t/m week <input type="number" class="tin num2" id="at-' + p.id + '" min="1" max="' + WEEKS + '" value="1"></label>' +
+      '<input type="text" class="tin" id="al-' + p.id + '" value="vakantie" aria-label="Omschrijving van de afwezigheid">' +
+      '<button type="button" class="btn" data-act="abs-add">Voeg toe</button><span class="status" data-msg="1" role="status"></span></div>';
+    return h + '</div>';
+  }
+  function renderMed() {
+    var h = '';
+    TEAMS.forEach(function (t) {
+      var ms = membersOf(t.id);
+      h += '<div class="block"><h2>' + t.name + '</h2>' + (ms.length ? '<div class="emps">' + ms.map(empCard).join('') + '</div>' : '<p class="hint">Nog geen medewerkers in dit team.</p>') + '</div>';
+    });
+    medEl.innerHTML = h;
+  }
+
+  /* ---------- Render: projecten ---------- */
+  var PSTAT = {
+    planned: ['Ingepland', 'ok'], over: ['Overplanning', 'bad'], late: ['Na deadline', 'warn'],
+    nohours: ['Geen uren', 'off'], outside: ['Deadline na week 26', 'warn'], nofit: ['Niet in te plannen', 'bad'], pool: ['In kaartenbak', 'warn']
+  };
+  function whoSel(x) {
+    if (x.hours === 0) return '<span class="status">\u2013</span>';
+    var cur = x.locked ? x.person : '';
+    var h = '<select class="tin" data-code="' + esc(x.code) + '" data-f="who" aria-label="Medewerker van ' + esc(x.code) + '"><option value="">' + (x.locked || !x.person ? 'Automatisch' : esc(byId(x.person).name) + ' (automatisch)') + '</option>';
+    TEAMS.forEach(function (t) {
+      var ms = membersOf(t.id).filter(function (p) { return !p.excl || p.id === cur; });
+      if (ms.length) h += '<optgroup label="' + t.name + '">' + ms.map(function (p) { return '<option value="' + p.id + '"' + (p.id === cur ? ' selected' : '') + '>' + esc(p.name) + '</option>'; }).join('') + '</optgroup>';
+    });
+    return h + '</select>';
+  }
+  function renderProjects() {
+    var cnt = { planned: 0, over: 0, late: 0, nohours: 0, outside: 0, nofit: 0, pool: 0 }, hp = 0, nb = 0, nl = 0, ne = 0;
+    PROJ.forEach(function (x) { cnt[x.status]++; if (x.status === 'planned') hp += x.hours; if (x.buffer) nb++; if (x.locked) nl++; if (isEdited(x)) ne++; });
+    document.getElementById('pstats').innerHTML =
+      '<div class="stat"><b>' + PROJ.length + '</b><span>Projecten</span></div>' +
+      '<div class="stat"><b>' + cnt.planned + '</b><span>Ingepland (' + hp + ' u)</span></div>' +
+      '<div class="stat"><b>' + nb + '</b><span>Met 1 week uitloop</span></div>' +
+      '<div class="stat' + (cnt.over ? ' bad' : '') + '"><b>' + cnt.over + '</b><span>Met overplanning</span></div>' +
+      '<div class="stat"><b>' + nl + '</b><span>Handmatig vastgezet</span></div>' +
+      '<div class="stat"><b>' + ne + '</b><span>Aangepast t.o.v. de Excel</span></div>' +
+      '<div class="stat"><b>' + (cnt.pool + cnt.nohours + cnt.outside + cnt.nofit) + '</b><span>In de kaartenbak (nog te plannen)</span></div>' +
+      '<div class="stat' + (cnt.late ? ' bad' : '') + '"><b>' + cnt.late + '</b><span>Klaar na de deadline</span></div>';
+    var chips = [['all', 'Alle']].concat(Object.keys(PSTAT).map(function (k) { return [k, PSTAT[k][0]]; })).concat([['locked', 'Handmatig'], ['edited', 'Aangepast']]);
+    document.getElementById('pChips').innerHTML = chips.map(function (c) {
+      return '<button type="button" class="chip" data-f="' + c[0] + '" aria-pressed="' + (pState.f === c[0]) + '">' + c[1] + '</button>';
+    }).join('');
+    var q = pState.q.trim().toLowerCase();
+    var list = PROJ.filter(function (x) {
+      var ok = pState.f === 'all' || (pState.f === 'pool' ? !x.person : x.status === pState.f) || (pState.f === 'locked' && x.locked) || (pState.f === 'edited' && isEdited(x));
+      return ok && (!q || x.code.toLowerCase().indexOf(q) >= 0);
+    });
+    var SK = {
+      code: function (x) { return x.code; }, tid: function (x) { return teamName(x.tid); }, dl: function (x) { return x.dlWeek; },
+      start: function (x) { return x.start || null; }, raw: function (x) { return x.raw; },
+      who: function (x) { return x.person ? byId(x.person).name : null; }, wk: function (x) { return x.person ? x.first : null; },
+      st: function (x) { return Object.keys(PSTAT).indexOf(x.status); }
+    };
+    if (pState.sort && SK[pState.sort.k]) {
+      var kf = SK[pState.sort.k], dir = pState.sort.d;
+      list = list.map(function (x, i) { return [x, i]; }).sort(function (a, b) {
+        var u = kf(a[0]), v = kf(b[0]);
+        if (u == null && v == null) return a[1] - b[1];
+        if (u == null) return 1; if (v == null) return -1;
+        var c = typeof u === 'number' ? u - v : String(u).localeCompare(String(v), 'nl', { numeric: true });
+        return c ? c * dir : a[1] - b[1];
+      }).map(function (t) { return t[0]; });
+    }
+    function th(k, label) {
+      var on = pState.sort && pState.sort.k === k, d = on ? pState.sort.d : 0;
+      return '<th scope="col" aria-sort="' + (d === 1 ? 'ascending' : d === -1 ? 'descending' : 'none') + '"><button type="button" class="sortb" data-sort="' + k + '">' + label + '<span class="arr" aria-hidden="true">' + (d === 1 ? '▲' : d === -1 ? '▼' : '⇅') + '</span></button></th>';
+    }
+    pList = list;
+    var h = '<thead><tr>' + th('code', 'Project') + th('tid', 'Team') + th('dl', 'Deadline') + th('start', 'Vaste start') + th('raw', 'Uren') + th('who', 'Medewerker') + th('wk', 'Weken') + th('st', 'Status') + '<th></th></tr></thead><tbody>';
+    list.forEach(function (x) {
+      var st = PSTAT[x.status] || ['', 'off'], c = esc(x.code);
+      var teamSel = '<select class="tin" data-code="' + c + '" data-f="tid" aria-label="Team van ' + c + '">' +
+        TEAMS.map(function (t) { return '<option value="' + t.id + '"' + (t.id === x.tid ? ' selected' : '') + '>' + t.name + '</option>'; }).join('') + '</select>';
+      h += '<tr><td><b>' + c + '</b>' + (isEdited(x) ? '<div class="status">aangepast</div>' : '') + '</td><td>' + teamSel + '</td>' +
+        '<td><input type="number" class="tin num2" data-code="' + c + '" data-f="dl" min="1" max="52" value="' + x.dlWeek + '" aria-label="Deadlineweek van ' + c + '">' + (x.dlText !== 'Week ' + x.dlWeek ? '<div class="status">' + esc(x.dlText) + '</div>' : '') + '</td>' +
+        '<td><input type="date" class="tin" data-code="' + c + '" data-f="start" min="2027-01-04" max="2027-07-04" value="' + esc(x.start) + '" aria-label="Vaste startdatum van ' + c + '">' + (x.start && dateToStart(x.start) ? '<div class="status">' + esc(startText(x)) + '</div>' : '') + (x.fixedFail ? '<div class="status" style="color:var(--bad-fg)">past niet vanaf deze start</div>' : '') + '</td>' +
+        '<td><input type="number" class="tin num2" data-code="' + c + '" data-f="raw" min="0" step="0.5" value="' + (Math.round(x.raw * 10) / 10) + '" aria-label="Uren van ' + c + '"><div class="status">gepland ' + (x.hours || '–') + ' u</div></td>' +
+        '<td>' + whoSel(x) + (function () {
+          var ids = []; (x.locked && x.place || []).forEach(function (pl) { if (ids.indexOf(pl[0]) < 0) ids.push(pl[0]); });
+          return ids.length > 1 ? '<div class="status">verdeeld over ' + ids.map(function (id) { return esc(byId(id).name); }).join(' en ') + '</div>' : '';
+        })() + '</td>' +
+        '<td class="num">' + (x.person ? (x.first === x.last ? x.first : x.first + '–' + x.last) : '') + (x.status === 'planned' || x.status === 'late' ? '<div class="status">uitloop ' + (x.buffer ? '1 week' : 'geen') + '</div>' : '') + '</td>' +
+        '<td><span class="pill ' + st[1] + '">' + st[0] + (x.status === 'over' ? ' ' + x.overH + ' u' : '') + '</span>' + (x.locked ? ' <span class="pill off">handmatig</span>' : '') + '</td>' +
+        '<td class="acts">' + (x.person ? '<button type="button" class="btn" data-act="show" data-p="' + x.person + '" data-w="' + x.first + '">Toon</button>' : '<button type="button" class="btn primary" data-act="plan" data-code="' + c + '">Inplannen</button>') +
+        (x.person ? '<button type="button" class="btn" data-act="pool" data-code="' + c + '">Naar kaartenbak</button>' : '') +
+        (x.locked ? '<button type="button" class="btn" data-act="unlock" data-code="' + c + '">Herplan</button>' : '') +
+        (isEdited(x) ? '<button type="button" class="btn" data-act="reset" data-code="' + c + '">Herstel</button>' : '') + '</td></tr>';
+    });
+    if (!list.length) h += '<tr><td colspan="9">Geen projecten gevonden.</td></tr>';
+    document.getElementById('ptable').innerHTML = h + '</tbody>';
+  }
+
+  /* ---------- Mijn planning: leesbaar overzicht per medewerker ---------- */
+  var mine = { p: '', month: 'all', hide: true };
+  function renderMine() {
+    var sel = document.getElementById('minePerson');
+    var ids = PEOPLE.map(function (p) { return p.id; });
+    if (ids.indexOf(mine.p) < 0) mine.p = ids[0] || '';
+    sel.innerHTML = TEAMS.map(function (t) {
+      var ms = membersOf(t.id); if (!ms.length) return '';
+      return '<optgroup label="' + t.name + '">' + ms.map(function (p) { return '<option value="' + p.id + '">' + esc(p.name) + '</option>'; }).join('') + '</optgroup>';
+    }).join('');
+    sel.value = mine.p;
+    var out = document.getElementById('mineBody'), p = byId(mine.p);
+    if (!p) { out.innerHTML = '<p class="hint">Er zijn nog geen medewerkers.</p>'; return; }
+    var cap = 0, pl = 0, ov = 0;
+    for (var w = 1; w <= WEEKS; w++) { cap += weekCap(p, w); pl += weekPlan(p, w); ov += Math.max(0, weekPlan(p, w) - weekCap(p, w)); }
+    var mp = PROJ.filter(function (x) { return x.person === p.id; }).sort(function (a2, b2) { return a2.first - b2.first || a2.code.localeCompare(b2.code); });
+    var h = '<div class="minehead"><div><h2>' + esc(p.name) + '</h2><p class="hint">' + teamName(p.team) + ' \u00B7 ' + esc(planLabel(p)) + '</p></div></div>';
+    h += '<div class="stats"><div class="stat"><b>' + mp.length + '</b><span>Projecten</span></div><div class="stat"><b>' + pl + ' u</b><span>Gepland in week 1 t/m ' + WEEKS + '</span></div><div class="stat"><b>' + cap + ' u</b><span>Beschikbaar</span></div><div class="stat' + (ov ? ' bad' : '') + '"><b>' + ov + ' u</b><span>Overplanning</span></div></div>';
+    if (p.excl) h += '<div class="note">' + esc(p.name) + ' staat buiten de planning, dus er is niets ingepland.</div>';
+    h += '<div class="block"><h3>Mijn weken</h3>';
+    var shown = 0;
+    for (var w2 = 1; w2 <= WEEKS; w2++) {
+      if (mine.month !== 'all' && weekMonth[w2] !== +mine.month) continue;
+      var wp = weekPlan(p, w2), wc = weekCap(p, w2);
+      if (mine.hide && wp === 0) continue;
+      shown++;
+      h += '<article class="mw"><header><b>Week ' + w2 + '</b><span>' + dl(w2, 0) + ' t/m ' + dl(w2, 4) + '</span><span class="sp"></span><span class="pill ' + (wp > wc ? 'bad' : wp >= wc * 0.9 && wc ? 'warn' : 'ok') + '">' + wp + ' van ' + wc + ' u</span></header><div class="days">';
+      for (var d = 0; d < 5; d++) {
+        h += '<div class="day' + (hol(w2, d) ? ' hol' : '') + '"><div class="dh">' + DAYS[d] + ' ' + dl(w2, d) + (hol(w2, d) ? ' \u00B7 ' + esc(hol(w2, d)) : '') + '</div>';
+        for (var k = 0; k < 2; k++) {
+          var s = d * 2 + k, sl = p.slots[w2][s], c = slotCap(p, w2, s), sp = slotPlan(p, w2, s);
+          h += '<div class="part"><span class="pn">' + PART[k] + '</span><div class="pv">';
+          if (sl.items.length) {
+            h += sl.items.map(function (it) { return '<span class="cl" style="--h:' + hueOf(it.c) + '"><span class="cn">' + esc(it.c) + '</span><b>' + it.h + 'u</b></span>'; }).join('');
+            if (sp > c) h += '<span class="flag">' + (sp - c) + ' u over</span>';
+          } else h += c > 0 ? '<span class="free">vrij</span>' : '<span class="offl">' + esc(reasonOf(p, w2, s) || '\u2013') + '</span>';
+          h += '</div></div>';
+        }
+        h += '</div>';
+      }
+      h += '</div></article>';
+    }
+    if (!shown) h += '<p class="hint">Geen weken met werk in deze selectie.</p>';
+    out.innerHTML = h + '</div>';
+  }
+  document.getElementById('minePerson').addEventListener('change', function (e) { mine.p = e.target.value; renderMine(); });
+  document.getElementById('mineMonth').addEventListener('change', function (e) { mine.month = e.target.value; renderMine(); });
+  document.getElementById('mineHide').addEventListener('change', function (e) { mine.hide = e.target.checked; renderMine(); });
+
+  function renderAll() { renderChips(); renderBoard(); renderWeek(); renderEditor(); renderMed(); renderProjects(); renderMine(); if (typeof renderBak === 'function' && bakEl) renderBak(); }
+
+  /* ---------- Events: planbord ---------- */
+  function goWeek(scroll) {
+    renderBoard(); renderWeek(); renderEditor();
+    if (scroll) {
+      var red = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      document.getElementById('weekblock').scrollIntoView({ behavior: red ? 'auto' : 'smooth', block: 'start' });
+    }
+  }
+  boardEl.addEventListener('click', function (e) {
+    var c = e.target.closest('button.cell');
+    if (c) { state.selP = c.getAttribute('data-p'); state.selW = +c.getAttribute('data-w'); state.selS = null; goWeek(true); return; }
+    var th = e.target.closest('th.wk');
+    if (th) { state.selW = +th.getAttribute('data-w'); state.selS = null; goWeek(true); }
+  });
+  function pickSlot(sel) {
+    var d = sel.getAttribute('data-p'), s = +sel.getAttribute('data-s');
+    state.selP = d; state.selS = s; renderWeek(); renderBoard(); renderEditor();
+  }
+  weekEl.addEventListener('click', function (e) {
+    var b = e.target.closest('.sl');
+    if (b) { pickSlot(b); return; }
+    var who = e.target.closest('th.who[data-p]');
+    if (who) { state.selP = who.getAttribute('data-p'); state.selS = null; renderWeek(); renderBoard(); renderEditor(); }
+  });
+  weekEl.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    var b = e.target.closest('.sl'); if (!b || e.target !== b) return;
+    e.preventDefault(); pickSlot(b);
+  });
+  document.getElementById('prevWeek').addEventListener('click', function () { if (state.selW > 1) { state.selW--; state.selS = null; goWeek(false); } });
+  document.getElementById('nextWeek').addEventListener('click', function () { if (state.selW < WEEKS) { state.selW++; state.selS = null; goWeek(false); } });
+
+  /* ---------- Slepen van projectblokken ---------- */
+  var drag = null;
+  function clearDrop() { document.querySelectorAll('.dropok,.dropbad').forEach(function (el) { el.classList.remove('dropok', 'dropbad'); }); }
+  function canDrop(pid, src) {
+    src = src || drag;
+    var p = byId(pid), pr = src && projOf(src.code);
+    if (!p || !pr || p.excl) return false;
+    /* uit de kaartenbak mag naar elke medewerker: het team gaat dan mee */
+    return src.pool ? pr.hours > 0 : p.team === pr.tid;
+  }
+  function currentPlace(pr) {
+    var out = [];
+    PEOPLE.forEach(function (p) {
+      for (var w = 1; w <= WEEKS; w++) for (var s = 0; s < 10; s++)
+        p.slots[w][s].items.forEach(function (it) { if (it.c === pr.code) out.push([p.id, w, s]); });
+    });
+    return out;
+  }
+  function pickFree(p, w) {
+    var s;
+    for (s = 9; s >= 0; s--) if (slotCap(p, w, s) > 0 && !p.slots[w][s].items.length) return s;
+    for (s = 9; s >= 0; s--) if (slotCap(p, w, s) > 0) return s;
+    return -1;
+  }
+  function freeNear(p, w, s, taken) {
+    var g = (w - 1) * 10 + s;
+    for (var d = 0; d < WEEKS * 10; d++) {
+      var tries = d === 0 ? [g] : [g - d, g + d];
+      for (var i = 0; i < tries.length; i++) {
+        var t = tries[i]; if (t < 0 || t >= WEEKS * 10) continue;
+        var ww = Math.floor(t / 10) + 1, ss = t % 10;
+        if (slotCap(p, ww, ss) > 0 && !p.slots[ww][ss].items.length && !taken[ww * 10 + ss]) return [ww, ss];
+      }
+    }
+    return [w, s];
+  }
+  function moveBlock(src, dstPid, dstW, dstS) {
+    var pr = projOf(src.code), dst = byId(dstPid);
+    if (!pr || !dst) return;
+    if (dst.team !== pr.tid) { toast('Dit project hoort bij ' + teamName(pr.tid) + ' en kan alleen naar een medewerker van dat team.'); return; }
+    if (dst.excl) { toast(dst.name + ' staat buiten de planning.'); return; }
+    if (dstS == null) {
+      dstS = pickFree(dst, dstW);
+      if (dstS < 0) { toast(dst.name + ' heeft in week ' + dstW + ' geen beschikbaar dagdeel.'); return; }
+    }
+    var place = currentPlace(pr);
+    var idx = -1;
+    place.forEach(function (x, i) { if (idx < 0 && x[0] === src.p && x[1] === src.w && x[2] === src.s) idx = i; });
+    if (idx < 0) return;
+    if (dstPid === src.p) {
+      if (src.w === dstW && src.s === dstS) return;
+      place[idx] = [dstPid, dstW, dstS];
+    } else {
+      var taken = {}; taken[dstW * 10 + dstS] = 1;
+      var np = [];
+      place.forEach(function (x, i) {
+        if (i === idx) { np[i] = [dstPid, dstW, dstS]; return; }
+        var g = freeNear(dst, x[1], x[2], taken); taken[g[0] * 10 + g[1]] = 1; np[i] = [dstPid, g[0], g[1]];
+      });
+      place = np;
+    }
+    pr.place = place; pr.locked = true; pr.start = '';
+    state.selP = dstPid; state.selW = dstW; state.selS = null;
+    commit();
+    toast(pr.code + ' staat nu bij ' + dst.name + (dstPid === src.p ? '' : ' (hele project)') + ' en blijft vastgezet.');
+  }
+  document.addEventListener('dragstart', function (e) {
+    var k = e.target.closest && e.target.closest('.kc[draggable]');
+    if (k) {
+      drag = { code: k.getAttribute('data-code'), pool: true };
+      e.dataTransfer.effectAllowed = 'move';
+      try { e.dataTransfer.setData('text/plain', drag.code); } catch (err) { /* geen probleem */ }
+      k.classList.add('dragging'); document.body.classList.add('bakdrag');
+      return;
+    }
+    var c = e.target.closest && e.target.closest('.cl[draggable]');
+    if (!c || !c.hasAttribute('data-code')) return;
+    drag = { code: c.getAttribute('data-code'), p: c.getAttribute('data-p'), w: +c.getAttribute('data-w'), s: +c.getAttribute('data-s') };
+    e.dataTransfer.effectAllowed = 'move';
+    try { e.dataTransfer.setData('text/plain', drag.code); } catch (err) { /* geen probleem */ }
+    c.classList.add('dragging'); document.body.classList.add('blockdrag');
+  });
+  document.addEventListener('dragend', function () {
+    document.body.classList.remove('bakdrag', 'blockdrag');
+    document.querySelectorAll('.dragging').forEach(function (el) { el.classList.remove('dragging'); });
+    clearDrop(); drag = null;
+  });
+  function dropTarget(e) {
+    if (!drag) return null;
+    var kb = e.target.closest('#kbak');
+    if (kb) return drag.pool ? null : { el: kb, kb: true };
+    var td = e.target.closest('#weekboard td.slot');
+    if (td) return { el: td, pid: td.getAttribute('data-p'), w: state.selW, s: +td.getAttribute('data-s') };
+    var cell = e.target.closest('#board button.cell');
+    if (cell) return { el: cell, pid: cell.getAttribute('data-p'), w: +cell.getAttribute('data-w'), s: null };
+    return null;
+  }
+  document.addEventListener('dragover', function (e) {
+    var t = dropTarget(e); if (!t) return;
+    var ok = t.kb ? true : canDrop(t.pid);
+    clearDrop();
+    t.el.classList.add(ok ? 'dropok' : 'dropbad');
+    if (ok) { e.preventDefault(); e.dataTransfer.dropEffect = 'move'; }
+  });
+  document.addEventListener('drop', function (e) {
+    var t = dropTarget(e); if (!t) return;
+    e.preventDefault(); clearDrop();
+    var src = drag; drag = null;
+    if (!src) return;
+    document.body.classList.remove('bakdrag', 'blockdrag');
+    if (t.kb) { toPool(projOf(src.code)); return; }
+    if (!canDrop(t.pid, src)) { toast(src.pool ? 'Deze medewerker staat buiten de planning, of het project heeft nog geen uren.' : 'Dit project kan niet naar deze medewerker. Kies iemand uit hetzelfde team.'); return; }
+    if (src.pool) {
+      /* zoeken binnen de periode tot de deadline; ligt die eerder, dan in de week van loslaten */
+      var pp = projOf(src.code), w1 = Math.min(WEEKS, Math.max(t.w, pp.dlWeek));
+      placeProject(pp, byId(t.pid), t.w, t.s == null ? 0 : t.s, w1, 0, t.s == null ? null : [t.w, t.s]); return;
+    }
+    moveBlock(src, t.pid, t.w, t.s);
+  });
+
+  /* ---------- Events: bewerken van een dagdeel ---------- */
+  editorEl.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-act]'); if (!b) return;
+    var p = byId(state.selP), w = state.selW, s = state.selS; if (!p || s == null) return;
+    var sl = p.slots[w][s], act = b.getAttribute('data-act'), man = p.man[w + '-' + s] || {};
+    function setMan(k, v) {
+      var m = p.man[w + '-' + s] || (p.man[w + '-' + s] = {});
+      if (v) m[k] = v; else delete m[k];
+      if (!Object.keys(m).length) delete p.man[w + '-' + s];
+    }
+    if (act === 'rm') {
+      var it = sl.items[+b.getAttribute('data-i')]; if (!it || it.x) return;
+      var pr = projOf(it.c), place = currentPlace(pr), k = -1;
+      place.forEach(function (x, i) { if (k < 0 && x[0] === p.id && x[1] === w && x[2] === s) k = i; });
+      if (k >= 0) place.splice(k, 1);
+      if (place.length) { pr.place = place; pr.locked = true; } else { pr.place = null; pr.locked = false; }
+    } else if (act === 'add') {
+      var code = document.getElementById('addClient').value, n = +document.getElementById('addHours').value / 4;
+      var pj = projOf(code); if (!pj) return;
+      var pl = currentPlace(pj);
+      if (pl.length && pl[0][0] !== p.id) { document.getElementById('addMsg').textContent = 'Dit project staat al bij ' + byId(pl[0][0]).name + '.'; return; }
+      for (var i = 0; i < n; i++) pl.push([p.id, w, s]);
+      pj.place = pl; pj.locked = true; pj.start = ''; pj.pool = false;
+    } else if (act === 'blk-set') {
+      var bt = document.getElementById('blkTxt').value.trim();
+      if (!bt) { document.getElementById('blkMsg').textContent = 'Vul een omschrijving in.'; return; }
+      setMan('blk', bt);
+    } else if (act === 'blk-clear') setMan('blk', '');
+    else return;
+    commit();
+    var f = editorEl.querySelector('button[data-act="' + act + '"]'); if (f) f.focus();
+  });
+  editorEl.addEventListener('change', function (e) {
+    if (e.target.id === 'absChk') {
+      var p = byId(state.selP), s = state.selS; if (!p || s == null) return;
+      var key = state.selW + '-' + s, m = p.man[key] || (p.man[key] = {});
+      if (e.target.checked) m.abs = true; else delete m.abs;
+      if (!Object.keys(m).length) delete p.man[key];
+      commit();
+      var c = document.getElementById('absChk'); if (c) c.focus();
+    }
+  });
+  document.getElementById('teamChips').addEventListener('click', function (e) {
+    var b = e.target.closest('.chip'); if (!b) return;
+    state.team = b.getAttribute('data-team'); renderChips(); renderBoard(); renderWeek();
+  });
+  document.getElementById('monthSel').addEventListener('change', function (e) { state.month = e.target.value; renderBoard(); });
+  document.getElementById('overOnly').addEventListener('change', function (e) { state.over = e.target.checked; renderBoard(); renderWeek(); });
+
+  /* ---------- Events: medewerkers ---------- */
+  document.getElementById('addEmp').addEventListener('click', function () {
+    var inp = document.getElementById('newName'), nm = inp.value.trim(), msg = document.getElementById('newMsg');
+    if (!nm) { msg.textContent = 'Vul een naam in.'; return; }
+    var p = person('p' + (++seq), nm, document.getElementById('newTeam').value, pat());
+    PEOPLE.push(p); inp.value = ''; msg.textContent = nm + ' is toegevoegd, met 40 uur planbaar. Pas hieronder de beschikbaarheid aan.';
+    commit();
+  });
+  medEl.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-act]'); if (!b) return;
+    var card = b.closest('.emp'), p = card && byId(card.getAttribute('data-p')); if (!p) return;
+    var act = b.getAttribute('data-act');
+    if (act === 'pat') { var s = +b.getAttribute('data-s'); p.st[s] = (p.st[s] + 1) % 3; commit(); return; }
+    if (act === 'del') {
+      if (delArm !== p.id) { delArm = p.id; renderMed(); return; }
+      delArm = ''; PEOPLE.splice(PEOPLE.indexOf(p), 1);
+      toast(p.name + ' is verwijderd. De projecten zijn opnieuw verdeeld.'); commit(); return;
+    }
+    if (act === 'inz-del') { p.inzet.splice(+b.getAttribute('data-i'), 1); commit(); return; }
+    if (act === 'inz-add') {
+      var f3 = parseInt(document.getElementById('if-' + p.id).value, 10), t3 = parseInt(document.getElementById('it-' + p.id).value, 10);
+      var lb = document.getElementById('il-' + p.id).value.trim() || 'Externe inzet', msg3 = card.querySelector('[data-msg]');
+      var ds = []; card.querySelectorAll('input[data-iz]').forEach(function (c) { if (c.checked) ds.push(+c.getAttribute('data-iz')); });
+      if (!(f3 >= 1 && t3 >= f3 && t3 <= WEEKS)) { msg3.textContent = 'Kies weken van 1 t/m ' + WEEKS + ', waarbij de eerste week niet na de laatste week ligt.'; return; }
+      if (!ds.length) { msg3.textContent = 'Kies minstens een dag.'; return; }
+      p.inzet.push({ label: lb, from: f3, to: t3, days: ds }); commit(); return;
+    }
+    if (act === 'abs-del') { p.abs.splice(+b.getAttribute('data-i'), 1); commit(); return; }
+    if (act === 'abs-add') {
+      var from = parseInt(document.getElementById('af-' + p.id).value, 10), to = parseInt(document.getElementById('at-' + p.id).value, 10);
+      var lab = document.getElementById('al-' + p.id).value.trim() || 'afwezig', msg = card.querySelector('[data-msg]');
+      if (!(from >= 1 && to >= from && to <= WEEKS)) { msg.textContent = 'Kies weken van 1 t/m ' + WEEKS + ', waarbij de eerste week niet na de laatste week ligt.'; return; }
+      p.abs.push({ from: from, to: to, label: lab }); commit();
+    }
+  });
+  medEl.addEventListener('change', function (e) {
+    var f = e.target.getAttribute('data-f'); if (!f) return;
+    var card = e.target.closest('.emp'), p = card && byId(card.getAttribute('data-p')); if (!p) return;
+    if (f === 'name') { var nm = e.target.value.trim(); if (!nm) { renderMed(); return; } p.name = nm; }
+    else if (f === 'team') p.team = e.target.value;
+    else if (f === 'off') p.offLabel = e.target.value.trim();
+    else if (f === 'excl') p.excl = e.target.checked;
+    else if (f === 'btw') p.btw = e.target.checked;
+    commit();
+  });
+
+  /* ---------- Events: projecten ---------- */
+  document.getElementById('pChips').addEventListener('click', function (e) {
+    var b = e.target.closest('.chip'); if (!b) return;
+    pState.f = b.getAttribute('data-f'); renderProjects();
+  });
+  document.getElementById('ptable').addEventListener('click', function (e) {
+    var b = e.target.closest('button.sortb'); if (!b) return;
+    var k = b.getAttribute('data-sort'), s = pState.sort;
+    pState.sort = s && s.k === k ? (s.d === 1 ? { k: k, d: -1 } : null) : { k: k, d: 1 };
+    renderProjects();
+    var nb = document.querySelector('#ptable button.sortb[data-sort="' + k + '"]'); if (nb) nb.focus();
+  });
+  /* export naar Excel: de lijst zoals hij nu getoond wordt (filter en sortering) */
+  var exMsg = document.getElementById('exMsg');
+  document.getElementById('exportXlsx').addEventListener('click', function () {
+    if (!window.XLSX) { exMsg.textContent = 'De Excel-bibliotheek kon niet worden geladen.'; return; }
+    var rows = [['Projectcode', 'Team', 'Deadline (Excel-tekst)', 'Deadlineweek', 'Vaste start', 'Uren (invoer)', 'Uren (afgerond)', 'Medewerker', 'Eerste week', 'Laatste week', 'Uitloop', 'Overplanning (u)', 'Status', 'Handmatig vastgezet', 'Aangepast t.o.v. Excel']];
+    pList.forEach(function (x) {
+      rows.push([x.code, teamName(x.tid), x.dlText, x.dlWeek, x.start || '', x.raw, x.hours, x.person ? byId(x.person).name : '', x.person ? x.first : '', x.person ? x.last : '',
+        x.status === 'planned' || x.status === 'late' ? (x.buffer ? '1 week' : 'geen') : '', x.overH || 0, (PSTAT[x.status] || [''])[0], x.locked ? 'ja' : 'nee', isEdited(x) ? 'ja' : 'nee']);
+    });
+    var ws = XLSX.utils.aoa_to_sheet(rows);
+    ws['!cols'] = [14, 14, 20, 13, 12, 12, 14, 14, 11, 12, 10, 15, 20, 18, 20].map(function (n) { return { wch: n }; });
+    ws['!autofilter'] = { ref: 'A1:O' + rows.length };
+    ws['!freeze'] = { xSplit: 0, ySplit: 1 };
+    var wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'Projecten');
+    var buf = XLSX.write(wb, { type: 'array', bookType: 'xlsx' });
+    exMsg.textContent = '';
+    downloadBlob(new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), 'projecten-planbord-h1-2027.xlsx');
+    exMsg.textContent = pList.length + ' projecten gedownload.';
+  });
+  document.getElementById('pSearch').addEventListener('input', function (e) { pState.q = e.target.value; renderProjects(); });
+  document.getElementById('ptable').addEventListener('change', function (e) {
+    var f = e.target.getAttribute('data-f'), code = e.target.getAttribute('data-code'); if (!f || !code) return;
+    var x = projOf(code); if (!x) return;
+    var keep = x.locked && x.place && x.place.length ? x.place[0][0] : '', note = '';
+    if (f === 'dl') {
+      var v = parseInt(e.target.value, 10);
+      if (!(v >= 1 && v <= 52)) { renderProjects(); toast('Vul een weeknummer in van 1 t/m 52.'); return; }
+      x.dlWeek = v; x.dlText = v === x.o.dl ? x.o.dlText : 'Week ' + v;
+    } else if (f === 'raw') {
+      var r = parseFloat(String(e.target.value).replace(',', '.'));
+      if (!(r >= 0)) { renderProjects(); toast('Vul een aantal uren in van 0 of meer.'); return; }
+      x.raw = r;
+    } else if (f === 'tid') x.tid = e.target.value;
+    else if (f === 'start') {
+      var sv = e.target.value;
+      if (sv && !dateToStart(sv)) { renderProjects(); toast('Kies een datum van 4 januari t/m 4 juli 2027.'); return; }
+      x.start = sv; var k2 = relock(x, keep); commit();
+      toast(sv ? x.code + ' start op ' + startText(x) + (x.fixedFail ? ', maar past niet vanaf die start.' : '.') : 'Vaste start van ' + x.code + ' verwijderd.');
+      return;
+    }
+    else if (f === 'who') {
+      var pid = e.target.value;
+      if (!pid) { x.locked = false; x.place = null; x.pool = false; commit(); return; }
+      var tp = byId(pid), oldTeam = x.tid, r = applyOps([{ type: 'project_assign', code: x.code, person: tp.name }]);
+      if (r.errs.length) { toast(r.errs[0]); rebuild(); renderProjects(); return; }
+      commit(); toast(x.code + ' staat nu vast bij ' + tp.name + (oldTeam !== x.tid ? ' (team: ' + teamName(x.tid) + ')' : '') + '.');
+      return;
+    }
+    var kept = relock(x, keep);
+    commit();
+    if (keep && !kept) toast(x.code + ': de vaste medewerker kon niet blijven (andere team, geen uren of deadline na week ' + WEEKS + '), het project wordt automatisch gepland.');
+  });
+  document.getElementById('ptable').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-act]'); if (!b) return;
+    var act = b.getAttribute('data-act');
+    if (act === 'show') {
+      state.selP = b.getAttribute('data-p'); state.selW = +b.getAttribute('data-w'); state.selS = null;
+      if (location.hash !== '#planbord') location.hash = 'planbord'; else showTab('planbord');
+      renderBoard(); renderWeek(); renderEditor();
+      setTimeout(function () { document.getElementById('weekblock').scrollIntoView({ block: 'start' }); }, 80);
+      return;
+    }
+    var x = projOf(b.getAttribute('data-code')); if (!x) return;
+    if (act === 'plan') { openPlan(x.code); return; }
+    if (act === 'pool') { toPool(x); return; }
+    if (act === 'unlock') { x.locked = false; x.place = null; x.pool = false; }
+    if (act === 'reset') { x.start = ''; x.tid = x.o.tid; x.dlWeek = x.o.dl; x.dlText = x.o.dlText; x.raw = x.o.raw; x.locked = false; x.place = null; x.pool = !!x.isNew; }
+    commit();
+  });
+
+
+
+  /* ---------- Kaartenbak: nog te plannen projecten ---------- */
+  var bakEl = document.getElementById('bakList'), bak = { q: '', team: 'all', open: true }, bakDel = '';
+  try { if (localStorage.getItem('planbord-kaartenbak') === 'dicht') bak.open = false; } catch (e) { /* geen probleem */ }
+  var REASON = { pool: 'Nog toewijzen', nohours: 'Eerst uren invullen', outside: 'Deadline na week 26', nofit: 'Past niet automatisch' };
+  function bakList() { return PROJ.filter(function (x) { return !x.person; }); }
+  function setBakOpen(o) {
+    bak.open = o;
+    try { localStorage.setItem('planbord-kaartenbak', o ? 'open' : 'dicht'); } catch (e) { /* geen probleem */ }
+    document.getElementById('p-bord').classList.toggle('bakdicht', !o);
+    document.getElementById('bakToggle').setAttribute('aria-expanded', o ? 'true' : 'false');
+  }
+  function renderBak() {
+    var all = bakList(), q = bak.q.trim().toLowerCase();
+    var list = all.filter(function (x) { return (bak.team === 'all' || x.tid === bak.team) && (!q || x.code.toLowerCase().indexOf(q) >= 0); })
+      .sort(function (a, b) { return a.dlWeek - b.dlWeek || a.code.localeCompare(b.code, 'nl', { numeric: true }); });
+    document.getElementById('bakCount').textContent = all.length;
+    document.getElementById('bakToggleN').textContent = all.length;
+    document.getElementById('bakTeams').innerHTML = [['all', 'Alle']].concat(TEAMS.map(function (t) { return [t.id, t.name]; })).map(function (t) {
+      return '<button type="button" class="chip" data-team="' + t[0] + '" aria-pressed="' + (bak.team === t[0]) + '">' + t[1] + '</button>';
+    }).join('');
+    var h = '';
+    list.forEach(function (x) {
+      var can = x.hours > 0, c = esc(x.code);
+      h += '<li class="kc' + (can ? '' : ' nodrag') + '" style="--h:' + hueOf(x.code) + '"' + (can ? ' draggable="true"' : '') + ' data-code="' + c + '" title="' + (can ? 'Sleep naar een week of dagdeel op het planbord' : 'Vul eerst de uren in') + '">' +
+        '<div class="kh"><b>' + c + '</b><span class="pill ' + (x.status === 'nofit' ? 'bad' : x.status === 'nohours' ? 'off' : 'warn') + '">' + (REASON[x.status] || '') + '</span></div>' +
+        '<div class="km">' + teamName(x.tid) + ' &middot; ' + (can ? x.hours + ' u' : 'geen uren') + ' &middot; deadline week ' + x.dlWeek + '</div>' +
+        '<div class="ka">' + (can ? '' : '<label class="inline">Uren <input type="number" class="tin num2" min="0" step="0.5" data-kh="' + c + '" aria-label="Uren van ' + c + '"></label>') +
+        '<button type="button" class="btn" data-kact="plan" data-code="' + c + '">Inplannen</button>' +
+        (x.isNew ? '<button type="button" class="btn" data-kact="del" data-code="' + c + '">' + (bakDel === x.code ? 'Echt verwijderen' : 'Verwijder') + '</button>' : '') +
+        '</div></li>';
+    });
+    if (!list.length) h = '<li class="kempty">' + (all.length ? 'Geen projecten in deze selectie.' : 'Alle projecten zijn ingepland. Sleep een projectblok van het bord hierheen om het opnieuw toe te wijzen.') + '</li>';
+    bakEl.innerHTML = h;
+  }
+  /* zoekt n dagdelen bij medewerker p vanaf week w0, dagdeel s0 tot en met week w1: eerst vrije, daarna bovenop bestaande planning */
+  function planSlots(p, n, w0, s0, w1, pin) {
+    var sl = [], used = {}, w, s, over = 0;
+    /* bij loslaten op een dagdeel komt het eerste blok precies daar */
+    if (pin && slotCap(p, pin[0], pin[1]) > 0) { sl.push(pin); used[pin[0] * 10 + pin[1]] = 1; if (p.slots[pin[0]][pin[1]].items.length) over += 4; }
+    for (w = w0; w <= w1 && sl.length < n; w++)
+      for (s = (w === w0 ? s0 : 0); s < 10 && sl.length < n; s++)
+        if (slotCap(p, w, s) > 0 && !p.slots[w][s].items.length) { sl.push([w, s]); used[w * 10 + s] = 1; }
+    for (var lim = 8; sl.length < n && lim <= 80; lim += 4)
+      for (w = w0; w <= w1 && sl.length < n; w++)
+        for (s = (w === w0 ? s0 : 0); s < 10 && sl.length < n; s++)
+          if (slotCap(p, w, s) > 0 && slotPlan(p, w, s) < lim && !used[w * 10 + s]) { sl.push([w, s]); used[w * 10 + s] = 1; over += 4; }
+    while (sl.length < n) { var g = freeNear(p, w0, s0, used); used[g[0] * 10 + g[1]] = 1; sl.push(g); over += 4; }
+    sl.sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; });
+    return { sl: sl, over: over };
+  }
+  /* zet een project uit de kaartenbak vast bij een medewerker */
+  function placeProject(x, p, w0, s0, w1, dlNew, pin) {
+    if (!x || !p) return;
+    var teamWas = x.tid;
+    x.tid = p.team;
+    if (dlNew) { x.dlWeek = dlNew; x.dlText = dlNew === x.o.dl ? x.o.dlText : 'Week ' + dlNew; }
+    x.hours = round4(x.raw);
+    if (!x.hours) { toast(x.code + ' heeft nog geen uren.'); return; }
+    x.pool = true; x.locked = false; x.place = null; rebuild();
+    var res = planSlots(p, x.hours / 4, w0, s0, w1, pin);
+    x.place = res.sl.map(function (t) { return [p.id, t[0], t[1]]; });
+    x.locked = true; x.pool = false; x.start = '';
+    state.selP = p.id; state.selW = res.sl[0][0]; state.selS = null;
+    commit();
+    toast(x.code + ' staat bij ' + p.name + ' in week ' + (x.first === x.last ? x.first : x.first + ' t/m ' + x.last) +
+      (teamWas !== x.tid ? ', team ' + teamName(x.tid) : '') + (res.over ? ', met ' + res.over + ' u overplanning' : '') +
+      (x.last > x.dlWeek ? ', na de deadline (week ' + x.dlWeek + ')' : '') + '.');
+  }
+  function toPool(x) {
+    if (!x) return;
+    x.locked = false; x.place = null; x.start = ''; x.pool = true;
+    commit(); toast(x.code + ' staat in de kaartenbak en wacht op toewijzing.');
+  }
+  document.getElementById('bakToggle').addEventListener('click', function () { setBakOpen(!bak.open); });
+  document.getElementById('bakHide').addEventListener('click', function () { setBakOpen(false); document.getElementById('bakToggle').focus(); });
+  document.getElementById('bakNew').addEventListener('click', function () { openPlan(''); });
+  document.getElementById('bakSearch').addEventListener('input', function (e) { bak.q = e.target.value; renderBak(); });
+  document.getElementById('bakTeams').addEventListener('click', function (e) {
+    var b = e.target.closest('.chip'); if (!b) return; bak.team = b.getAttribute('data-team'); renderBak();
+  });
+  bakEl.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-kact]'); if (!b) return;
+    var x = projOf(b.getAttribute('data-code')); if (!x) return;
+    if (b.getAttribute('data-kact') === 'plan') { openPlan(x.code); return; }
+    if (bakDel !== x.code) { bakDel = x.code; renderBak(); return; }
+    bakDel = ''; PROJ.splice(PROJ.indexOf(x), 1); commit(); toast(x.code + ' is verwijderd.');
+  });
+  bakEl.addEventListener('change', function (e) {
+    var c = e.target.getAttribute('data-kh'); if (!c) return;
+    var x = projOf(c), v = parseFloat(String(e.target.value).replace(',', '.'));
+    if (!x || !(v > 0)) return;
+    x.raw = v; x.pool = true; commit(); toast(c + ' heeft nu ' + round4(v) + ' u en kan worden ingepland.');
+  });
+
+  /* ---------- Venster: project inplannen op week, medewerker en deadline ---------- */
+  var dlg = document.getElementById('planDlg'), dlgCode = '';
+  var dProj = document.getElementById('dProj'), dCode = document.getElementById('dCode'), dTeam = document.getElementById('dTeam'),
+    dHours = document.getElementById('dHours'), dWho = document.getElementById('dWho'), dWeek = document.getElementById('dWeek'),
+    dDl = document.getElementById('dDl'), dPrev = document.getElementById('dPrev');
+  function fillWho(keep) {
+    var ms = membersOf(dTeam.value).filter(function (p) { return !p.excl; });
+    dWho.innerHTML = ms.length ? ms.map(function (p) { return '<option value="' + p.id + '">' + esc(p.name) + ' (' + esc(planLabel(p)) + ')</option>'; }).join('') : '<option value="">Geen medewerkers in dit team</option>';
+    if (keep && ms.some(function (p) { return p.id === keep; })) { dWho.value = keep; return; }
+    /* voorstel: wie het minst overplant en het eerst klaar is */
+    var n = round4(parseFloat(String(dHours.value).replace(',', '.')) || 0) / 4, w0 = +dWeek.value || 1, w1 = Math.max(w0, +dDl.value || WEEKS), best = null;
+    if (n > 0) ms.forEach(function (p) {
+      var r = planSlots(p, n, w0, 0, Math.min(w1, WEEKS)), end = r.sl[r.sl.length - 1][0];
+      if (!best || r.over < best.o || (r.over === best.o && end < best.e)) best = { id: p.id, o: r.over, e: end };
+    });
+    if (best) dWho.value = best.id;
+  }
+  function dlgProject() { return dProj.value === '__new' ? null : projOf(dProj.value); }
+  function preview() {
+    var isNew = dProj.value === '__new';
+    document.getElementById('dNewWrap').hidden = !isNew;
+    document.getElementById('dPool').hidden = !isNew;
+    var hrs = parseFloat(String(dHours.value).replace(',', '.')), n = round4(hrs || 0) / 4, w0 = parseInt(dWeek.value, 10), w1 = parseInt(dDl.value, 10), p = byId(dWho.value);
+    var cls2 = '', t = '';
+    if (isNew && !dCode.value.trim()) { t = 'Vul een projectcode in.'; cls2 = 'warn'; }
+    else if (isNew && projOf(dCode.value.trim())) { t = 'Deze projectcode bestaat al.'; cls2 = 'bad'; }
+    else if (!(n > 0)) { t = 'Vul het aantal uren in.'; cls2 = 'warn'; }
+    else if (!p) { t = 'Kies een medewerker.'; cls2 = 'warn'; }
+    else if (!(w0 >= 1 && w0 <= WEEKS)) { t = 'Kies een startweek van 1 t/m ' + WEEKS + '.'; cls2 = 'warn'; }
+    else if (!(w1 >= w0 && w1 <= WEEKS)) { t = 'De deadline moet tussen de startweek en week ' + WEEKS + ' liggen.'; cls2 = 'warn'; }
+    else {
+      var x = dlgProject();
+      if (x && x.person) { rebuild(); }
+      var r = planSlots(p, n, w0, 0, w1), a = r.sl[0][0], b = r.sl[r.sl.length - 1][0];
+      t = '<b>' + (n * 4) + ' u</b> (' + n + ' dagdelen) bij <b>' + esc(p.name) + '</b> in week ' + (a === b ? a : a + ' t/m ' + b) + '. ';
+      if (r.over) { t += 'Past niet helemaal: ' + r.over + ' u komt als overplanning in deze periode.'; cls2 = 'bad'; }
+      else if (b < w1) t += 'Klaar vóór de deadlineweek, dus met 1 week uitloop.';
+      else { t += 'Klaar in de deadlineweek, zonder uitloop.'; cls2 = 'warn'; }
+      if (p.team !== dTeam.value) t += ' Het team wordt ' + teamName(p.team) + '.';
+    }
+    dPrev.className = 'dprev ' + cls2; dPrev.innerHTML = t;
+    document.getElementById('dOk').disabled = !p || !(n > 0) || !(w0 >= 1) || !(w1 >= w0 && w1 <= WEEKS) || (isNew && (!dCode.value.trim() || !!projOf(dCode.value.trim())));
+    document.getElementById('dPool').disabled = !isNew || !dCode.value.trim() || !!projOf(dCode.value.trim()) || !(w1 >= 1);
+  }
+  function openPlan(code) {
+    var list = bakList().sort(function (a, b) { return a.dlWeek - b.dlWeek || a.code.localeCompare(b.code, 'nl', { numeric: true }); });
+    dProj.innerHTML = list.map(function (x) { return '<option value="' + esc(x.code) + '">' + esc(x.code) + ' · ' + teamName(x.tid) + ' · deadline week ' + x.dlWeek + '</option>'; }).join('') +
+      '<option value="__new">Nieuw project…</option>';
+    dProj.value = code && projOf(code) && !projOf(code).person ? code : (code === '' || !list.length ? '__new' : list[0].code);
+    dCode.value = '';
+    loadProj();
+    if (dlg.showModal) { try { dlg.showModal(); } catch (e) { dlg.setAttribute('open', ''); } } else dlg.setAttribute('open', '');
+    (dProj.value === '__new' ? dCode : dHours).focus();
+  }
+  function loadProj() {
+    var x = dlgProject();
+    dTeam.value = x ? x.tid : (state.team !== 'all' ? state.team : 'a');
+    dHours.value = x && x.raw ? Math.round(x.raw * 10) / 10 : '';
+    dWeek.value = state.selW || 1;
+    var dlw = x ? Math.min(x.dlWeek, WEEKS) : Math.min(WEEKS, (state.selW || 1) + 2);
+    dDl.value = Math.max(dlw, +dWeek.value);
+    fillWho(); preview();
+  }
+  function closePlan() { if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); }
+  dProj.addEventListener('change', loadProj);
+  dTeam.addEventListener('change', function () { fillWho(); preview(); });
+  [dHours, dWeek, dDl].forEach(function (el) { el.addEventListener('input', function () { fillWho(dWho.value); preview(); }); });
+  dWho.addEventListener('change', preview);
+  dCode.addEventListener('input', preview);
+  document.getElementById('dCancel').addEventListener('click', closePlan);
+  function makeNew() {
+    var code = dCode.value.trim(), w1 = parseInt(dDl.value, 10) || WEEKS, hrs = parseFloat(String(dHours.value).replace(',', '.')) || 0;
+    if (!code || projOf(code)) return null;
+    var x = newProj(code, dTeam.value, w1, hrs); PROJ.push(x); return x;
+  }
+  document.getElementById('dPool').addEventListener('click', function () {
+    var x = makeNew(); if (!x) return;
+    closePlan(); commit(); toast(x.code + ' staat in de kaartenbak.');
+  });
+  document.getElementById('planForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (document.getElementById('dOk').disabled) return;
+    var p = byId(dWho.value), w0 = parseInt(dWeek.value, 10), w1 = parseInt(dDl.value, 10), hrs = parseFloat(String(dHours.value).replace(',', '.'));
+    var x = dProj.value === '__new' ? makeNew() : dlgProject();
+    if (!x || !p) return;
+    x.raw = hrs;
+    closePlan();
+    placeProject(x, p, w0, 0, w1, w1);
+  });
+
+  /* ---------- Pop-up bij hover in het overzicht ---------- */
+  var tipEl = document.getElementById('tip'), tipCell = null;
+  function tipHtml(p, w) {
+    var c = weekCap(p, w), pl = weekPlan(p, w), b = breakdown(p, w), tot = {}, order = [];
+    for (var s = 0; s < 10; s++) p.slots[w][s].items.forEach(function (it) { if (!tot[it.c]) { tot[it.c] = 0; order.push(it.c); } tot[it.c] += it.h; });
+    var h = '<div class="tt"><b>' + esc(p.name) + '</b> \u00B7 week ' + w + '<small>' + dl(w, 0) + ' t/m ' + dl(w, 4) + '</small></div>';
+    h += '<div class="tk"><span>Beschikbaar</span><b>' + c + ' u</b><span>Gepland</span><b>' + pl + ' u</b><span>' + (c - pl < 0 ? 'Overplanning' : 'Planningsruimte') + '</span><b>' + Math.abs(c - pl) + ' u</b></div>';
+    var no = [];
+    if (b.np) no.push('overige werkzaamheden ' + b.np + ' u');
+    if (b.hol) no.push('feestdag ' + b.hol + ' u');
+    if (b.blk) no.push('geblokkeerd ' + b.blk + ' u');
+    if (b.abs) no.push('afwezig ' + b.abs + ' u');
+    if (p.excl) no.push('buiten de planning');
+    if (no.length) h += '<div class="tn">Niet beschikbaar: ' + no.join(', ') + '</div>';
+    if (order.length) {
+      h += '<div class="tp">' + order.map(function (code) { return '<span class="cl" style="--h:' + hueOf(code) + '"><span class="cn">' + esc(code) + '</span><b>' + tot[code] + 'u</b></span>'; }).join('') + '</div>';
+      h += '<div class="td">';
+      for (var d = 0; d < 5; d++) {
+        var parts = [];
+        for (var k = 0; k < 2; k++) {
+          var sl = p.slots[w][d * 2 + k];
+          parts.push(sl.items.length ? sl.items.map(function (it) { return esc(it.c); }).join(' + ') : (slotCap(p, w, d * 2 + k) > 0 ? 'vrij' : esc(reasonOf(p, w, d * 2 + k)) || '\u2013'));
+        }
+        h += '<span>' + DAYS[d] + '</span><span>' + parts[0] + '</span><span>' + parts[1] + '</span>';
+      }
+      h += '</div>';
+    } else h += '<div class="tn">Niets gepland.</div>';
+    return h;
+  }
+  function showTip(cell) {
+    var p = byId(cell.getAttribute('data-p')), w = +cell.getAttribute('data-w'); if (!p) return;
+    tipCell = cell; tipEl.innerHTML = tipHtml(p, w); tipEl.hidden = false;
+    var r = cell.getBoundingClientRect(), tw = tipEl.offsetWidth, th = tipEl.offsetHeight, vw = document.documentElement.clientWidth;
+    var x = Math.max(8, Math.min(vw - tw - 8, r.left + r.width / 2 - tw / 2));
+    var y = r.top - th - 8; if (y < 8) y = Math.min(window.innerHeight - th - 8, r.bottom + 8);
+    tipEl.style.left = x + 'px'; tipEl.style.top = Math.max(8, y) + 'px';
+  }
+  function hideTip() { tipEl.hidden = true; tipCell = null; }
+  boardEl.addEventListener('mouseover', function (e) {
+    var c = e.target.closest('button.cell'); if (!c) return;
+    if (c !== tipCell) showTip(c);
+  });
+  boardEl.addEventListener('mouseout', function (e) {
+    var c = e.target.closest('button.cell'); if (!c || (e.relatedTarget && c.contains(e.relatedTarget))) return;
+    hideTip();
+  });
+  boardEl.addEventListener('focusin', function (e) { var c = e.target.closest('button.cell'); if (c) showTip(c); });
+  boardEl.addEventListener('focusout', hideTip);
+  boardEl.addEventListener('scroll', hideTip);
+  window.addEventListener('scroll', hideTip, true);
+  document.addEventListener('dragstart', hideTip);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hideTip(); });
+
+  /* ---------- Assistent: voorstellen voor planningswijzigingen ---------- */
+  var chatEl = document.getElementById('chatlog'), chatIn = document.getElementById('chatIn'), chatBtn = document.getElementById('chatSend');
+  var chatHist = [], proposal = null, sampleFn = null, chatBusy = false;
+  var STN = { planbaar: 0, overig: 1, vrij: 2 };
+  function findPerson(n) {
+    n = String(n || '').trim().toLowerCase();
+    return PEOPLE.filter(function (p) { return p.name.toLowerCase() === n; })[0] || PEOPLE.filter(function (p) { return p.name.toLowerCase().indexOf(n) === 0 && n; })[0] || null;
+  }
+  function teamId(n) {
+    n = String(n || '').toLowerCase();
+    if (n.indexOf('doet') === 0 || n === 'a') return 'a';
+    if (n.indexOf('dord') === 0 || n === 'b') return 'b';
+    if (n.indexOf('ext') === 0 || n === 'c') return 'c';
+    return '';
+  }
+  /* zet een project vast bij een medewerker: vooruit vanaf een vaste start, anders teruggerekend vanaf de deadline */
+  function placeLocked(x, p) {
+    var n = x.hours / 4, sl = [], st = dateToStart(x.start), taken = {};
+    if (st) {
+      for (var w = st.w; w <= WEEKS && sl.length < n; w++)
+        for (var s = (w === st.w ? st.s : 0); s < 10 && sl.length < n; s++)
+          if (slotCap(p, w, s) > 0 && !p.slots[w][s].items.length) sl.push([w, s]);
+    } else {
+      sl = backSlots(p, x.dlWeek - 1, n);
+      if (sl.length < n) sl = backSlots(p, x.dlWeek, n);
+    }
+    sl.forEach(function (s) { taken[s[0] * 10 + s[1]] = 1; });
+    var from = st ? st.w : x.dlWeek, fs = st ? st.s : 9;
+    while (sl.length < n) { var g = freeNear(p, from, fs, taken); taken[g[0] * 10 + g[1]] = 1; sl.push(g); }
+    x.place = sl.map(function (s) { return [p.id, s[0], s[1]]; }); x.locked = true;
+  }
+  /* na een wijziging van deadline, uren, team of start: een vaste medewerker blijft staan en het project wordt opnieuw geplaatst */
+  function relock(x, keep) {
+    x.locked = false; x.place = null;
+    var p = keep && byId(keep);
+    x.hours = round4(x.raw);
+    if (!p || p.excl || p.team !== x.tid || x.hours === 0 || x.dlWeek > WEEKS) return false;
+    rebuild(); placeLocked(x, p); return true;
+  }
+  /* voert wijzigingen door op de huidige gegevens en geeft per wijziging een omschrijving of een fout */
+  function applyOps(ops) {
+    var lines = [], errs = [];
+    (ops || []).forEach(function (o) {
+      var t = o && o.type, x, p, tid;
+      try {
+        if (t === 'project_update') {
+          x = projOf(o.code); if (!x) { errs.push('Project ' + o.code + ' bestaat niet.'); return; }
+          var d = [], keep = x.locked && x.place && x.place.length ? x.place[0][0] : '';
+          if (o.team != null) { tid = teamId(o.team); if (!tid) { errs.push('Onbekend team: ' + o.team); return; } if (tid !== x.tid) { d.push('team ' + teamName(x.tid) + ' naar ' + teamName(tid)); x.tid = tid; } }
+          if (o.deadline_week != null) { var w = parseInt(o.deadline_week, 10); if (!(w >= 1 && w <= 52)) { errs.push('Ongeldige deadlineweek voor ' + x.code); return; } if (w !== x.dlWeek) { d.push('deadline week ' + x.dlWeek + ' naar week ' + w); x.dlWeek = w; x.dlText = w === x.o.dl ? x.o.dlText : 'Week ' + w; } }
+          if (o.hours != null) { var h = parseFloat(o.hours); if (!(h >= 0)) { errs.push('Ongeldige uren voor ' + x.code); return; } if (h !== x.raw) { d.push('uren ' + x.raw + ' naar ' + h); x.raw = h; } }
+          if (o.start_date != null) {
+            var sd = String(o.start_date).trim();
+            if (sd && !dateToStart(sd)) { errs.push('Ongeldige startdatum voor ' + x.code + ' (kies een datum van 4 januari t/m 4 juli 2027).'); return; }
+            if (sd !== x.start) { d.push(sd ? 'vaste startdatum ' + sd : 'vaste startdatum verwijderd'); x.start = sd; }
+          }
+          if (!d.length) { errs.push(x.code + ': er verandert niets.'); return; }
+          var kept = relock(x, keep);
+          lines.push('Project ' + x.code + ': ' + d.join(', ') + (keep ? (kept ? ' (blijft vast bij ' + byId(keep).name + ')' : ' (vaste medewerker kan niet blijven, project wordt automatisch gepland)') : ''));
+        } else if (t === 'project_assign') {
+          x = projOf(o.code); p = findPerson(o.person);
+          if (!x) { errs.push('Project ' + o.code + ' bestaat niet.'); return; }
+          if (!p) { errs.push('Medewerker ' + o.person + ' bestaat niet.'); return; }
+          if (p.excl) { errs.push(p.name + ' staat buiten de planning.'); return; }
+          if (x.hours === 0) { errs.push(x.code + ' heeft geen uren en kan niet worden vastgezet.'); return; }
+          var tn = '';
+          if (p.team !== x.tid) { tn = ' (team wordt ' + teamName(p.team) + ')'; x.tid = p.team; }
+          x.locked = false; x.place = null; x.start = ''; x.pool = true; rebuild(); placeLocked(x, p); x.pool = false;
+          lines.push('Project ' + x.code + ' vastzetten bij ' + p.name + tn);
+        } else if (t === 'project_release') {
+          x = projOf(o.code); if (!x) { errs.push('Project ' + o.code + ' bestaat niet.'); return; }
+          x.locked = false; x.place = null; x.pool = false; lines.push('Project ' + x.code + ' weer automatisch laten plannen');
+        } else if (t === 'person_add') {
+          var nm = String(o.name || '').trim(); tid = teamId(o.team);
+          if (!nm || !tid) { errs.push('Nieuwe medewerker heeft een naam en een geldig team nodig.'); return; }
+          if (findPerson(nm) && findPerson(nm).name.toLowerCase() === nm.toLowerCase()) { errs.push(nm + ' bestaat al.'); return; }
+          PEOPLE.push(person('p' + (++seq), nm, tid, pat())); lines.push('Medewerker ' + nm + ' toevoegen aan ' + teamName(tid) + ' (40 u planbaar)');
+        } else if (t === 'person_remove') {
+          p = findPerson(o.person); if (!p) { errs.push('Medewerker ' + o.person + ' bestaat niet.'); return; }
+          PEOPLE.splice(PEOPLE.indexOf(p), 1); lines.push('Medewerker ' + p.name + ' verwijderen');
+        } else if (t === 'person_absence') {
+          p = findPerson(o.person); var f = parseInt(o.from_week, 10), e = parseInt(o.to_week, 10);
+          if (!p) { errs.push('Medewerker ' + o.person + ' bestaat niet.'); return; }
+          if (!(f >= 1 && e >= f && e <= WEEKS)) { errs.push('Ongeldige weken voor afwezigheid van ' + p.name + ' (week 1 t/m ' + WEEKS + ').'); return; }
+          p.abs.push({ from: f, to: e, label: String(o.label || 'afwezig') });
+          lines.push(p.name + ' afwezig in week ' + (f === e ? f : f + ' t/m ' + e) + ' (' + (o.label || 'afwezig') + ')');
+        } else if (t === 'person_absence_clear') {
+          p = findPerson(o.person); if (!p) { errs.push('Medewerker ' + o.person + ' bestaat niet.'); return; }
+          var f2 = parseInt(o.from_week, 10) || 1, e2 = parseInt(o.to_week, 10) || WEEKS, b4 = p.abs.length;
+          p.abs = p.abs.filter(function (a) { return a.to < f2 || a.from > e2; });
+          if (p.abs.length === b4) { errs.push(p.name + ' heeft geen afwezigheid in die weken.'); return; }
+          lines.push('Afwezigheid van ' + p.name + ' in week ' + f2 + ' t/m ' + e2 + ' wissen');
+        } else if (t === 'person_inzet') {
+          p = findPerson(o.person); var f4 = parseInt(o.from_week, 10), e4 = parseInt(o.to_week, 10);
+          var d4 = (Array.isArray(o.days) ? o.days : []).filter(function (d) { return d >= 0 && d <= 4; });
+          if (!p) { errs.push('Medewerker ' + o.person + ' bestaat niet.'); return; }
+          if (!(f4 >= 1 && e4 >= f4 && e4 <= WEEKS) || !d4.length) { errs.push('Ongeldige weken of dagen voor externe inzet van ' + p.name + '.'); return; }
+          p.inzet.push({ label: String(o.label || 'Externe inzet'), from: f4, to: e4, days: d4 });
+          lines.push(p.name + ': ' + (o.label || 'Externe inzet') + ' in week ' + f4 + ' t/m ' + e4 + ', ' + d4.length + ' dag(en) per week (bovenop de planning)');
+        } else if (t === 'person_excl') {
+          p = findPerson(o.person); if (!p) { errs.push('Medewerker ' + o.person + ' bestaat niet.'); return; }
+          p.excl = !!o.value; lines.push(p.name + (p.excl ? ' buiten de planning zetten' : ' weer in de planning opnemen'));
+        } else if (t === 'person_pattern') {
+          p = findPerson(o.person); if (!p) { errs.push('Medewerker ' + o.person + ' bestaat niet.'); return; }
+          var cnt = 0;
+          (o.dagdelen || []).forEach(function (c) {
+            var s = c.day * 2 + (c.part || 0), v = STN[c.state];
+            if (!(c.day >= 0 && c.day <= 4 && (c.part === 0 || c.part === 1) && v != null)) { errs.push('Ongeldig dagdeel bij ' + p.name + '.'); return; }
+            p.st[s] = v; cnt++;
+          });
+          if (cnt) lines.push('Beschikbaarheid van ' + p.name + ': ' + cnt + ' dagdeel/dagdelen aangepast (nu ' + planLabel(p) + ')');
+        } else errs.push('Onbekende wijziging: ' + t);
+      } catch (ex) { errs.push('Wijziging kon niet worden uitgevoerd.'); }
+    });
+    return { lines: lines, errs: errs };
+  }
+  function metrics() {
+    var m = { proj: {}, over: {}, team: { a: 0, b: 0, c: 0 } };
+    PROJ.forEach(function (x) { m.proj[x.code] = { who: x.person ? byId(x.person).name : '', first: x.first, last: x.last, st: x.status, ov: x.overH, dl: x.dlWeek }; });
+    PEOPLE.forEach(function (p) {
+      var o = 0; for (var w = 1; w <= WEEKS; w++) o += Math.max(0, weekPlan(p, w) - weekCap(p, w));
+      m.over[p.name] = o; m.team[p.team] += o;
+    });
+    return m;
+  }
+  /* rekent een voorstel door op een kopie en zet daarna alles terug */
+  function simulate(ops) {
+    var A = JSON.parse(JSON.stringify(snapPeople())), B = JSON.parse(JSON.stringify(snapProjects())), sq = seq;
+    rebuild(); var before = metrics();
+    var r = applyOps(ops); rebuild(); var after = metrics();
+    var chg = [], prob = [];
+    PROJ.forEach(function (x) {
+      var b = before.proj[x.code], n = after.proj[x.code];
+      if (b.who !== n.who || b.first !== n.first || b.last !== n.last || b.st !== n.st || b.ov !== n.ov) chg.push({ code: x.code, b: b, n: n });
+      var bad = { over: 'overplanning van ' + n.ov + ' u', late: 'ligt na de deadline (week ' + n.last + ' bij deadline week ' + n.dl + ')', nofit: 'is niet in te plannen', outside: 'heeft een deadline na week ' + WEEKS };
+      if (bad[n.st] && (b.st !== n.st || (n.st === 'over' && n.ov > b.ov))) prob.push('Project ' + x.code + ' ' + bad[n.st] + (b.st === 'planned' ? ' (was ingepland zonder probleem)' : '') + '.');
+    });
+    var tot = function (m) { return m.team.a + m.team.b + m.team.c; };
+    var dv = tot(after) - tot(before);
+    var dp = [];
+    Object.keys(after.over).forEach(function (k) { if (before.over[k] != null && after.over[k] > before.over[k]) dp.push(k + ' +' + (after.over[k] - before.over[k]) + ' u'); });
+    if (dv > 0) prob.push('Totale overplanning stijgt met ' + dv + ' u' + (dp.length ? ' (' + dp.join(', ') + ')' : '') + '.');
+    var res = { lines: r.lines, errs: r.errs, chg: chg, prob: prob, dOver: dv, ops: ops };
+    applyPeople(A); applyProjects(B); seq = sq; rebuild(); fixSelection();
+    return res;
+  }
+  function chatContext() {
+    var ppl = PEOPLE.map(function (p) {
+      var cap = 0, over = 0; for (var w = 1; w <= WEEKS; w++) { cap += weekCap(p, w); over += Math.max(0, weekPlan(p, w) - weekCap(p, w)); }
+      return { naam: p.name, team: TEAMN[p.team], planbaar_per_week: planLabel(p), buiten_planning: p.excl, afwezig: p.abs.map(function (a) { return 'week ' + a.from + '-' + a.to + ' ' + a.label; }), beschikbaar_totaal_u: cap, overplanning_totaal_u: over };
+    });
+    var pr = PROJ.map(function (x) { return [x.code, TEAMN[x.tid], x.dlWeek, x.hours, x.person ? byId(x.person).name : '', x.first || '', x.last || '', x.status + (x.locked ? ' (vast)' : '') + (x.start ? ' start ' + x.start : '')].join('|'); });
+    return 'MEDEWERKERS: ' + JSON.stringify(ppl) + '\nPROJECTEN (code|team|deadlineweek|uren|medewerker|eerste week|laatste week|status): \n' + pr.join('\n');
+  }
+  var CHAT_RULES = 'Je bent de planningsassistent van een planbord voor week 1 t/m 26 van 2027 (week 1 = 4 januari 2027). Projecten worden automatisch teruggerekend vanaf de deadline ingepland, een project staat bij precies een medewerker van het eigen team, in blokken van 4 uur. De gebruiker vraagt om wijzigingen. Jij vertaalt de vraag naar concrete wijzigingen. Het systeem rekent de gevolgen zelf door en toont het voorstel; de gebruiker moet akkoord geven voordat iets wordt doorgevoerd. Antwoord UITSLUITEND met een JSON-object zonder uitleg eromheen: {"reply": "korte toelichting in het Nederlands, of een vraag als iets onduidelijk is", "ops": [ ... ]}. Gebruik een lege lijst bij ops als er een vraag is, of als je niets hoeft te wijzigen. Gebruik alleen deze wijzigingen: {"type":"project_update","code":"...","team":"Doetinchem|Dordrecht|Extern","deadline_week":N,"hours":N,"start_date":"jjjj-mm-dd of lege tekst om te verwijderen"} (alleen de velden die veranderen), {"type":"project_assign","code":"...","person":"naam"} (project vastzetten bij een medewerker), {"type":"project_release","code":"..."}, {"type":"person_add","name":"...","team":"..."}, {"type":"person_remove","person":"..."}, {"type":"person_absence","person":"...","from_week":N,"to_week":N,"label":"..."}, {"type":"person_absence_clear","person":"...","from_week":N,"to_week":N}, {"type":"person_inzet","person":"...","label":"Externe inzet","from_week":N,"to_week":N,"days":[0-4 voor ma-vr]} (inzet bovenop de planning, zonder iets te verschuiven), {"type":"person_excl","person":"...","value":true|false}, {"type":"person_pattern","person":"...","dagdelen":[{"day":0-4 (ma-vr),"part":0 (ochtend)|1 (middag),"state":"planbaar|overig|vrij"}]}. Gebruik exacte projectcodes en namen uit de gegevens. Verzin niets: ontbreekt informatie, stel een vraag. Noem in reply geen cijfers over de gevolgen; die berekent het systeem.';
+  function addMsg(role, html, cls2) {
+    var d = document.createElement('div'); d.className = 'msg ' + role + (cls2 ? ' ' + cls2 : ''); d.innerHTML = html;
+    chatEl.appendChild(d); chatEl.scrollTop = chatEl.scrollHeight; return d;
+  }
+  function renderProposal(res, reply) {
+    var h = '';
+    if (reply) h += '<p>' + esc(reply) + '</p>';
+    if (res.lines.length) {
+      h += '<h4>Voorstel</h4><ul>' + res.lines.map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') + '</ul>';
+      h += '<h4>Gevolgen voor de planning</h4>';
+      if (res.chg.length) {
+        h += '<ul>' + res.chg.slice(0, 12).map(function (c) {
+          var wk = function (m) { return m.who ? m.who + ', week ' + (m.first === m.last ? m.first : m.first + '-' + m.last) : 'niet ingepland'; };
+          return '<li><b>' + esc(c.code) + '</b>: ' + esc(wk(c.b)) + ' → ' + esc(wk(c.n)) + '</li>';
+        }).join('') + (res.chg.length > 12 ? '<li>en nog ' + (res.chg.length - 12) + ' projecten</li>' : '') + '</ul>';
+      } else h += '<p>Geen projecten verschuiven.</p>';
+      h += '<p>Totale overplanning ' + (res.dOver === 0 ? 'blijft gelijk' : res.dOver > 0 ? 'stijgt met ' + res.dOver + ' u' : 'daalt met ' + Math.abs(res.dOver) + ' u') + '.</p>';
+      h += '<h4>Probleempunten</h4>' + (res.prob.length ? '<ul class="prob">' + res.prob.slice(0, 12).map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') + (res.prob.length > 12 ? '<li>en nog ' + (res.prob.length - 12) + ' andere</li>' : '') + '</ul>' : '<p>Geen nieuwe probleempunten.</p>');
+    }
+    if (res.errs.length) h += '<h4>Niet uitvoerbaar</h4><ul class="prob">' + res.errs.map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') + '</ul>';
+    if (res.lines.length) h += '<div class="line"><button type="button" class="btn primary" data-act="yes">Akkoord, doorvoeren</button><button type="button" class="btn" data-act="no">Niet doorvoeren</button></div><p class="status">Geef je akkoord om de wijzigingen door te voeren. Je kunt ook een aanpassing typen.</p>';
+    return h;
+  }
+  function setBusy(b) { chatBusy = b; chatBtn.disabled = b; chatIn.disabled = b; }
+  function sendChat() {
+    var q = chatIn.value.trim(); if (!q || chatBusy) return;
+    if (!sampleFn) { addMsg('bot', 'De assistent is in deze weergave niet beschikbaar.'); return; }
+    chatIn.value = ''; addMsg('me', esc(q));
+    if (proposal) { proposal.el.querySelectorAll('button').forEach(function (b) { b.disabled = true; }); proposal.el.classList.add('old'); proposal = null; }
+    var hist = chatHist.slice(-6).map(function (m) { return (m.r === 'u' ? 'Gebruiker: ' : 'Assistent: ') + m.t; }).join('\n');
+    var prompt = CHAT_RULES + '\n\nHUIDIGE GEGEVENS\n' + chatContext() + '\n\nEERDER IN HET GESPREK\n' + (hist || '(nog niets)') + '\n\nNIEUW VERZOEK VAN DE GEBRUIKER\n' + q;
+    setBusy(true);
+    var wait = addMsg('bot', 'Even nadenken…', 'wait');
+    sampleFn(prompt).then(function (r) {
+      var txt = (r && r.text) || '', i = txt.indexOf('{'), j = txt.lastIndexOf('}'), o = null;
+      try { o = JSON.parse(txt.slice(i, j + 1)); } catch (e) { o = null; }
+      wait.remove(); setBusy(false);
+      if (!o) { addMsg('bot', 'Dat is me niet gelukt. Probeer het nog eens, bijvoorbeeld met een projectcode en een medewerker.'); return; }
+      chatHist.push({ r: 'u', t: q });
+      var ops = Array.isArray(o.ops) ? o.ops : [];
+      if (!ops.length) { chatHist.push({ r: 'a', t: o.reply || '' }); addMsg('bot', '<p>' + esc(o.reply || 'Ik heb geen wijziging voorgesteld.') + '</p>'); return; }
+      var res = simulate(ops);
+      var el = addMsg('bot', renderProposal(res, o.reply), 'prop');
+      chatHist.push({ r: 'a', t: (o.reply || '') + ' [voorstel: ' + res.lines.join('; ') + ']' });
+      if (res.lines.length) proposal = { el: el, ops: ops }; 
+    }, function (err) {
+      wait.remove(); setBusy(false);
+      addMsg('bot', err && err.code === 'rate_limited' ? 'Er zijn te veel verzoeken. Probeer het over een moment opnieuw.' : err && err.code === 'not_granted' ? 'Toestemming voor de assistent is geweigerd.' : 'De assistent kon niet antwoorden. Probeer het opnieuw.');
+    });
+  }
+  chatEl.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-act]'); if (!b || !proposal || !proposal.el.contains(b)) return;
+    var pr = proposal; proposal = null;
+    pr.el.querySelectorAll('button').forEach(function (x) { x.disabled = true; });
+    if (b.getAttribute('data-act') === 'no') { pr.el.classList.add('old'); addMsg('bot', 'Oké, er is niets gewijzigd.'); chatHist.push({ r: 'a', t: 'Voorstel afgewezen, niets gewijzigd.' }); return; }
+    var r = applyOps(pr.ops); rebuild(); fixSelection(); renderAll(); scheduleSave();
+    pr.el.classList.add('done');
+    addMsg('bot', 'Verwerkt: ' + r.lines.length + ' wijziging' + (r.lines.length === 1 ? '' : 'en') + ' doorgevoerd in de planning.' + (r.errs.length ? ' Niet uitgevoerd: ' + esc(r.errs.join(' ')) : ''));
+    chatHist.push({ r: 'a', t: 'Voorstel doorgevoerd.' });
+  });
+  chatBtn.addEventListener('click', sendChat);
+  chatIn.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendChat(); } });
+  document.getElementById('chatEx').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-q]'); if (b) { chatIn.value = b.getAttribute('data-q'); chatIn.focus(); }
+  });
+  addMsg('bot', '<p>Hoi! Vertel welke wijziging je wilt, bijvoorbeeld een verschoven deadline, een project bij een andere collega of afwezigheid. Ik doe een voorstel met de gevolgen en voer het pas door na jouw akkoord.</p>');
+  if (window.claude && window.claude.use) {
+    window.claude.use('sample').then(function (s) {
+      if (!s) { sampleFn = null; setBusy(true); chatIn.placeholder = 'De assistent is in deze weergave niet beschikbaar'; return; }
+      sampleFn = s;
+    }, function () { sampleFn = null; });
+  }
+
+  rebuild();
+  autoSelect();
+  renderAll();
+  setBakOpen(bak.open);
+  startStorage();
+
+  /* ---------- Vragen ---------- */
+  var QS = [
+    ['q1', 'Op welke dag heeft Ernis studie?', 'Ik ga nu uit van vrijdag. Is die dag elke week hetzelfde?'],
+    ['q2', 'Hoeveel uren hebben de projecten zonder uren in de Excel?', 'Een groot deel van de projecten heeft geen uren en staat daarom nog niet op het bord.'],
+    ['q3', 'Wie vult het bord in, en met hoeveel mensen tegelijk?', 'Dit bepaalt of een spreadsheet genoeg is.'],
+    ['q4', 'Moeten feestdagen, schoolvakanties en vaste vrije dagen automatisch meetellen?', 'Schoolvakanties verschillen per regio.'],
+    ['q6', 'Op welke dagen zijn Stefan, Ernis, Anja, Elena, Brendan, Marizaan en Marysa overige werkzaamheden hebben?', 'Ik ga nu uit van: Stefan alleen maandag en dinsdag planbaar, Ernis niet op woensdagmiddag en donderdag (20 van zijn 32 uur), Anja woensdag en vrijdag, Elena dinsdag en donderdag, Brendan en Marizaan vrijdag, Marysa woensdag.'],
+    ['q5', 'Welke vorm wil je: spreadsheet, interactief bord, of eerst een voorbeeld van beide?', '']
+  ];
+  var KEY = 'planbord-h1-2027-antwoorden';
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { saved = {}; }
+  var qs = document.getElementById('qs');
+  qs.innerHTML = QS.map(function (q, i) {
+    return '<div class="q"><label for="' + q[0] + '">' + (i + 1) + '. ' + esc(q[1]) + '</label>' +
+      (q[2] ? '<small>' + esc(q[2]) + '</small>' : '') +
+      '<textarea id="' + q[0] + '" data-q="' + q[0] + '"></textarea></div>';
+  }).join('');
+  QS.forEach(function (q) { var el = document.getElementById(q[0]); if (saved[q[0]]) el.value = saved[q[0]]; });
+  qs.addEventListener('input', function (e) {
+    var id = e.target.getAttribute('data-q'); if (!id) return;
+    saved[id] = e.target.value;
+    try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (err) { /* opslaan lukt niet, geen probleem */ }
+  });
+  document.getElementById('copyAns').addEventListener('click', function () {
+    var text = QS.map(function (q, i) {
+      return (i + 1) + '. ' + q[1] + '\n' + (document.getElementById(q[0]).value || '(nog leeg)');
+    }).join('\n\n');
+    var st = document.getElementById('copyStatus');
+    function fallback() {
+      var ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select();
+      var ok = false; try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+      document.body.removeChild(ta);
+      st.textContent = ok ? 'Gekopieerd.' : 'Kopiëren lukt hier niet. Selecteer de antwoorden handmatig.';
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { st.textContent = 'Gekopieerd.'; }, fallback);
+    } else { fallback(); }
+  });
+
+})();
+</script>
+
+</body></html>
